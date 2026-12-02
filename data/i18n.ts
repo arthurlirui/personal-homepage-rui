@@ -144,6 +144,15 @@ export interface UIStrings {
     admissionsTitle: string
     admissionsBody: string
   }
+  showcase: {
+    indexTitle: string
+    indexSubtitle: (n: number) => string
+    filterAll: string
+    viewProject: string
+    back: string
+    videoNote: string
+    categories: { engineering: string; opensource: string; paper: string }
+  }
   social: {
     email: string
     cv: string
@@ -307,6 +316,16 @@ const en: UIStrings = {
     admissionsBody:
       'Peng Cheng Laboratory (PCL) offers scholarships for jointly-supervised Ph.D. students (4 years, 180,000 RMB/year including stipend). Research directions involve computer graphics and wireless communication. Interested applicants please contact',
   },
+  showcase: {
+    indexTitle: 'Project Showcase',
+    indexSubtitle: (n) =>
+      `${n} showcase pages · one template for engineering projects, open source and papers`,
+    filterAll: 'All',
+    viewProject: 'View showcase',
+    back: 'Back to showcase',
+    videoNote: 'Demo video',
+    categories: { engineering: 'Engineering', opensource: 'Open Source', paper: 'Paper' },
+  },
   social: {
     email: 'Email',
     cv: 'CV',
@@ -467,6 +486,15 @@ const zh: UIStrings = {
     admissionsTitle: '招生信息',
     admissionsBody:
       '鹏城实验室（PCL）为联合培养博士生提供奖学金（4 年，每年 18 万元含生活补贴）。研究方向涉及计算机图形学与无线通信。有意者请联系',
+  },
+  showcase: {
+    indexTitle: '项目演示',
+    indexSubtitle: (n) => `共 ${n} 个演示页 · 工程项目、开源项目与论文介绍共用一套模版`,
+    filterAll: '全部',
+    viewProject: '查看介绍页',
+    back: '返回演示列表',
+    videoNote: '演示视频',
+    categories: { engineering: '工程项目', opensource: '开源项目', paper: '论文介绍' },
   },
   social: {
     email: '邮箱',

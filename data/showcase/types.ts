@@ -1,0 +1,131 @@
+// 演示页（Showcase）数据类型定义 — 被 data/showcase/index.ts 和各项目文件共享。
+//
+// 一个 Showcase 就是一个「项目介绍页」：三类工作（工程项目 / 开源项目 / 论文）
+// 共用同一套版式，通过 category 自动选取主题配色；内容由 sections（章节）
+// 与 blocks（内容块）组成，支持文字、要点、图片、图库、视频、引用与数据指标。
+
+export type ShowcaseCategory = 'engineering' | 'opensource' | 'paper'
+
+// 媒体素材：图片或视频，均为可选的双语 alt / caption。
+//   图片:  src 为站内路径，如 '/uploads/showcase/foo.png'
+//   视频:  由 provider 决定渲染方式（默认 'local'）
+//     - 'local'    src 为站内视频路径，如 '/uploads/showcase/demo.mp4'（可配 poster 封面）
+//     - 'bilibili' src 为 B站 BV 号，如 'BV1GJ411x7h7'
+//     - 'youtube'  src 为 YouTube 视频 ID，如 'dQw4w9WgXcQ'
+export interface ShowcaseMedia {
+  type: 'image' | 'video'
+  src: string
+  provider?: 'local' | 'bilibili' | 'youtube'
+  alt?: string
+  altZh?: string
+  caption?: string
+  captionZh?: string
+  poster?: string
+}
+
+// 数据指标行（沿用 startups.ts 的双语惯例：label/labelEn + value/valueEn）
+export interface ShowcaseMetric {
+  label: string
+  labelEn: string
+  value: string
+  valueEn: string
+}
+
+// 章节内容块：一个章节内按数组顺序渲染，可自由组合任意类型的块。
+export type ShowcaseBlock =
+  | { type: 'paragraph'; text: string; textZh: string }
+  | { type: 'bullets'; items: string[]; itemsZh: string[] }
+  | { type: 'image'; media: ShowcaseMedia }
+  | { type: 'gallery'; images: ShowcaseMedia[] }
+  | { type: 'video'; media: ShowcaseMedia }
+  | { type: 'quote'; text: string; textZh: string }
+  | { type: 'metrics'; items: ShowcaseMetric[] }
+
+// 章节：标题 + 若干内容块
+export interface ShowcaseSection {
+  title: string
+  titleZh: string
+  blocks: ShowcaseBlock[]
+}
+
+// Hero 区外部链接按钮
+export interface ShowcaseLink {
+  label: string
+  href: string
+  icon?: 'github' | 'demo' | 'pdf' | 'paper' | 'external'
+}
+
+export interface Showcase {
+  id: string
+  category: ShowcaseCategory
+  date: string // 'YYYY-MM'，用于排序与展示
+  title: string
+  titleZh: string
+  tagline: string
+  taglineZh: string
+  tags?: string[]
+  cover?: ShowcaseMedia // Hero 下方的封面大图或视频
+  links?: ShowcaseLink[]
+  sections: ShowcaseSection[]
+}
+
+// ─── 类别主题配色 ─────────────────────────────────────────
+// 同一套版式、三套主题色（Tailwind 类字符串，沿用 startups.ts 的 accent 惯例）：
+//   engineering  工程项目 → 天蓝 sky
+//   opensource   开源项目 → 翠绿 emerald
+//   paper        论文介绍 → 琥珀 amber
+export interface ShowcaseTheme {
+  tile: string // 图标底色
+  badge: string // 类别徽章
+  blobA: string // Hero 左侧模糊光斑
+  blobB: string // Hero 右侧模糊光斑
+  bar: string // 章节标题下划线
+  text: string // 强调文字色（要点符号、指标数值、链接）
+  hover: string // 链接悬停色
+  softBg: string // 引用块 / 指标块底色
+  softBorder: string // 同色系浅边框
+  accentBorder: string // 引用块左侧竖线
+  dot: string // 列表页筛选 tab 上的色点
+}
+
+export const showcaseThemes: Record<ShowcaseCategory, ShowcaseTheme> = {
+  engineering: {
+    tile: 'bg-sky-50 text-sky-700',
+    badge: 'bg-sky-100 text-sky-800 ring-1 ring-sky-200',
+    blobA: 'bg-sky-100/60',
+    blobB: 'bg-blue-50',
+    bar: 'bg-sky-500',
+    text: 'text-sky-700',
+    hover: 'hover:text-sky-600',
+    softBg: 'bg-sky-50/70',
+    softBorder: 'border-sky-100',
+    accentBorder: 'border-sky-500',
+    dot: 'bg-sky-500',
+  },
+  opensource: {
+    tile: 'bg-emerald-50 text-emerald-700',
+    badge: 'bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200',
+    blobA: 'bg-emerald-100/60',
+    blobB: 'bg-teal-50',
+    bar: 'bg-emerald-500',
+    text: 'text-emerald-700',
+    hover: 'hover:text-emerald-600',
+    softBg: 'bg-emerald-50/70',
+    softBorder: 'border-emerald-100',
+    accentBorder: 'border-emerald-500',
+    dot: 'bg-emerald-500',
+  },
+  paper: {
+    tile: 'bg-amber-50 text-amber-700',
+    badge: 'bg-amber-100 text-amber-800 ring-1 ring-amber-200',
+    blobA: 'bg-amber-100/60',
+    blobB: 'bg-orange-50',
+    bar: 'bg-amber-500',
+    text: 'text-amber-700',
+    hover: 'hover:text-amber-600',
+    softBg: 'bg-amber-50/70',
+    softBorder: 'border-amber-100',
+    accentBorder: 'border-amber-500',
+    dot: 'bg-amber-500',
+  },
+}

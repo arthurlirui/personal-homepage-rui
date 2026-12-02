@@ -1,0 +1,39 @@
+// 演示页（Showcase）数据聚合入口 — 每个演示页单独维护在 data/showcase/[id].ts，
+// 此文件汇总所有演示页并按日期倒序导出，供 /showcase 列表页与 /showcase/[id]
+// 详情页使用，保证全工程只有一份演示页数据源。
+//
+// 新增演示页：在 data/showcase/ 下新建 [id].ts 文件（参照现有三个示例），
+// 然后在下方 import 并加入 allShowcases 数组即可。
+
+export type {
+  Showcase,
+  ShowcaseCategory,
+  ShowcaseMedia,
+  ShowcaseMetric,
+  ShowcaseBlock,
+  ShowcaseSection,
+  ShowcaseLink,
+  ShowcaseTheme,
+} from './types'
+export { showcaseThemes } from './types'
+
+import highSpeedVision from './high-speed-vision'
+import rtgaussianPc from './rtgaussian-pc'
+import submodularViewPlanning from './submodular-view-planning'
+import aiForEducation from './ai-for-education'
+import uavTrackingSystem from './uav-tracking-system'
+import paperStudio from './paper-studio'
+import neatPaper from './neat-paper'
+
+import type { Showcase } from './types'
+
+// 按日期降序排列
+export const allShowcases: Showcase[] = [
+  highSpeedVision,
+  rtgaussianPc,
+  submodularViewPlanning,
+  aiForEducation,
+  uavTrackingSystem,
+  paperStudio,
+  neatPaper,
+].sort((a, b) => b.date.localeCompare(a.date))
