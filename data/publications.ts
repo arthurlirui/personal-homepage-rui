@@ -8,6 +8,7 @@
 
 export type { PubType, Publication } from './publications/types'
 
+import matGaussian from './publications/mat-gaussian'
 import adaptiveDiffGrids from './publications/adaptive-diff-grids-cryo-et'
 import hapticTwin from './publications/haptic-twin-telecooperation'
 import cwcDnerf from './publications/cwc-dnerf'
@@ -26,6 +27,7 @@ import type { Publication } from './publications/types'
 
 // 按年份降序排列
 export const publications: Publication[] = [
+  matGaussian,
   pointLadderTuning,
   geometryAdaptivePolyhedron,
   cwcDnerf,
