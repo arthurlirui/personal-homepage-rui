@@ -9,7 +9,8 @@ import TiltCard from '@/components/ui/TiltCard'
 import { ExternalLink } from 'lucide-react'
 
 // Flagship venues featured in the "Selected Papers" section, ordered newest-first.
-const FLAGSHIP_VENUES = ['ECCV', 'SIGGRAPH', 'SIGGRAPH Asia', 'ICCV']
+// 展示数量 7 篇：恰好覆盖全部主会议论文（再往后是 CVPRW 2016 workshop 论文）。
+const FLAGSHIP_VENUES = ['AAAI', 'ECCV', 'ICME', 'SIGGRAPH', 'SIGGRAPH Asia', 'ICCV']
 
 export default function PaperHighlights() {
   const { lang } = useLang()
@@ -17,7 +18,7 @@ export default function PaperHighlights() {
   const featured = publications
     .filter((p) => FLAGSHIP_VENUES.some((v) => p.venueShort.includes(v)))
     .sort((a, b) => b.year - a.year)
-    .slice(0, 5)
+    .slice(0, 7)
 
   return (
     <section className="section-container bg-surface-muted/50">
