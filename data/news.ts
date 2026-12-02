@@ -24,6 +24,13 @@ export const news: NewsItem[] = [
     firstAuthor: 'Yaojian Xu',
   },
   {
+    id: 'cvpr-2027-submission',
+    date: '2026-11-16', // CVPR 2027 全文截稿日期（AoE）
+    title: 'Submitted 3 papers to CVPR 2027',
+    titleZh: '投稿 3 篇论文至 CVPR 2027',
+    type: 'submission',
+  },
+  {
     id: 'icassp-2027-submission',
     date: '2026-09-16',
     title: 'Submitted 2 papers to ICASSP 2027',

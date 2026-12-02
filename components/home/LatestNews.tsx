@@ -33,7 +33,7 @@ export default function LatestNews() {
   const t = ui(lang)
   const items = [...news]
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date.localeCompare(a.date))
-    .slice(0, 5)
+    .slice(0, 10)
 
   // 事件时间本地化显示：中文 "2026年11月30日"，英文 "Nov 30, 2026"
   const formatDate = (iso: string) =>
