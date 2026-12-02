@@ -42,6 +42,7 @@ export interface UIStrings {
     title: string
     subtitle: string
     viewAll: string
+    congrats: string // {name} 为第一作者占位符
   }
   footer: {
     builtWith: string
@@ -188,6 +189,7 @@ const en: UIStrings = {
     title: 'Latest News',
     subtitle: 'Recent updates and milestones',
     viewAll: 'View full experience',
+    congrats: 'Congratulations to {name} 🎉',
   },
   footer: {
     builtWith: 'Built with Next.js & Tailwind CSS.',
@@ -350,6 +352,7 @@ const zh: UIStrings = {
     title: '最新动态',
     subtitle: '近期动态与里程碑',
     viewAll: '查看完整经历',
+    congrats: 'Congratulations to {name} 🎉',
   },
   footer: {
     builtWith: 'Built with Next.js & Tailwind CSS.',

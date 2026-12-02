@@ -5,12 +5,24 @@ export interface NewsItem {
   date: string // ISO
   title: string
   titleZh: string
-  type: 'award' | 'publication' | 'talk' | 'career' | 'project' | 'submission'
+  type: 'award' | 'publication' | 'acceptance' | 'talk' | 'career' | 'project' | 'submission'
   pinned?: boolean
   url?: string
+  firstAuthor?: string // 中稿新闻的第一作者，用于 "Congratulations to XXX" 文案
 }
 
 export const news: NewsItem[] = [
+  {
+    id: 'mat-gaussian-accepted',
+    date: '2026-11-30', // AAAI-27 主赛道录用通知日期
+    title:
+      'MAT-Gaussian: Material-Aware Temporal Gaussian Field for Continuous-Time Tomographic Reconstruction is accepted in AAAI 2027',
+    titleZh:
+      'MAT-Gaussian: Material-Aware Temporal Gaussian Field for Continuous-Time Tomographic Reconstruction is accepted in AAAI 2027',
+    type: 'acceptance',
+    url: '/publications/mat-gaussian',
+    firstAuthor: 'Yaojian Xu',
+  },
   {
     id: 'icassp-2027-submission',
     date: '2026-09-16',
@@ -27,24 +39,36 @@ export const news: NewsItem[] = [
   },
   {
     id: 'point-ladder-tuning-accepted',
-    date: '2026-09-09',
-    title: 'Point Ladder Tuning accepted at ECCV 2026',
-    titleZh: 'Point Ladder Tuning 被 ECCV 2026 录用',
-    type: 'publication',
+    date: '2026-06-17', // ECCV 2026 最终录用通知日期
+    title:
+      'Point Ladder Tuning: Parameter-Efficient Hierarchical Adaptation for 3D Point Cloud Understanding is accepted in ECCV 2026',
+    titleZh:
+      'Point Ladder Tuning: Parameter-Efficient Hierarchical Adaptation for 3D Point Cloud Understanding is accepted in ECCV 2026',
+    type: 'acceptance',
+    url: '/publications/point-ladder-tuning',
+    firstAuthor: 'Junlin Chang',
   },
   {
     id: 'geometry-adaptive-polyhedron-accepted',
-    date: '2026-07-07',
-    title: 'Geometry-Adaptive 3D Convex Polyhedron accepted at ICME 2026',
-    titleZh: '几何自适应凸多面体论文被 ICME 2026 录用',
-    type: 'publication',
+    date: '2026-03-13', // ICME 2026 录用通知日期
+    title:
+      'Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction is accepted in ICME 2026',
+    titleZh:
+      'Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction is accepted in ICME 2026',
+    type: 'acceptance',
+    url: '/publications/geometry-adaptive-polyhedron',
+    firstAuthor: 'Yaojian Xu',
   },
   {
     id: 'cwc-dnerf-accepted',
-    date: '2025-10-25',
-    title: 'CWC-DNERF accepted at ICIP 2025',
-    titleZh: 'CWC-DNERF 被 ICIP 2025 录用',
-    type: 'publication',
+    date: '2025-05-20', // ICIP 2025 常规论文录用通知日期
+    title:
+      'CWC-DNERF: Compact Dynamic Neural Radiance Field VIA Discrete Wavelet Transform And Learnable Codebooks is accepted in ICIP 2025',
+    titleZh:
+      'CWC-DNERF: Compact Dynamic Neural Radiance Field VIA Discrete Wavelet Transform And Learnable Codebooks is accepted in ICIP 2025',
+    type: 'acceptance',
+    url: '/publications/cwc-dnerf',
+    firstAuthor: 'Yaojian Xu',
   },
   {
     id: 'pcl-scientist',
