@@ -118,6 +118,68 @@ export function LevelBadge({ kind, label }: { kind: 'ccf' | 'csrankings'; label:
   )
 }
 
+// 会议/期刊字母徽章：根据 venueShort 缩写生成艺术化 monogram
+// 从 venueShort 提取会议缩写（去掉年份），≤4 字符完整保留，
+// 更长的取前两字母（SIGGRAPH 系列特殊映射为 SG / SA）。
+export function venueCode(venueShort: string): string {
+  const base = venueShort.replace(/\s*\d{4}$/, '').trim()
+  if (/^SIGGRAPH Asia/i.test(base)) return 'SA'
+  if (/^SIGGRAPH/i.test(base)) return 'SG'
+  const first = base.split(/\s+/)[0].replace(/\./g, '')
+  if (first.length <= 4) return first.toUpperCase()
+  return first.slice(0, 2).toUpperCase()
+}
+
+// 按学科族配置渐变色（Tailwind 类需静态出现于此，不可拼接）：
+//   视觉 (CVPR/ICCV/ECCV)  海军蓝 · 图形学 (SIGGRAPH/VMV) 琥珀金
+//   AI (AAAI) 绯红         · 多媒体 (ICME) 翡翠   · 图像处理 (ICIP) 紫罗兰
+//   期刊 (IOTJ/Bioinform) 石板灰 · 预印本 中性石色
+const VENUE_THEMES: { match: RegExp; classes: string }[] = [
+  { match: /SIGGRAPH Asia/i, classes: 'from-teal-500 via-cyan-600 to-teal-800' },
+  { match: /SIGGRAPH/i, classes: 'from-amber-500 via-orange-600 to-amber-800' },
+  { match: /CVPR|ICCV|ECCV/i, classes: 'from-sky-600 via-blue-700 to-indigo-900' },
+  { match: /AAAI/i, classes: 'from-rose-500 via-red-600 to-rose-900' },
+  { match: /ICME/i, classes: 'from-emerald-500 via-teal-600 to-emerald-900' },
+  { match: /ICIP/i, classes: 'from-violet-500 via-purple-600 to-violet-900' },
+  { match: /VMV/i, classes: 'from-fuchsia-500 via-purple-600 to-fuchsia-900' },
+  { match: /IOTJ|Bioinform/i, classes: 'from-slate-500 via-slate-600 to-slate-800' },
+  { match: /Preprint/i, classes: 'from-stone-400 via-stone-500 to-stone-700' },
+]
+
+export function VenueMonogram({
+  venueShort,
+  size = 'md',
+}: {
+  venueShort: string
+  size?: 'md' | 'lg'
+}) {
+  const code = venueCode(venueShort)
+  const theme =
+    VENUE_THEMES.find((v) => v.match.test(venueShort))?.classes ?? 'from-accent-light to-accent'
+
+  const box = size === 'lg' ? 'w-12 h-12 rounded-xl' : 'w-9 h-9 rounded-lg'
+  // 字数自适应：4 字母缩小加紧排，2~3 字母保持衬线体舒展
+  const font =
+    size === 'lg'
+      ? code.length >= 4
+        ? 'text-xs tracking-tight'
+        : 'text-lg'
+      : code.length >= 4
+        ? 'text-[9px] tracking-tight'
+        : 'text-xs'
+
+  return (
+    <span
+      title={venueShort}
+      className={`relative shrink-0 inline-flex items-center justify-center ${box} font-serif font-bold text-white bg-gradient-to-br ${theme} shadow-sm ring-1 ring-white/25 overflow-hidden transition-transform duration-200 hover:scale-110 hover:-translate-y-0.5 cursor-default`}
+    >
+      {/* 高光反光，赋予火漆印般的立体质感 */}
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-transparent" />
+      <span className={`relative ${font}`}>{code}</span>
+    </span>
+  )
+}
+
 export function IconLink({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
   const isExternal = href.startsWith('http') || href.startsWith('mailto')
   return (

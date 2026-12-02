@@ -3,10 +3,10 @@
 import { publications, pubLevels } from '@/data/publications'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { SectionTitle, LinkButton, Badge, LevelBadge } from '@/components/ui'
+import { SectionTitle, LinkButton, Badge, LevelBadge, VenueMonogram } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import TiltCard from '@/components/ui/TiltCard'
-import { FileText, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
 // Flagship venues featured in the "Selected Papers" section, ordered newest-first.
 const FLAGSHIP_VENUES = ['ECCV', 'SIGGRAPH', 'SIGGRAPH Asia', 'ICCV']
@@ -41,9 +41,9 @@ export default function PaperHighlights() {
                 <div className="flex-1 p-5">
                   <div className="flex items-start gap-3">
                     {!p.teaser && (
-                      <div className="mt-0.5 w-9 h-9 shrink-0 rounded-lg bg-accent-subtle text-accent flex items-center justify-center">
-                        <FileText size={18} />
-                      </div>
+                      <span className="mt-0.5">
+                        <VenueMonogram venueShort={p.venueShort} />
+                      </span>
                     )}
                     <div className="flex-1 min-w-0">
                       <h3 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h3>

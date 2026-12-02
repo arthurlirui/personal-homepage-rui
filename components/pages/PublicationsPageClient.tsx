@@ -3,9 +3,9 @@
 import { publications, publicationStats, pubLevels } from '@/data/publications'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { SectionTitle, Badge, LevelBadge } from '@/components/ui'
+import { SectionTitle, Badge, LevelBadge, VenueMonogram } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { FileText, ExternalLink, Code2 } from 'lucide-react'
+import { ExternalLink, Code2 } from 'lucide-react'
 import Link from 'next/link'
 
 export default function PublicationsPageClient() {
@@ -71,9 +71,9 @@ export default function PublicationsPageClient() {
                         )}
                         <div className="flex-1 p-5">
                           <div className="flex items-start gap-3">
-                            <div className="mt-0.5 w-9 h-9 shrink-0 rounded-lg bg-accent-subtle text-accent flex items-center justify-center">
-                              <FileText size={18} />
-                            </div>
+                            <span className="mt-0.5">
+                              <VenueMonogram venueShort={p.venueShort} />
+                            </span>
                             <div className="flex-1 min-w-0">
                               <Link href={`/publications/${p.id}`} className="hover:text-accent transition-colors">
                                 <h4 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h4>

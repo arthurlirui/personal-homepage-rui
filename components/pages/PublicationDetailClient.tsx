@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { Badge, LevelBadge, LinkButton } from '@/components/ui'
+import { Badge, LevelBadge, LinkButton, VenueMonogram } from '@/components/ui'
 import { ArrowLeft, ExternalLink, FileText, Code2, BookOpen, ArrowRight } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
@@ -37,9 +37,9 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
           </Link>
 
           <div className="mt-5 flex items-start gap-4">
-            <div className="w-12 h-12 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
-              <FileText size={24} />
-            </div>
+            <span className="mt-0.5">
+              <VenueMonogram venueShort={pub.venueShort} size="lg" />
+            </span>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge variant="accent">
