@@ -19,7 +19,6 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
 
   const Icon = iconMap[topic.icon] ?? Box
   const title = pick(topic.title, topic.titleZh, lang)
-  const subtitleTitle = lang === 'zh' ? topic.title : topic.titleZh
   const description = pick(topic.description, topic.descriptionZh, lang)
 
   const pubs = topic.relatedPubIds
@@ -53,7 +52,10 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
               <h1 className="text-2xl md:text-3xl font-serif font-semibold text-slate-900 leading-snug">
                 {title}
               </h1>
-              <p className="mt-1 text-sm text-accent font-medium">{subtitleTitle}</p>
+              {/* 中文模式下显示英文原题作为副标题；英文模式不显示中文 */}
+              {lang === 'zh' && (
+                <p className="mt-1 text-sm text-accent font-medium">{topic.title}</p>
+              )}
             </div>
           </div>
 

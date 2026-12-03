@@ -24,7 +24,6 @@ export default function ResearchPageClient() {
           const Icon = iconMap[area.icon] ?? Box
           const pubs = publications.filter((p) => area.relatedPubIds.includes(p.id))
           const title = pick(area.title, area.titleZh, lang)
-          const subtitleTitle = lang === 'zh' ? area.title : area.titleZh
           const summary = pick(area.summary, area.summaryZh, lang)
           return (
             <ScrollReveal key={area.id} delay={i * 0.08}>
@@ -37,7 +36,10 @@ export default function ResearchPageClient() {
                     <h3 className="font-serif text-xl font-bold text-slate-900 group-hover:text-accent transition-colors">
                       {title}
                     </h3>
-                    <p className="text-sm text-accent font-medium mt-0.5">{subtitleTitle}</p>
+                    {/* 中文模式下显示英文原题作为副标题；英文模式不显示中文 */}
+                    {lang === 'zh' && (
+                      <p className="text-sm text-accent font-medium mt-0.5">{area.title}</p>
+                    )}
                   </div>
                 </div>
 
