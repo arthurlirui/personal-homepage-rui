@@ -14,7 +14,7 @@ const pub: Publication = {
   abstract:
     'Cluster Sensing Superpixel (CSS) method. Cluster centers have representativeness (local max pixel density) and isolation; CSS identifies centers via pixel density. Integrates superpixel cues into a bipartite graph segmentation framework, applied to microscopy image segmentation. ~5× faster than SOTA with comparable performance.',
   // teaser: '/uploads/teasers/cluster-sensing-superpixel.gif',
-  // pdf: '/uploads/papers/cluster-sensing-superpixel.pdf',
+  pdf: '/uploads/papers/cluster-sensing-superpixel.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 

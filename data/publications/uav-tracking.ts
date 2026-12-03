@@ -15,7 +15,7 @@ const pub: Publication = {
   abstract:
     'Long-term visual tracking on UAVs. Exploits correlation between a frequency tracker and a spatial detector; novel FAST algorithm. Robustness (frequency tracker → spatial detector covers temporal variance/invariance) plus efficiency (coarse-to-fine redetection, no extra classifier / exhaustive search). Implemented on a quadrotor for indoor/outdoor real-time automatic smooth long-term target following.',
   // teaser: '/uploads/teasers/uav-tracking.gif',
-  // pdf: '/uploads/papers/uav-tracking.pdf',
+  pdf: '/uploads/papers/uav-tracking.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 

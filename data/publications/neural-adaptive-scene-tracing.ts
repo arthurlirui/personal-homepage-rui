@@ -15,7 +15,7 @@ const pub: Publication = {
   abstract:
     'Extends neural adaptive tomography to challenging real-world dynamic scenes. Traces rays through a learned scene representation with an adaptive sampling strategy, reconstructing dynamic 3D content directly from uncontrolled multi-view captures without pre-computed object masks or segmentation.',
   // teaser: '/uploads/teasers/neural-adaptive-scene-tracing.gif',
-  // pdf: '/uploads/papers/neural-adaptive-scene-tracing.pdf',
+  pdf: '/uploads/papers/neural-adaptive-scene-tracing.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 

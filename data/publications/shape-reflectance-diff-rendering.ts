@@ -15,7 +15,7 @@ const pub: Publication = {
   abstract:
     'Simultaneous reconstruction of geometry and reflectance in uncontrolled environments from multi-view photography using hand-held cameras. Builds a virtual scene in a differentiable rendering system, optimized by alternating and stochastic photometric objectives, generating photo-realistic novel views. Superior to SOTA in novel view synthesis.',
   // teaser: '/uploads/teasers/shape-reflectance-diff-rendering.gif',
-  // pdf: '/uploads/papers/shape-reflectance-diff-rendering.pdf',
+  pdf: '/uploads/papers/shape-reflectance-diff-rendering.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 
