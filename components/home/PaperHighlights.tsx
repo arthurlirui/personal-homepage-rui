@@ -3,10 +3,11 @@
 import { publications, pubLevels } from '@/data/publications'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { SectionTitle, LinkButton, Badge, LevelBadge, VenueMonogram } from '@/components/ui'
+import { SectionTitle, LinkButton, Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import TiltCard from '@/components/ui/TiltCard'
 import { ExternalLink } from 'lucide-react'
+import Link from 'next/link'
 
 // Flagship venues featured in the "Selected Papers" section, ordered newest-first.
 // 展示数量 7 篇：恰好覆盖全部主会议论文（再往后是 CVPRW 2016 workshop 论文）。
@@ -47,9 +48,19 @@ export default function PaperHighlights() {
                       </span>
                     )}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h3>
+                      {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                      {p.pdf ? (
+                        <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                          <h3 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h3>
+                        </a>
+                      ) : (
+                        <Link href={`/publications/${p.id}`} className="hover:text-accent transition-colors">
+                          <h3 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h3>
+                        </Link>
+                      )}
                       <p className="mt-1 text-sm text-slate-600">{p.authors.join(', ')}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-2">
+                        {p.pdf && <PdfBadge href={p.pdf} />}
                         <Badge variant="accent">{p.venueShort}</Badge>
                         {pubLevels(p).map((lv) => (
                           <LevelBadge key={lv.label} kind={lv.kind} label={lv.label} />

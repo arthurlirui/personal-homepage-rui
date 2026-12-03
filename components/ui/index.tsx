@@ -3,7 +3,7 @@
 //
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, FileText } from 'lucide-react'
 
 export function SectionTitle({ children, subtitle }: { children: ReactNode; subtitle?: string }) {
   return (
@@ -31,6 +31,23 @@ export function Badge({
     <span className={`inline-block px-2.5 py-0.5 rounded-md text-xs font-medium ${variants[variant]}`}>
       {children}
     </span>
+  )
+}
+
+// PDF 徽章：学术网站惯例的 [PDF] 标志，新标签页打开论文全文。
+// 红色为 PDF 的通用品牌色，悬停时填充加深。
+export function PdfBadge({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="PDF"
+      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-red-50 text-red-600 ring-1 ring-red-200 hover:bg-red-600 hover:text-white hover:ring-red-600 transition-colors"
+    >
+      <FileText size={12} />
+      PDF
+    </a>
   )
 }
 

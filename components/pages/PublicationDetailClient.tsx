@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { Badge, LevelBadge, LinkButton, VenueMonogram } from '@/components/ui'
-import { ArrowLeft, ExternalLink, FileText, Code2, BookOpen, ArrowRight } from 'lucide-react'
+import { Badge, LevelBadge, LinkButton, VenueMonogram, PdfBadge } from '@/components/ui'
+import { ArrowLeft, ExternalLink, Code2, BookOpen, ArrowRight } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
 
@@ -91,14 +91,7 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
 
         {/* Links */}
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          {pub.pdf && (
-            <Link
-              href={pub.pdf}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
-            >
-              <FileText size={15} /> PDF
-            </Link>
-          )}
+          {pub.pdf && <PdfBadge href={pub.pdf} />}
           {pub.code && (
             <a
               href={pub.code}

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { Badge, LevelBadge, VenueMonogram } from '@/components/ui'
+import { Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { publications, pubLevels } from '@/data/publications'
 import { projects } from '@/data/projects'
@@ -95,15 +95,28 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                       <VenueMonogram venueShort={pub.venueShort} size="md" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <Link
-                        href={`/publications/${pub.id}`}
-                        className="font-serif text-lg font-semibold text-slate-900 hover:text-accent transition-colors leading-snug"
-                      >
-                        {pub.title}
-                      </Link>
+                      {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                      {pub.pdf ? (
+                        <a
+                          href={pub.pdf}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-serif text-lg font-semibold text-slate-900 hover:text-accent transition-colors leading-snug"
+                        >
+                          {pub.title}
+                        </a>
+                      ) : (
+                        <Link
+                          href={`/publications/${pub.id}`}
+                          className="font-serif text-lg font-semibold text-slate-900 hover:text-accent transition-colors leading-snug"
+                        >
+                          {pub.title}
+                        </Link>
+                      )}
                       <p className="mt-1.5 text-sm text-slate-500">{pub.authors.join(', ')}</p>
 
                       <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        {pub.pdf && <PdfBadge href={pub.pdf} />}
                         <Badge variant="accent">{pub.venueShort}</Badge>
                         <span className="text-xs text-slate-400">{pub.year}</span>
                         {levels.map((lv) => (
@@ -135,14 +148,6 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                           {t.researchTopic.viewPaper}
                           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                         </Link>
-                        {pub.pdf && (
-                          <Link
-                            href={pub.pdf}
-                            className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
-                          >
-                            <FileText size={13} /> PDF
-                          </Link>
-                        )}
                         {pub.code && (
                           <a
                             href={pub.code}

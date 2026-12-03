@@ -3,7 +3,7 @@
 import { publications, publicationStats, pubLevels } from '@/data/publications'
 import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { SectionTitle, Badge, LevelBadge, VenueMonogram } from '@/components/ui'
+import { SectionTitle, Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { ExternalLink, Code2 } from 'lucide-react'
 import Link from 'next/link'
@@ -75,11 +75,19 @@ export default function PublicationsPageClient() {
                               <VenueMonogram venueShort={p.venueShort} />
                             </span>
                             <div className="flex-1 min-w-0">
-                              <Link href={`/publications/${p.id}`} className="hover:text-accent transition-colors">
-                                <h4 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h4>
-                              </Link>
+                              {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                              {p.pdf ? (
+                                <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                                  <h4 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h4>
+                                </a>
+                              ) : (
+                                <Link href={`/publications/${p.id}`} className="hover:text-accent transition-colors">
+                                  <h4 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h4>
+                                </Link>
+                              )}
                               <p className="mt-1 text-sm text-slate-600">{p.authors.join(', ')}</p>
                               <div className="mt-2 flex flex-wrap items-center gap-2">
+                                {p.pdf && <PdfBadge href={p.pdf} />}
                                 <Badge variant="accent">{p.venueShort}</Badge>
                                 <Badge variant="default">{typeLabel[p.type]}</Badge>
                                 {pubLevels(p).map((lv) => (
@@ -95,11 +103,6 @@ export default function PublicationsPageClient() {
                                   <a href={p.doi} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-light">
                                     DOI <ExternalLink size={11} />
                                   </a>
-                                )}
-                                {p.pdf && (
-                                  <Link href={p.pdf} className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-light">
-                                    PDF <ExternalLink size={11} />
-                                  </Link>
                                 )}
                                 {p.code && (
                                   <a href={p.code} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-light">
