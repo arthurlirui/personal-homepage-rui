@@ -18,7 +18,7 @@ const pub: Publication = {
   pdf: '/uploads/papers/neat.pdf',
   // image: '/avatar.png',
   // teaser: '/uploads/teasers/neat.gif',
-  // code: 'https://github.com/arthurlirui/xxx',
+  code: 'https://github.com/darglein/NeAT',
 }
 
 export default pub

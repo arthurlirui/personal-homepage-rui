@@ -17,7 +17,7 @@ const pub: Publication = {
     'A parameter-efficient hierarchical adaptation method for 3D point cloud understanding. Introduces a ladder-style tuning architecture that adapts large point-cloud models to downstream tasks by updating only a small fraction of parameters, achieving competitive performance with substantially reduced trainable cost. († corresponding author)',
   // teaser: '/uploads/teasers/point-ladder-tuning.gif',
   pdf: '/uploads/papers/point-ladder-tuning.pdf',
-  // code: 'https://github.com/arthurlirui/xxx',
+  code: 'https://github.com/JunLinChang/ECCV2026-PLT',
 }
 
 export default pub
