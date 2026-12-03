@@ -33,6 +33,7 @@ export default function PublicationsPageClient() {
         {t.publicationsPage.title}
       </SectionTitle>
 
+      {/* 论文计数模块（暂时隐藏，需要时取消注释即可恢复）
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
         {stats.map((s) => (
           <div key={s.label} className="card p-4 text-center">
@@ -41,6 +42,7 @@ export default function PublicationsPageClient() {
           </div>
         ))}
       </div>
+      */}
 
       <div className="space-y-8">
         {years.map((year) => (
@@ -48,9 +50,11 @@ export default function PublicationsPageClient() {
             <h3 className="font-serif text-lg font-semibold text-slate-900 mb-4 flex items-center gap-3">
               {year}
               <span className="h-px flex-1 bg-slate-200" />
+              {/* 年份论文计数（暂时隐藏，需要时取消注释即可恢复）
               <span className="text-sm text-slate-400 font-sans font-normal">
                 {t.publicationsPage.papers(sorted.filter((p) => p.year === year).length)}
               </span>
+              */}
             </h3>
             <div className="space-y-4">
               {sorted
