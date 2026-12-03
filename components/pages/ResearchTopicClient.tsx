@@ -1,0 +1,233 @@
+'use client'
+
+import Link from 'next/link'
+import { useLang, pick } from '@/components/context/LanguageContext'
+import { ui } from '@/data/i18n'
+import { Badge, LevelBadge, VenueMonogram } from '@/components/ui'
+import ScrollReveal from '@/components/layout/ScrollReveal'
+import { publications, pubLevels } from '@/data/publications'
+import { projects } from '@/data/projects'
+import type { ResearchTopic } from '@/data/research'
+import { researchTopics } from '@/data/research'
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, Box, Camera, Waves, Scan, Bot } from 'lucide-react'
+
+const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box }
+
+export default function ResearchTopicClient({ topic }: { topic: ResearchTopic }) {
+  const { lang } = useLang()
+  const t = ui(lang)
+
+  const Icon = iconMap[topic.icon] ?? Box
+  const title = pick(topic.title, topic.titleZh, lang)
+  const subtitleTitle = lang === 'zh' ? topic.title : topic.titleZh
+  const description = pick(topic.description, topic.descriptionZh, lang)
+
+  const pubs = topic.relatedPubIds
+    .map((id) => publications.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const projs = projects.filter((p) => topic.relatedProjectIds.includes(p.id))
+  const otherTopics = researchTopics.filter((a) => a.id !== topic.id)
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative pt-28 pb-10 md:pt-32 md:pb-12 overflow-hidden border-b border-slate-100">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-16 left-1/3 w-80 h-80 bg-accent-subtle/40 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-50 rounded-full blur-3xl" />
+        </div>
+        <div className="max-w-[880px] mx-auto px-6">
+          <Link
+            href="/research"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
+          >
+            <ArrowLeft size={15} />
+            {t.researchTopic.backToResearch}
+          </Link>
+
+          <div className="mt-6 flex items-start gap-4">
+            <div className="w-14 h-14 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
+              <Icon size={28} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h1 className="text-2xl md:text-3xl font-serif font-semibold text-slate-900 leading-snug">
+                {title}
+              </h1>
+              <p className="mt-1 text-sm text-accent font-medium">{subtitleTitle}</p>
+            </div>
+          </div>
+
+          <p className="mt-5 text-slate-600 leading-relaxed">{description}</p>
+
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {topic.keywords.map((k) => (
+              <Badge key={k} variant="accent">
+                {k}
+              </Badge>
+            ))}
+          </div>
+
+          {/* 论文计数模块（暂时隐藏，需要时取消注释即可恢复）
+          <p className="mt-4 text-sm text-slate-500">{t.researchTopic.papersLabel(pubs.length)}</p>
+          */}
+        </div>
+      </section>
+
+      {/* 主题研究内容：逐篇介绍每篇论文 */}
+      <section className="section-container">
+        <div className="mb-8">
+          <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
+            {t.researchTopic.contentTitle}
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-500">{t.researchTopic.contentSubtitle}</p>
+          <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
+        </div>
+
+        <div className="space-y-6">
+          {pubs.map((pub, i) => {
+            const levels = pubLevels(pub)
+            const intro = topic.paperIntros.find((it) => it.pubId === pub.id)
+            return (
+              <ScrollReveal key={pub.id} delay={i * 0.06}>
+                <article className="card p-6">
+                  <div className="flex items-start gap-4">
+                    <span className="mt-0.5 shrink-0">
+                      <VenueMonogram venueShort={pub.venueShort} size="md" />
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <Link
+                        href={`/publications/${pub.id}`}
+                        className="font-serif text-lg font-semibold text-slate-900 hover:text-accent transition-colors leading-snug"
+                      >
+                        {pub.title}
+                      </Link>
+                      <p className="mt-1.5 text-sm text-slate-500">{pub.authors.join(', ')}</p>
+
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        <Badge variant="accent">{pub.venueShort}</Badge>
+                        <span className="text-xs text-slate-400">{pub.year}</span>
+                        {levels.map((lv) => (
+                          <LevelBadge key={lv.label} kind={lv.kind} label={lv.label} />
+                        ))}
+                        {intro && (
+                          <Badge variant="outline">{pick(intro.theme, intro.themeZh, lang)}</Badge>
+                        )}
+                      </div>
+
+                      {/* 三段式研究内容：问题 → 方法 → 成果 */}
+                      {intro ? (
+                        <div className="mt-4 space-y-2.5">
+                          <IntroRow label={t.researchTopic.problemLabel} text={pick(intro.problem, intro.problemZh, lang)} />
+                          <IntroRow label={t.researchTopic.methodLabel} text={pick(intro.method, intro.methodZh, lang)} />
+                          <IntroRow label={t.researchTopic.findingLabel} text={pick(intro.finding, intro.findingZh, lang)} />
+                        </div>
+                      ) : (
+                        pub.abstract && (
+                          <p className="mt-3 text-sm text-slate-600 leading-relaxed">{pub.abstract}</p>
+                        )
+                      )}
+
+                      <div className="mt-4 flex flex-wrap items-center gap-4">
+                        <Link
+                          href={`/publications/${pub.id}`}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-light transition-colors group"
+                        >
+                          {t.researchTopic.viewPaper}
+                          <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                        </Link>
+                        {pub.pdf && (
+                          <Link
+                            href={pub.pdf}
+                            className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
+                          >
+                            <FileText size={13} /> PDF
+                          </Link>
+                        )}
+                        {pub.code && (
+                          <a
+                            href={pub.code}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
+                          >
+                            <Code2 size={13} /> {t.researchTopic.code}
+                          </a>
+                        )}
+                        {pub.doi && (
+                          <a
+                            href={pub.doi}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
+                          >
+                            DOI <ExternalLink size={11} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            )
+          })}
+        </div>
+
+        {/* Related projects */}
+        {projs.length > 0 && (
+          <div className="mt-12">
+            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-4">
+              {t.researchTopic.relatedProjects}
+            </h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {projs.map((proj) => (
+                <div key={proj.id} className="card p-5">
+                  <h3 className="font-serif font-semibold text-slate-900">{proj.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{proj.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Other topics */}
+        <div className="mt-12 pt-8 border-t border-slate-100">
+          <h2 className="font-serif text-lg font-semibold text-slate-900 mb-4">
+            {t.researchTopic.otherTopics}
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {otherTopics.map((other) => {
+              const OtherIcon = iconMap[other.icon] ?? Box
+              const otherTitle = pick(other.title, other.titleZh, lang)
+              return (
+                <Link
+                  key={other.id}
+                  href={`/research/${other.id}`}
+                  className="card p-4 flex items-center gap-3 group"
+                >
+                  <span className="w-9 h-9 shrink-0 rounded-lg bg-accent-subtle text-accent flex items-center justify-center">
+                    <OtherIcon size={18} />
+                  </span>
+                  <span className="text-sm font-medium text-slate-700 group-hover:text-accent transition-colors leading-snug">
+                    {otherTitle}
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+// 三段式内容行：小标签（问题/方法/成果）+ 正文
+function IntroRow({ label, text }: { label: string; text: string }) {
+  return (
+    <div className="flex gap-3 text-sm">
+      <span className="shrink-0 w-12 pt-0.5 text-right text-xs font-semibold text-slate-400 tracking-wide">
+        {label}
+      </span>
+      <p className="flex-1 text-slate-600 leading-relaxed">{text}</p>
+    </div>
+  )
+}

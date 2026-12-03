@@ -54,6 +54,20 @@ export interface UIStrings {
     relatedProjects: string
     viewAllPubs: string
     viewAllProjects: string
+    exploreTopic: string
+  }
+  researchTopic: {
+    backToResearch: string
+    papersLabel: (n: number) => string
+    viewPaper: string
+    relatedProjects: string
+    otherTopics: string
+    code: string
+    contentTitle: string
+    contentSubtitle: string
+    problemLabel: string
+    methodLabel: string
+    findingLabel: string
   }
   publicationsPage: {
     title: string
@@ -177,7 +191,7 @@ const en: UIStrings = {
   },
   researchPreview: {
     title: 'Research Directions',
-    subtitle: 'From 3D reconstruction and computational imaging to real-time holographic communication',
+    subtitle: 'From tomographic reconstruction and computational imaging to scene understanding and robotics',
     viewAll: 'View all research directions',
   },
   paperHighlights: {
@@ -205,11 +219,25 @@ const en: UIStrings = {
   },
   researchPage: {
     title: 'Research Directions',
-    subtitle: 'Three directions connecting 3D reconstruction, computational imaging, and real-time holographic communication',
+    subtitle: 'Four research topics spanning tomographic reconstruction, scene understanding, computational imaging, and robotics',
     relatedPubs: 'Related Publications',
     relatedProjects: 'Related Projects',
     viewAllPubs: 'View all publications',
     viewAllProjects: 'View all projects',
+    exploreTopic: 'Explore this topic',
+  },
+  researchTopic: {
+    backToResearch: 'Back to research directions',
+    papersLabel: (n) => `${n} papers`,
+    viewPaper: 'View details',
+    relatedProjects: 'Related Projects',
+    otherTopics: 'Explore other topics',
+    code: 'Code',
+    contentTitle: 'Research Content',
+    contentSubtitle: 'A thematic walk-through of each paper: the problem it tackles, the method it proposes, and what it achieves',
+    problemLabel: 'Problem',
+    methodLabel: 'Method',
+    findingLabel: 'Findings',
   },
   publicationsPage: {
     title: 'Publications',
@@ -350,7 +378,7 @@ const zh: UIStrings = {
   },
   researchPreview: {
     title: '研究方向',
-    subtitle: '从三维重建与计算成像到实时全息通信',
+    subtitle: '从层析重建与计算成像到场景理解与机器人',
     viewAll: '查看全部研究方向',
   },
   paperHighlights: {
@@ -378,11 +406,25 @@ const zh: UIStrings = {
   },
   researchPage: {
     title: '研究方向',
-    subtitle: '三个方向打通三维重建、计算成像与实时全息通信',
+    subtitle: '四大研究专题，贯通层析重建、场景理解、计算成像与机器人',
     relatedPubs: '相关论文',
     relatedProjects: '相关项目',
     viewAllPubs: '查看全部论文',
     viewAllProjects: '查看全部项目',
+    exploreTopic: '进入专题',
+  },
+  researchTopic: {
+    backToResearch: '返回研究方向',
+    papersLabel: (n) => `${n} 篇论文`,
+    viewPaper: '查看详情',
+    relatedProjects: '相关项目',
+    otherTopics: '浏览其他专题',
+    code: '代码',
+    contentTitle: '主题研究内容',
+    contentSubtitle: '逐篇解读每篇论文：面对的问题、提出的方法与取得的成果',
+    problemLabel: '问题',
+    methodLabel: '方法',
+    findingLabel: '成果',
   },
   publicationsPage: {
     title: '学术论文',

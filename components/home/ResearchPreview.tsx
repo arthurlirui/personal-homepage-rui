@@ -5,10 +5,10 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, LinkButton, Badge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { Box, Camera, Waves, Sparkles } from 'lucide-react'
+import { Box, Camera, Waves, Scan, Bot, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 
-const iconMap = { box: Box, camera: Camera, waves: Waves, sparkles: Sparkles }
+const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Sparkles }
 
 export default function ResearchPreview() {
   const { lang } = useLang()
@@ -17,14 +17,14 @@ export default function ResearchPreview() {
   return (
     <section className="section-container">
       <SectionTitle subtitle={t.researchPreview.subtitle}>{t.researchPreview.title}</SectionTitle>
-      <div className="grid md:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
           const title = pick(area.title, area.titleZh, lang)
           const summary = pick(area.summary, area.summaryZh, lang)
           return (
             <ScrollReveal key={area.id} delay={i * 0.1}>
-              <Link href="/research" className="card p-6 block h-full">
+              <Link href={`/research/${area.id}`} className="card p-6 block h-full">
                 <div className="w-10 h-10 rounded-lg bg-accent-subtle text-accent flex items-center justify-center mb-4">
                   <Icon size={20} />
                 </div>
