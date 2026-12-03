@@ -12,6 +12,8 @@ const pub: Publication = {
   type: 'conference',
   featured: true,
   ccf: 'B',
+  abstract:
+    'Represents the reconstruction volume with geometry-adaptive 3D convex polyhedra whose shapes conform to object structure, improving tomographic reconstruction quality under sparse and degraded measurements. († corresponding author)',
   // teaser: '/uploads/teasers/geometry-adaptive-polyhedron.gif',
   // pdf: '/uploads/papers/geometry-adaptive-polyhedron.pdf',
   // code: 'https://github.com/arthurlirui/xxx',

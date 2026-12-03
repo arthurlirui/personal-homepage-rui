@@ -12,6 +12,8 @@ const pub: Publication = {
   type: 'conference',
   featured: true,
   ccf: 'C',
+  abstract:
+    'Compresses dynamic neural radiance fields with a discrete wavelet transform and learnable codebooks, yielding a compact dynamic NeRF representation that preserves rendering quality while greatly reducing storage and computation. († corresponding author)',
   // teaser: '/uploads/teasers/cwc-dnerf.gif',
   // pdf: '/uploads/papers/cwc-dnerf.pdf',
   // code: 'https://github.com/arthurlirui/xxx',

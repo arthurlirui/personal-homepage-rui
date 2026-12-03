@@ -17,6 +17,8 @@ const pub: Publication = {
   type: 'journal',
   featured: true,
   ccf: 'C',
+  abstract:
+    'Introduces adaptive differentiable grids for cryo-electron tomography, jointly optimizing grid geometry and volume appearance within a differentiable forward projector to reconstruct and denoise cryo-ET tilt series with extremely low signal-to-noise ratio.',
   // teaser: '/uploads/teasers/adaptive-diff-grids-cryo-et.gif',
   // pdf: '/uploads/papers/adaptive-diff-grids-cryo-et.pdf',
   // code: 'https://github.com/arthurlirui/xxx',

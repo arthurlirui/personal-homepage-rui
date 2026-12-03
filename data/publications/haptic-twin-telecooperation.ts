@@ -12,6 +12,8 @@ const pub: Publication = {
   type: 'journal',
   featured: true,
   ccf: 'C',
+  abstract:
+    'Presents the implementation and open challenges of haptic twins for the Internet of Robotic Things (IoRT) — maintaining a synchronized digital counterpart of a remote robot’s force and motion state to support immersive telecooperation, with discussion of latency, fidelity, and system integration.',
   // teaser: '/uploads/teasers/haptic-twin-telecooperation.gif',
   // pdf: '/uploads/papers/haptic-twin-telecooperation.pdf',
   // code: 'https://github.com/arthurlirui/xxx',

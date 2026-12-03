@@ -14,6 +14,8 @@ const pub: Publication = {
   featured: true,
   ccf: 'A',
   csrankings: true,
+  abstract:
+    'Represents the scanned object as a material-aware temporal Gaussian field for continuous-time tomographic reconstruction, capturing changes of the object during the scan and enabling high-quality volume recovery from continuous projection streams. († corresponding author)',
   // teaser: '/uploads/teasers/mat-gaussian.gif',
   // pdf: '/uploads/papers/mat-gaussian.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
