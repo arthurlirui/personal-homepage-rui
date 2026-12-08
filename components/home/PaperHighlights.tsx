@@ -22,8 +22,8 @@ export default function PaperHighlights() {
     .slice(0, 7)
 
   return (
-    <section className="section-container bg-surface-muted/50">
-      <SectionTitle subtitle={t.paperHighlights.subtitle}>{t.paperHighlights.title}</SectionTitle>
+    <section className="section-container section-compact bg-surface-muted/50">
+      <SectionTitle compact subtitle={t.paperHighlights.subtitle}>{t.paperHighlights.title}</SectionTitle>
       <div className="space-y-4">
         {featured.map((p, i) => (
           <ScrollReveal key={p.id} delay={i * 0.06}>

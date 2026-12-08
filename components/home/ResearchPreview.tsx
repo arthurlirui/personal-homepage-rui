@@ -15,9 +15,10 @@ export default function ResearchPreview() {
   const t = ui(lang)
 
   return (
-    <section className="section-container">
-      <SectionTitle subtitle={t.researchPreview.subtitle}>{t.researchPreview.title}</SectionTitle>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <section className="section-container section-compact">
+      <SectionTitle compact subtitle={t.researchPreview.subtitle}>{t.researchPreview.title}</SectionTitle>
+      {/* 2x2 研究方向矩阵 */}
+      <div className="grid sm:grid-cols-2 gap-5">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
           const title = pick(area.title, area.titleZh, lang)

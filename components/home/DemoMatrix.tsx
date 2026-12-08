@@ -19,8 +19,8 @@ export default function DemoMatrix() {
   const t = ui(lang)
 
   return (
-    <section className="section-container">
-      <SectionTitle subtitle={t.demoMatrix.subtitle}>{t.demoMatrix.title}</SectionTitle>
+    <section className="section-container section-compact">
+      <SectionTitle compact subtitle={t.demoMatrix.subtitle}>{t.demoMatrix.title}</SectionTitle>
 
       <div className="grid md:grid-cols-3 gap-5">
         {startupDemos.map((demo, i) => (

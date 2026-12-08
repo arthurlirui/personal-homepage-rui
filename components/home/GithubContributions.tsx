@@ -131,7 +131,7 @@ export default function GithubContributions() {
   }
 
   return (
-    <section className="section-container bg-surface-muted/50">
+    <section className="section-container section-compact bg-surface-muted/50">
       <div className="flex items-center gap-2 mb-6">
         <GitCommitHorizontal size={20} className="text-accent" />
         <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">

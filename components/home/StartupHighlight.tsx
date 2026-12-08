@@ -27,8 +27,8 @@ export default function StartupHighlight() {
   const topLevel = startups.filter((s) => !s.parentId)
 
   return (
-    <section className="section-container">
-      <SectionTitle subtitle={t.startupHighlight.subtitle}>
+    <section className="section-container section-compact">
+      <SectionTitle compact subtitle={t.startupHighlight.subtitle}>
         {t.startupHighlight.title}
       </SectionTitle>
       <div className="space-y-5">

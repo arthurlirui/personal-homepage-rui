@@ -6,9 +6,17 @@ import Link from 'next/link'
 import { ExternalLink, FileText } from 'lucide-react'
 import { useLang } from '@/components/context/LanguageContext'
 
-export function SectionTitle({ children, subtitle }: { children: ReactNode; subtitle?: string }) {
+export function SectionTitle({
+  children,
+  subtitle,
+  compact,
+}: {
+  children: ReactNode
+  subtitle?: string
+  compact?: boolean
+}) {
   return (
-    <div className="mb-10">
+    <div className={compact ? 'mb-6' : 'mb-10'}>
       <h2 className="text-2xl md:text-3xl font-serif font-semibold text-slate-900">{children}</h2>
       {subtitle && <p className="mt-2 text-slate-500">{subtitle}</p>}
       <div className="mt-3 h-0.5 w-12 bg-accent rounded-full" />
