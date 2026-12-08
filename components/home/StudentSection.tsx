@@ -15,9 +15,7 @@ export default function StudentSection() {
 
   return (
     <section className="section-container section-compact">
-      <SectionTitle compact subtitle={t.students.subtitle}>
-        {t.students.title}
-      </SectionTitle>
+      <SectionTitle compact>{t.students.title}</SectionTitle>
 
       <div className="grid md:grid-cols-2 gap-5">
         {students.map((student, i) => (

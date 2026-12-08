@@ -77,7 +77,6 @@ export interface UIStrings {
   }
   students: {
     title: string
-    subtitle: string
     enrolled: (year: number) => string
     firstAuthorPubs: string
     viewAllPubs: string
@@ -259,8 +258,7 @@ const en: UIStrings = {
     reload: 'Reload preview',
   },
   students: {
-    title: 'PhD Students',
-    subtitle: 'Currently advising two doctoral students — with their first-author publications',
+    title: 'PhD Supervision',
     enrolled: (year) => `since ${year}`,
     firstAuthorPubs: 'Selected Publications',
     viewAllPubs: 'View all publications',
@@ -460,7 +458,6 @@ const zh: UIStrings = {
   },
   students: {
     title: '指导博士生',
-    subtitle: '当前指导两名博士生 · 列举其第一作者中稿论文',
     enrolled: (year) => `${year} 级入学`,
     firstAuthorPubs: '第一作者中稿论文',
     viewAllPubs: '查看全部论文',
