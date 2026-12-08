@@ -16,7 +16,7 @@ export default function ResearchPreview() {
 
   return (
     <section className="section-container section-compact">
-      <SectionTitle compact subtitle={t.researchPreview.subtitle}>{t.researchPreview.title}</SectionTitle>
+      <SectionTitle compact>{t.researchPreview.title}</SectionTitle>
       {/* 2x2 研究方向矩阵 */}
       <div className="grid sm:grid-cols-2 gap-5">
         {researchAreas.map((area, i) => {

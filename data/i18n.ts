@@ -252,7 +252,7 @@ const en: UIStrings = {
     findingLabel: 'Findings',
   },
   demoMatrix: {
-    title: 'Startup Project',
+    title: 'Startup Projects',
     subtitle: 'Live in-browser previews of three venture demos — small windows on the left, click through to explore',
     visit: 'Visit site',
     reload: 'Reload preview',

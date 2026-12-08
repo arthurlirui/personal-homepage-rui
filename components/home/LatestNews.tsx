@@ -45,7 +45,7 @@ export default function LatestNews() {
 
   return (
     <section className="section-container section-compact bg-surface-muted/50">
-      <SectionTitle compact subtitle={t.latestNews.subtitle}>{t.latestNews.title}</SectionTitle>
+      <SectionTitle compact>{t.latestNews.title}</SectionTitle>
       <div className="space-y-3">
         {items.map((n, i) => {
           const Icon = typeIcon[n.type] ?? FileText

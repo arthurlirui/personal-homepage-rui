@@ -28,9 +28,7 @@ export default function StartupHighlight() {
 
   return (
     <section className="section-container section-compact">
-      <SectionTitle compact subtitle={t.startupHighlight.subtitle}>
-        {t.startupHighlight.title}
-      </SectionTitle>
+      <SectionTitle compact>{t.startupHighlight.title}</SectionTitle>
       <div className="space-y-5">
         {topLevel.map((s, i) => {
           const Icon = iconMap[s.icon] ?? TrendingUp
