@@ -432,7 +432,7 @@ export interface StartupDemo {
   taglineZh: string
   relatedStartupId?: string // 关联的创业项目（可选）
   accent: string // tailwind 配色，用于图标底色
-  icon: 'palette' | 'gamepad-2' | 'building-2'
+  icon: 'palette' | 'gamepad-2' | 'building-2' | 'file-text'
 }
 
 export const startupDemos: StartupDemo[] = [
@@ -470,5 +470,15 @@ export const startupDemos: StartupDemo[] = [
       '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
     accent: 'bg-sky-50 text-sky-700',
     icon: 'building-2',
+  },
+  {
+    id: 'research',
+    name: 'CloudBrain Research Copilot',
+    nameZh: '鹏城云脑 · 科研合伙人',
+    url: 'https://research.arthurlirui.com',
+    tagline: 'Daily top-conference paper briefings and an AI paper-writing copilot.',
+    taglineZh: '每日顶会论文速递与 AI 论文写作助手。',
+    accent: 'bg-emerald-50 text-emerald-700',
+    icon: 'file-text',
   },
 ]

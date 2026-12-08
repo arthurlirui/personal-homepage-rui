@@ -6,12 +6,13 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { Palette, Gamepad2, Building2, ExternalLink, RotateCw } from 'lucide-react'
+import { Palette, Gamepad2, Building2, FileText, ExternalLink, RotateCw } from 'lucide-react'
 
 const iconMap = {
   palette: Palette,
   'gamepad-2': Gamepad2,
   'building-2': Building2,
+  'file-text': FileText,
 }
 
 export default function DemoMatrix() {
@@ -22,7 +23,8 @@ export default function DemoMatrix() {
     <section className="section-container section-compact">
       <SectionTitle compact>{t.demoMatrix.title}</SectionTitle>
 
-      <div className="grid md:grid-cols-3 gap-5">
+      {/* 2x2 演示矩阵 */}
+      <div className="grid sm:grid-cols-2 gap-5">
         {startupDemos.map((demo, i) => (
           <ScrollReveal key={demo.id} delay={i * 0.1}>
             <DemoWindow demo={demo} lang={lang} visitLabel={t.demoMatrix.visit} reloadLabel={t.demoMatrix.reload} />
