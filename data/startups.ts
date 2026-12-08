@@ -419,3 +419,56 @@ export const startups: Startup[] = [
     icon: 'sparkles',
   },
 ]
+
+// ─── 创业项目在线演示（Demo 矩阵）──────────────────────────
+// 首页"创业项目演示"板块：以浏览器小窗口（iframe）实时预览各站点，
+// 按创业项目矩阵组织。站点需允许被 iframe 嵌入（无 X-Frame-Options 限制）。
+export interface StartupDemo {
+  id: string
+  name: string
+  nameZh: string
+  url: string
+  tagline: string
+  taglineZh: string
+  relatedStartupId?: string // 关联的创业项目（可选）
+  accent: string // tailwind 配色，用于图标底色
+  icon: 'palette' | 'gamepad-2' | 'building-2'
+}
+
+export const startupDemos: StartupDemo[] = [
+  {
+    id: 'art',
+    name: 'AIforEducation · Digital Art Gallery',
+    nameZh: 'AI 教育 · 数字艺术画廊',
+    url: 'https://art.arthurlirui.com',
+    tagline:
+      'A 3D WebGL gallery of nine research projects and papers at the intersection of AI, education and art.',
+    taglineZh:
+      '三维 WebGL 展示画廊，呈现 AI、教育与艺术交叉方向的九个研究项目与论文。',
+    relatedStartupId: 'ai-for-education',
+    accent: 'bg-amber-50 text-amber-700',
+    icon: 'palette',
+  },
+  {
+    id: 'game',
+    name: 'AI Interactive Game',
+    nameZh: 'AI 互动游戏',
+    url: 'https://game.arthurlirui.com',
+    tagline: 'An AI-driven interactive game experience, bringing research models into playable demos.',
+    taglineZh: 'AI 驱动的互动游戏体验，把研究模型带进可玩演示。',
+    accent: 'bg-violet-50 text-violet-700',
+    icon: 'gamepad-2',
+  },
+  {
+    id: 'citysim',
+    name: 'AIRobotSim · City Simulation',
+    nameZh: 'AIRobotSim · 城市仿真',
+    url: 'https://citysim.arthurlirui.com',
+    tagline:
+      'City-scale digital twin and multi-robot swarm simulation built on 3D Gaussian Splatting, URDF robots and physics-grade sensor models.',
+    taglineZh:
+      '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
+    accent: 'bg-sky-50 text-sky-700',
+    icon: 'building-2',
+  },
+]

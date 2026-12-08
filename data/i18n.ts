@@ -69,6 +69,12 @@ export interface UIStrings {
     methodLabel: string
     findingLabel: string
   }
+  demoMatrix: {
+    title: string
+    subtitle: string
+    visit: string
+    reload: string
+  }
   publicationsPage: {
     title: string
     subtitle: (total: number, journal: number, conference: number, preprint: number) => string
@@ -238,6 +244,12 @@ const en: UIStrings = {
     problemLabel: 'Problem',
     methodLabel: 'Method',
     findingLabel: 'Findings',
+  },
+  demoMatrix: {
+    title: 'Startup Demo Matrix',
+    subtitle: 'Live in-browser previews of three venture demos — small windows on the left, click through to explore',
+    visit: 'Visit site',
+    reload: 'Reload preview',
   },
   publicationsPage: {
     title: 'Publications',
@@ -425,6 +437,12 @@ const zh: UIStrings = {
     problemLabel: '问题',
     methodLabel: '方法',
     findingLabel: '成果',
+  },
+  demoMatrix: {
+    title: '创业项目演示矩阵',
+    subtitle: '三大创业项目在线演示 · 小窗口实时预览，点击直达探索',
+    visit: '访问网站',
+    reload: '重新加载预览',
   },
   publicationsPage: {
     title: '学术论文',
