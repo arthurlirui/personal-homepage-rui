@@ -75,6 +75,13 @@ export interface UIStrings {
     visit: string
     reload: string
   }
+  students: {
+    title: string
+    subtitle: string
+    enrolled: (year: number) => string
+    firstAuthorPubs: string
+    viewAllPubs: string
+  }
   publicationsPage: {
     title: string
     subtitle: (total: number, journal: number, conference: number, preprint: number) => string
@@ -250,6 +257,13 @@ const en: UIStrings = {
     subtitle: 'Live in-browser previews of three venture demos — small windows on the left, click through to explore',
     visit: 'Visit site',
     reload: 'Reload preview',
+  },
+  students: {
+    title: 'PhD Students',
+    subtitle: 'Currently advising two doctoral students — with their first-author publications',
+    enrolled: (year) => `since ${year}`,
+    firstAuthorPubs: 'First-author Publications',
+    viewAllPubs: 'View all publications',
   },
   publicationsPage: {
     title: 'Publications',
@@ -443,6 +457,13 @@ const zh: UIStrings = {
     subtitle: '三大创业项目在线演示 · 小窗口实时预览，点击直达探索',
     visit: '访问网站',
     reload: '重新加载预览',
+  },
+  students: {
+    title: '指导博士生',
+    subtitle: '当前指导两名博士生 · 列举其第一作者中稿论文',
+    enrolled: (year) => `${year} 级入学`,
+    firstAuthorPubs: '第一作者中稿论文',
+    viewAllPubs: '查看全部论文',
   },
   publicationsPage: {
     title: '学术论文',
