@@ -262,7 +262,7 @@ const en: UIStrings = {
     title: 'PhD Students',
     subtitle: 'Currently advising two doctoral students — with their first-author publications',
     enrolled: (year) => `since ${year}`,
-    firstAuthorPubs: 'First-author Publications',
+    firstAuthorPubs: 'Selected Publications',
     viewAllPubs: 'View all publications',
   },
   publicationsPage: {
