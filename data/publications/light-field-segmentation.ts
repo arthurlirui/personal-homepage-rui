@@ -17,7 +17,7 @@ const pub: Publication = {
   abstract:
     'A new light field segmentation method respecting texture appearance, depth consistency, and occlusion. Creates well-shaped segments robust to viewpoint changes; hierarchical — a single optimization yields a whole hierarchy of segmentations. Uses a submodular objective function optimized greedily; introduces a "disjoint tree" data structure for efficient submodular optimization on very large graphs.',
   // teaser: '/uploads/teasers/light-field-segmentation.gif',
-  // pdf: '/uploads/papers/light-field-segmentation.pdf',
+  pdf: '/uploads/papers/light-field-segmentation.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 

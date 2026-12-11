@@ -17,7 +17,7 @@ const pub: Publication = {
   abstract:
     'Generalizes reflection removal to real-world complex light interactions. Learning framework for supervised reflection separation with a polarization-guided ray-tracing model. Uses a polarization sensor capturing 4 linearly polarized photos simultaneously. A new polarization-guided image formation model plus supervised learning for the ray-tracing model yields unprecedented reconstruction quality on real and synthetic data. († equal contribution)',
   // teaser: '/uploads/teasers/reflection-separation.gif',
-  // pdf: '/uploads/papers/reflection-separation.pdf',
+  pdf: '/uploads/papers/reflection-separation.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
 }
 
