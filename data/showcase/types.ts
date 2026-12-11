@@ -21,6 +21,10 @@ export interface ShowcaseMedia {
   caption?: string
   captionZh?: string
   poster?: string
+  // 仅本地视频：autoplay 时静音循环自动播放（无控制条），适合短视频 teaser 墙；
+  // ratio='square' 用 1:1 容器 + contain 展示近方形的 CT/扫描体渲染视频，避免 16:9 裁切。
+  autoplay?: boolean
+  ratio?: 'wide' | 'square'
 }
 
 // 数据指标行（沿用 startups.ts 的双语惯例：label/labelEn + value/valueEn）
@@ -36,7 +40,7 @@ export type ShowcaseBlock =
   | { type: 'paragraph'; text: string; textZh: string }
   | { type: 'bullets'; items: string[]; itemsZh: string[] }
   | { type: 'image'; media: ShowcaseMedia }
-  | { type: 'gallery'; images: ShowcaseMedia[] }
+  | { type: 'gallery'; images: ShowcaseMedia[]; cols?: 2 | 3 }
   | { type: 'video'; media: ShowcaseMedia }
   | { type: 'quote'; text: string; textZh: string }
   | { type: 'metrics'; items: ShowcaseMetric[] }

@@ -140,12 +140,32 @@ export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
       />
     )
   } else {
+    // autoplay：静音循环自动播放，作短视频 teaser；ratio='square'：1:1 contain，不裁切近方形视频
+    const autoplay = media.autoplay ?? false
+    const square = media.ratio === 'square'
+    // React 只把 muted 写成 attribute（非 property），部分浏览器会因此拦截自动播放；
+    // 且挂载瞬间调用 play() 会被 <source> 触发的 load 算法 abort 掉，
+    // 因此显式设置 muted property，并在 canplay 就绪后再触发播放。
+    const videoRef = (el: HTMLVideoElement | null) => {
+      if (!el || !autoplay) return
+      el.muted = true
+      const tryPlay = () => {
+        void el.play().catch(() => {})
+      }
+      if (el.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) tryPlay()
+      else el.addEventListener('canplay', tryPlay, { once: true })
+    }
     embed = (
       <video
-        controls
-        preload="metadata"
+        ref={videoRef}
+        controls={!autoplay}
+        autoPlay={autoplay}
+        muted={autoplay}
+        loop={autoplay}
+        playsInline={autoplay}
+        preload={autoplay ? 'auto' : 'metadata'}
         poster={media.poster}
-        className="w-full h-full object-cover bg-slate-900"
+        className={`w-full h-full ${square ? 'object-contain' : 'object-cover'} bg-slate-900`}
       >
         <source src={media.src} />
       </video>
@@ -154,7 +174,9 @@ export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
 
   return (
     <figure>
-      <div className="aspect-video rounded-xl overflow-hidden border border-slate-100 shadow-sm bg-slate-900">
+      <div
+        className={`${media.ratio === 'square' ? 'aspect-square' : 'aspect-video'} rounded-xl overflow-hidden border border-slate-100 shadow-sm bg-slate-900`}
+      >
         {embed}
       </div>
       {caption && <figcaption className="mt-2 text-xs text-slate-500 text-center">{caption}</figcaption>}

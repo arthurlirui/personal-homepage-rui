@@ -24,6 +24,7 @@ import aiForEducation from './ai-for-education'
 import uavTrackingSystem from './uav-tracking-system'
 import paperStudio from './paper-studio'
 import neatPaper from './neat-paper'
+import ctTomography from './ct-tomography'
 
 import type { Showcase } from './types'
 
@@ -36,4 +37,5 @@ export const allShowcases: Showcase[] = [
   uavTrackingSystem,
   paperStudio,
   neatPaper,
+  ctTomography,
 ].sort((a, b) => b.date.localeCompare(a.date))

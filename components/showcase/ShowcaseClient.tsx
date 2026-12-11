@@ -70,10 +70,10 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
         return <ShowcaseImage key={key} media={block.media} />
       case 'gallery':
         return (
-          <div key={key} className="grid gap-4 sm:grid-cols-2">
-            {block.images.map((img, i) => (
-              <ShowcaseImage key={i} media={img} />
-            ))}
+          <div key={key} className={`grid gap-4 ${block.cols === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+            {block.images.map((img, i) =>
+              img.type === 'video' ? <ShowcaseVideo key={i} media={img} /> : <ShowcaseImage key={i} media={img} />
+            )}
           </div>
         )
       case 'video':
