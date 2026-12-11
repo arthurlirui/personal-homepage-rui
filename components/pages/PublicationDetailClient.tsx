@@ -1,10 +1,11 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { useLang } from '@/components/context/LanguageContext'
+import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { Badge, LevelBadge, LinkButton, VenueMonogram, PdfBadge } from '@/components/ui'
-import { ArrowLeft, ExternalLink, Code2, BookOpen, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, ExternalLink, PenLine } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
 
@@ -18,6 +19,21 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
   const { lang } = useLang()
   const t = ui(lang)
   const levels = pubLevels(pub)
+  const [copied, setCopied] = useState(false)
+
+  const abstract = pick(pub.abstract ?? '', pub.abstractZh ?? pub.abstract ?? '', lang)
+  const hasZhAbstract = Boolean(pub.abstractZh)
+
+  const copyBibtex = async () => {
+    if (!pub.bibtex) return
+    try {
+      await navigator.clipboard.writeText(pub.bibtex)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // 剪贴板不可用时静默失败，用户仍可手动选择文本复制
+    }
+  }
 
   return (
     <div>
@@ -77,16 +93,38 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
           </figure>
         )}
 
-        {/* Abstract */}
-        {pub.abstract ? (
+        {/* Abstract（双语：有 abstractZh 时按语言切换） */}
+        {abstract ? (
           <div>
             <h2 className="font-serif text-lg font-semibold text-slate-900 mb-3">
               {t.publicationDetail.abstract}
             </h2>
-            <p className="text-slate-700 leading-relaxed">{pub.abstract}</p>
+            <p className="text-slate-700 leading-relaxed" lang={hasZhAbstract && lang === 'zh' ? 'zh' : 'en'}>
+              {abstract}
+            </p>
           </div>
         ) : (
           <p className="text-slate-500 italic">{t.publicationDetail.noAbstract}</p>
+        )}
+
+        {/* BibTeX */}
+        {pub.bibtex && (
+          <div className="mt-8">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="font-serif text-lg font-semibold text-slate-900">{t.publicationDetail.bibtex}</h2>
+              <button
+                type="button"
+                onClick={copyBibtex}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+              >
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                {copied ? t.publicationDetail.copied : t.publicationDetail.copy}
+              </button>
+            </div>
+            <pre className="rounded-xl bg-slate-50 border border-slate-100 p-4 text-xs md:text-sm text-slate-700 overflow-x-auto leading-relaxed">
+              <code>{pub.bibtex}</code>
+            </pre>
+          </div>
         )}
 
         {/* Links */}
@@ -114,16 +152,45 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
           )}
         </div>
 
-        {/* Related project */}
-        {pub.projectSlug && (
-          <div className="mt-8 p-4 rounded-lg bg-surface-muted/50 border border-slate-100">
-            <Link
-              href={`/projects/${pub.projectSlug}`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors group"
-            >
-              {t.publicationDetail.viewProject}
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
+        {/* Related: project / showcase / blog */}
+        {(pub.projectSlug || pub.showcaseSlug || pub.blogId) && (
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {pub.showcaseSlug && (
+              <Link
+                href={`/showcase/${pub.showcaseSlug}`}
+                className="group flex items-center justify-between gap-3 p-4 rounded-lg bg-surface-muted/50 border border-slate-100 hover:border-accent/40 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+                  <BookOpen size={15} />
+                  {t.publicationDetail.viewShowcase}
+                </span>
+                <ArrowRight size={14} className="text-slate-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            )}
+            {pub.blogId && (
+              <Link
+                href={`/blog/${pub.blogId}`}
+                className="group flex items-center justify-between gap-3 p-4 rounded-lg bg-surface-muted/50 border border-slate-100 hover:border-accent/40 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+                  <PenLine size={15} />
+                  {t.publicationDetail.viewBlog}
+                </span>
+                <ArrowRight size={14} className="text-slate-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            )}
+            {pub.projectSlug && (
+              <Link
+                href={`/projects/${pub.projectSlug}`}
+                className="group flex items-center justify-between gap-3 p-4 rounded-lg bg-surface-muted/50 border border-slate-100 hover:border-accent/40 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+                  <BookOpen size={15} />
+                  {t.publicationDetail.viewProject}
+                </span>
+                <ArrowRight size={14} className="text-slate-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </div>
         )}
 

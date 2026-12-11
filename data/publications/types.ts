@@ -18,12 +18,16 @@ export interface Publication {
   ccf?: 'A' | 'B' | 'C'
   csrankings?: boolean
   abstract?: string
+  abstractZh?: string // 中文摘要（详情页按语言切换显示）
   doi?: string
   pdf?: string
   code?: string
   teaser?: string // teaser image or GIF path, e.g. '/uploads/teasers/neat.gif'
   projectSlug?: string
   image?: string
+  bibtex?: string // BibTeX 引用条目，详情页展示并支持一键复制
+  showcaseSlug?: string // 关联演示页 /showcase/[slug]
+  blogId?: string // 关联博文 /blog/[id]
 }
 
 // 作者列表中 "admin" 代表本人 Rui Li

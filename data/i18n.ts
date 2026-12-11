@@ -118,6 +118,11 @@ export interface UIStrings {
     viewProject: string
     noAbstract: string
     code: string
+    bibtex: string
+    viewShowcase: string
+    viewBlog: string
+    copy: string
+    copied: string
   }
   startupPage: {
     badge: string
@@ -152,6 +157,8 @@ export interface UIStrings {
     subtitle: string
     comingSoon: string
     readTime: string
+    readPost: string
+    backToBlog: string
   }
   coursesPage: {
     title: string
@@ -302,6 +309,11 @@ const en: UIStrings = {
     viewProject: 'View related project',
     noAbstract: 'No abstract available.',
     code: 'Code',
+    bibtex: 'BibTeX',
+    viewShowcase: 'View project page',
+    viewBlog: 'Read the blog post',
+    copy: 'Copy BibTeX',
+    copied: 'Copied',
   },
   startupPage: {
     badge: 'Independent Projects',
@@ -349,6 +361,8 @@ const en: UIStrings = {
     subtitle: 'Research insights and technical deep-dives from computational imaging to neural rendering',
     comingSoon: 'Coming Soon',
     readTime: 'min read',
+    readPost: 'Read post',
+    backToBlog: 'Back to blog',
   },
   coursesPage: {
     title: 'Courses',
@@ -500,6 +514,11 @@ const zh: UIStrings = {
     viewProject: '查看相关项目',
     noAbstract: '暂无摘要',
     code: '代码',
+    bibtex: 'BibTeX',
+    viewShowcase: '查看项目页',
+    viewBlog: '阅读博文',
+    copy: '复制 BibTeX',
+    copied: '已复制',
   },
   startupPage: {
     badge: '独立项目',
@@ -546,6 +565,8 @@ const zh: UIStrings = {
     subtitle: '从计算成像到神经渲染的研究洞察与技术深度解析',
     comingSoon: '即将发布',
     readTime: '分钟阅读',
+    readPost: '阅读全文',
+    backToBlog: '返回博客',
   },
   coursesPage: {
     title: '课程',
