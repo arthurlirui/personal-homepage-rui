@@ -115,6 +115,7 @@ export interface UIStrings {
   publicationDetail: {
     backToPubs: string
     abstract: string
+    highlights: string
     viewProject: string
     noAbstract: string
     code: string
@@ -306,6 +307,7 @@ const en: UIStrings = {
   publicationDetail: {
     backToPubs: 'Back to publications',
     abstract: 'Abstract',
+    highlights: 'Highlights',
     viewProject: 'View related project',
     noAbstract: 'No abstract available.',
     code: 'Code',
@@ -511,6 +513,7 @@ const zh: UIStrings = {
   publicationDetail: {
     backToPubs: '返回论文列表',
     abstract: '摘要',
+    highlights: '核心贡献',
     viewProject: '查看相关项目',
     noAbstract: '暂无摘要',
     code: '代码',

@@ -19,6 +19,8 @@ export interface Publication {
   csrankings?: boolean
   abstract?: string
   abstractZh?: string // 中文摘要（详情页按语言切换显示）
+  highlights?: string[] // 核心贡献要点（详情页摘要下方展示，可选）
+  highlightsZh?: string[]
   doi?: string
   pdf?: string
   code?: string

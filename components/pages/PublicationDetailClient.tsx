@@ -23,6 +23,7 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
 
   const abstract = pick(pub.abstract ?? '', pub.abstractZh ?? pub.abstract ?? '', lang)
   const hasZhAbstract = Boolean(pub.abstractZh)
+  const highlights = pick(pub.highlights ?? [], pub.highlightsZh ?? pub.highlights ?? [], lang)
 
   const copyBibtex = async () => {
     if (!pub.bibtex) return
@@ -105,6 +106,23 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
           </div>
         ) : (
           <p className="text-slate-500 italic">{t.publicationDetail.noAbstract}</p>
+        )}
+
+        {/* Highlights（核心贡献要点，可选） */}
+        {highlights.length > 0 && (
+          <div className="mt-8">
+            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-3">
+              {t.publicationDetail.highlights}
+            </h2>
+            <ul className="space-y-2.5">
+              {highlights.map((h, i) => (
+                <li key={i} className="flex gap-3 text-slate-700 leading-relaxed">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span lang={hasZhAbstract && lang === 'zh' ? 'zh' : 'en'}>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
         {/* BibTeX */}
