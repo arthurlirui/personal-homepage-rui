@@ -25,6 +25,8 @@ import uavTrackingSystem from './uav-tracking-system'
 import paperStudio from './paper-studio'
 import neatPaper from './neat-paper'
 import ctTomography from './ct-tomography'
+import pointLadderTuning from './point-ladder-tuning'
+import uavTracking from './uav-tracking'
 
 import type { Showcase } from './types'
 
@@ -38,4 +40,6 @@ export const allShowcases: Showcase[] = [
   paperStudio,
   neatPaper,
   ctTomography,
+  pointLadderTuning,
+  uavTracking,
 ].sort((a, b) => b.date.localeCompare(a.date))
