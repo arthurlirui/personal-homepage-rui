@@ -31,7 +31,7 @@ const pub: Publication = {
   ],
   doi: '10.1145/3528223.3530121',
   pdf: '/uploads/papers/neat.pdf',
-  teaser: '/uploads/teasers/neat.png',
+  teaser: '/uploads/teasers/neat2.png',
   code: 'https://github.com/darglein/NeAT',
   showcaseSlug: 'neat-paper',
   bibtex: `@article{Rueckert2022NeAT,

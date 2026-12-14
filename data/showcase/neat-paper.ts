@@ -2,7 +2,7 @@ import type { Showcase } from './types'
 
 // 【论文介绍】NeAT: Neural Adaptive Tomography (SIGGRAPH 2022)
 // 图均截自论文 PDF（public/uploads/papers/neat.pdf），按图注位置裁剪，
-// 存于 public/uploads/showcase/neat/；封面为论文 teaser（uploads/teasers/neat.png）。
+// 存于 public/uploads/showcase/neat/；封面为论文 teaser（uploads/teasers/neat2.png）。
 const showcase: Showcase = {
   id: 'neat-paper',
   category: 'paper',
@@ -16,7 +16,7 @@ const showcase: Showcase = {
   tags: ['SIGGRAPH 2022', 'Neural Rendering', 'CT Reconstruction', 'Octree', 'Differentiable Rendering'],
   cover: {
     type: 'image',
-    src: '/uploads/teasers/neat.png',
+    src: '/uploads/teasers/neat2.png',
     alt: 'NeAT teaser: X-ray images and initial calibration, the neural adaptive tomography representation, and the reconstructed 3D geometry with optimized calibration',
     altZh: 'NeAT teaser：X-ray 图像与初始标定、神经自适应层析表征、重建出的三维几何与优化后标定',
   },
