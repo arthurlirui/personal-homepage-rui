@@ -116,6 +116,8 @@ export interface UIStrings {
     backToPubs: string
     abstract: string
     highlights: string
+    keyResults: string
+    keyFormulas: string
     demoVideo: string
     viewProject: string
     noAbstract: string
@@ -309,6 +311,8 @@ const en: UIStrings = {
     backToPubs: 'Back to publications',
     abstract: 'Abstract',
     highlights: 'Highlights',
+    keyResults: 'Key Results',
+    keyFormulas: 'Key Formulas',
     demoVideo: 'Demo Video',
     viewProject: 'View related project',
     noAbstract: 'No abstract available.',
@@ -516,6 +520,8 @@ const zh: UIStrings = {
     backToPubs: '返回论文列表',
     abstract: '摘要',
     highlights: '核心贡献',
+    keyResults: '主要结果',
+    keyFormulas: '核心公式',
     demoVideo: '演示视频',
     viewProject: '查看相关项目',
     noAbstract: '暂无摘要',

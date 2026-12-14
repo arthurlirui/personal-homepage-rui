@@ -31,6 +31,23 @@ export interface Publication {
   showcaseSlug?: string // 关联演示页 /showcase/[slug]
   blogId?: string // 关联博文 /blog/[id]
   demoVideo?: DemoVideo // 详情页内嵌播放的演示视频（可选）
+  figures?: PubFigure[] // 「主要结果」区块：论文截图/结果图（可选）
+  formulas?: PubFormula[] // 「核心公式」区块：KaTeX 渲染的关键公式（可选）
+}
+
+// 主要结果配图：截图或结果图，配双语图注。
+export interface PubFigure {
+  src: string // 站内图片路径，如 '/uploads/figures/intratomo/results.png'
+  caption?: string
+  captionZh?: string
+}
+
+// 核心公式：latex 为 KaTeX display 模式源码，可选编号与双语说明。
+export interface PubFormula {
+  latex: string
+  label?: string // 公式编号/名称，如 'Eq. (1)'
+  caption?: string
+  captionZh?: string
 }
 
 // 演示视频：详情页「演示视频」区块内嵌播放（站内 mp4，与论文一同展示）。

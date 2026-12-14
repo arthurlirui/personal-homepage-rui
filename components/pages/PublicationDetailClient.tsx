@@ -9,6 +9,8 @@ import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, ExternalLink, PenL
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
 import { ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
 
 const typeLabelKey: Record<Publication['type'], 'typeJournal' | 'typeConference' | 'typePreprint'> = {
   journal: 'typeJournal',
@@ -123,6 +125,73 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* Key Results（主要结果：论文截图/结果图，可选） */}
+        {pub.figures && pub.figures.length > 0 && (
+          <div className="mt-8">
+            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-3">
+              {t.publicationDetail.keyResults}
+            </h2>
+            <div className="space-y-6">
+              {pub.figures.map((fig, i) => {
+                const caption = pick(fig.caption ?? '', fig.captionZh ?? fig.caption ?? '', lang)
+                return (
+                  <figure key={i} className="rounded-xl overflow-hidden border border-slate-100 bg-white shadow-sm">
+                    <img src={fig.src} alt={caption || pub.title} className="w-full object-contain" />
+                    {caption && (
+                      <figcaption
+                        className="px-4 py-2.5 text-xs text-slate-500 leading-relaxed border-t border-slate-100"
+                        lang={fig.captionZh && lang === 'zh' ? 'zh' : 'en'}
+                      >
+                        {caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Key Formulas（核心公式，KaTeX 渲染，可选） */}
+        {pub.formulas && pub.formulas.length > 0 && (
+          <div className="mt-8">
+            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-3">
+              {t.publicationDetail.keyFormulas}
+            </h2>
+            <div className="space-y-4">
+              {pub.formulas.map((f, i) => {
+                const caption = pick(f.caption ?? '', f.captionZh ?? f.caption ?? '', lang)
+                let html = ''
+                try {
+                  html = katex.renderToString(f.latex, { displayMode: true, throwOnError: false })
+                } catch {
+                  html = `<code>${f.latex}</code>`
+                }
+                return (
+                  <div key={i} className="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div className="min-w-0 flex-1 overflow-x-auto text-slate-800">
+                        <span dangerouslySetInnerHTML={{ __html: html }} />
+                      </div>
+                      {f.label && (
+                        <span className="shrink-0 text-xs font-medium text-slate-400">({f.label})</span>
+                      )}
+                    </div>
+                    {caption && (
+                      <p
+                        className="mt-1.5 text-xs text-slate-500 leading-relaxed"
+                        lang={f.captionZh && lang === 'zh' ? 'zh' : 'en'}
+                      >
+                        {caption}
+                      </p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
           </div>
         )}
 
