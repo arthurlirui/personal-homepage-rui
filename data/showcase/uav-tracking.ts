@@ -15,14 +15,14 @@ const showcase: Showcase = {
   tags: ['CVPRW 2016', 'Visual Tracking', 'UAV', 'Robotics'],
   cover: {
     type: 'video',
-    provider: 'youtube',
-    src: 'bOqsw17ZM4E',
-    alt: 'Official demo video: onboard view of long-term target following on a quadrotor.',
-    altZh: '官方演示视频：四旋翼机载视角的长期目标跟随。',
+    provider: 'local',
+    src: '/uploads/showcase/uav-tracking-demo.mp4',
+    poster: '/uploads/showcase/uav-tracking-demo-poster.jpg',
+    alt: 'Onboard demo: long-term target following on a quadrotor.',
+    altZh: '机载演示：四旋翼上的长期目标跟随。',
     caption:
-      'Official demo video (Robotics Institute, HKUST): indoor and outdoor long-term target following with the FAST tracker running onboard.',
-    captionZh:
-      '官方演示视频（香港科技大学机器人研究所）：FAST 跟踪器机载运行，完成室内外场景的长期目标跟随。',
+      'Onboard demo: real-time long-term target following with the FAST tracker running on the quadrotor.',
+    captionZh: '机载演示：FAST 跟踪器在四旋翼上实时运行，完成长期目标跟随。',
   },
   links: [
     { label: 'Paper', href: '/publications/uav-tracking', icon: 'paper' },
@@ -78,6 +78,17 @@ const showcase: Showcase = {
           type: 'quote',
           text: 'Achieving real-time, automatic, smooth, and long-term target following on UAVs in practical scenarios.',
           textZh: '在实际场景中实现无人机上实时、自动、平滑且长期的目标跟随。',
+        },
+        {
+          type: 'video',
+          media: {
+            type: 'video',
+            provider: 'local',
+            src: '/uploads/blog/uav-tracking-demo.mp4',
+            poster: '/uploads/showcase/uav-tracking-demo-poster.jpg',
+            caption: 'Full demo recording: indoor and outdoor scenarios, with redetection after occlusion.',
+            captionZh: '完整演示记录：室内外场景，遮挡后重检测重新捕获目标。',
+          },
         },
       ],
     },
