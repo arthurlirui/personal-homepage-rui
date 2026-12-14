@@ -69,7 +69,7 @@ export default function PublicationsPageClient() {
                             <img
                               src={p.teaser}
                               alt={p.title}
-                              className="w-full h-48 sm:h-full object-cover"
+                              className="w-full h-48 sm:h-full object-contain"
                             />
                           </div>
                         )}

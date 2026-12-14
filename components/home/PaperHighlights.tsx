@@ -36,7 +36,7 @@ export default function PaperHighlights() {
                     <img
                       src={p.teaser}
                       alt={p.title}
-                      className="w-full h-40 sm:h-full object-cover"
+                      className="w-full h-40 sm:h-full object-contain"
                     />
                   </div>
                 )}
