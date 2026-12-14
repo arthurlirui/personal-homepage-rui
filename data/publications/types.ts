@@ -30,6 +30,15 @@ export interface Publication {
   bibtex?: string // BibTeX 引用条目，详情页展示并支持一键复制
   showcaseSlug?: string // 关联演示页 /showcase/[slug]
   blogId?: string // 关联博文 /blog/[id]
+  demoVideo?: DemoVideo // 详情页内嵌播放的演示视频（可选）
+}
+
+// 演示视频：详情页「演示视频」区块内嵌播放（站内 mp4，与论文一同展示）。
+export interface DemoVideo {
+  src: string // 站内视频路径，如 '/uploads/showcase/xxx.mp4'
+  poster?: string // 封面帧，如 '/uploads/showcase/xxx-poster.jpg'
+  caption?: string
+  captionZh?: string
 }
 
 // 作者列表中 "admin" 代表本人 Rui Li

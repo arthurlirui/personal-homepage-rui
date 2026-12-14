@@ -8,6 +8,7 @@ import { Badge, LevelBadge, LinkButton, VenueMonogram, PdfBadge } from '@/compon
 import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, ExternalLink, PenLine } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
+import { ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
 
 const typeLabelKey: Record<Publication['type'], 'typeJournal' | 'typeConference' | 'typePreprint'> = {
   journal: 'typeJournal',
@@ -122,6 +123,25 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* Demo Video（与论文一同展示的演示视频，可选） */}
+        {pub.demoVideo && (
+          <div className="mt-8">
+            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-3">
+              {t.publicationDetail.demoVideo}
+            </h2>
+            <ShowcaseVideo
+              media={{
+                type: 'video',
+                provider: 'local',
+                src: pub.demoVideo.src,
+                poster: pub.demoVideo.poster,
+                caption: pub.demoVideo.caption,
+                captionZh: pub.demoVideo.captionZh,
+              }}
+            />
           </div>
         )}
 
