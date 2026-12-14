@@ -411,6 +411,107 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
+    id: 'uav-long-term-following',
+    title: 'Long-term Target Following on UAVs: The FAST Tracker (CVPRW 2016)',
+    titleZh: '无人机长期目标跟随：FAST 跟踪器（CVPRW 2016）',
+    excerpt:
+      'Making a consumer quadrotor follow one person for minutes, not seconds. Our CVPRW 2016 work couples a frequency-domain tracker with a spatial detector, so redetection after full occlusion costs no extra classifier and no exhaustive search — running in real time onboard the drone.',
+    excerptZh:
+      '让消费级四旋翼跟随一个人长达数分钟而非数秒。我们的 CVPRW 2016 工作将频率域跟踪器与空间域检测器相耦合：完全遮挡后的重检测不再需要额外分类器与穷举搜索，全部在机上实时运行。',
+    date: '2026-12',
+    tags: ['Visual Tracking', 'UAV', 'CVPRW 2016'],
+    readTime: '6 min',
+    status: 'published',
+    cover: '/uploads/blog/uav-tracking-cover.jpg',
+    sections: [
+      {
+        title: 'Why Long-Term Following Is Hard',
+        titleZh: '长期跟随为什么难',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Short-term trackers — the correlation-filter family that dominated benchmarks back then — are excellent for a few hundred frames: they are fast, and as long as the target stays visible and roughly stable, they lock on tightly. The word "long-term" is where everything breaks down. Over minutes of flight, a person walks behind a pillar, leaves the frame entirely, changes scale from a distant dot to a half-frame figure, and their appearance slowly drifts under changing illumination. A tracker that never verifies itself simply drifts onto the background and never comes back.',
+            textZh:
+              '短期跟踪器——当年统治各类基准的相关滤波家族——在几百帧内表现极佳：速度快，只要目标始终可见、外观大致稳定，就能死死咬住。问题出在“长期”二字。在数分钟的飞行中，行人会走到立柱后面、完全出画、从远处的一个小点变成占半幅画面的身影，外观也随光照缓慢漂移。一个从不自我校验的跟踪器会悄悄漂移到背景上，再也回不来。',
+          },
+          {
+            type: 'paragraph',
+            text: 'On a UAV, the difficulty is compounded by the platform itself. Every millisecond of latency turns into control overshoot; every watt spent on a heavy detection pipeline comes out of flight time. The classical fix — pairing the tracker with a separately trained detector plus an exhaustive search over position and scale — is exactly the kind of luxury a low-cost quadrotor cannot afford.',
+            textZh:
+              '在无人机上，平台本身又叠加了一层难度：每毫秒的延迟都会变成控制过冲；检测管线每多耗一瓦，续航就少一截。经典方案——给跟踪器配一个单独训练的检测器，再对位置与尺度做穷举搜索——恰恰是低成本四旋翼负担不起的奢侈品。',
+          },
+        ],
+      },
+      {
+        title: 'FAST: A Frequency Tracker That Doubles as a Detector',
+        titleZh: 'FAST：会兼职当检测器的频率跟踪器',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Our key observation is that a correlation-filter tracker and a sliding-window detector are two views of the same correlation operation — one computed in the frequency domain, the other in the spatial domain. The tracker naturally accumulates the temporal variance of the target; the detector covers the temporal invariance. FAST (Frequency tracker And Spatial detector) exploits this correlation: by transforming the frequency tracker into a spatial detector, we obtain a comprehensive detector that covers both — essentially for free.',
+            textZh:
+              '我们的关键观察是：相关滤波跟踪器与滑动窗口检测器本质上是同一个相关运算的两种视角——一个在频率域计算，一个在空间域计算。跟踪器天然积累目标的时变信息，检测器则覆盖时不变信息。FAST（Frequency tracker And Spatial detector）正是利用了这种相关性：把频率跟踪器变换为空间检测器，就免费得到了一个覆盖两者的全面检测器。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Redetection then becomes a coarse-to-fine scheme: a cheap coarse pass locates candidate regions, and only those are refined — no extra classifier to train, no exhaustive search over location and scale. This is where the robustness–efficiency trade-off finally tips in favor of the drone: FAST survives occlusions and out-of-view events while still running in real time on the onboard computer.',
+            textZh:
+              '重检测因此变成一个由粗到细的过程：廉价的粗筛先定位候选区域，仅对这些区域做细化——既不用训练额外分类器，也不用对位置和尺度做穷举搜索。鲁棒性与效率的天平终于倒向无人机一侧：FAST 能扛住遮挡与目标出画，同时仍在机载计算机上实时运行。',
+          },
+          {
+            type: 'metrics',
+            items: [
+              { label: '算法', labelEn: 'Algorithm', value: 'FAST', valueEn: 'FAST' },
+              { label: '平台', labelEn: 'Platform', value: '四旋翼无人机', valueEn: 'Quadrotor UAV' },
+              { label: '场景', labelEn: 'Scenarios', value: '室内 + 室外', valueEn: 'Indoor + Outdoor' },
+              { label: '运行方式', labelEn: 'Operation', value: '机载实时', valueEn: 'Onboard real-time' },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'The Demo',
+        titleZh: '实机演示',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The recording below is the full onboard demo: the quadrotor follows a walking person through indoor corridors and open outdoor areas. Watch what happens each time the target is fully occluded or leaves the field of view — the coarse-to-fine redetection recaptures the person and the following resumes automatically, with no manual re-initialization at any point.',
+            textZh:
+              '下面是完整的机载演示录像：四旋翼跟随一名行人穿过室内走廊与开阔的室外区域。注意每次目标被完全遮挡或出画后发生了什么——由粗到细的重检测重新捕获行人，跟随自动恢复，全程无需任何人工重新初始化。',
+          },
+          {
+            type: 'video',
+            media: {
+              type: 'video',
+              provider: 'local',
+              src: '/uploads/blog/uav-tracking-demo.mp4',
+              poster: '/uploads/blog/uav-tracking-cover.jpg',
+              caption: 'Full demo recording: real-time, automatic, smooth, long-term target following on a quadrotor.',
+              captionZh: '完整演示记录：四旋翼上实时、自动、平滑的长期目标跟随。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'From Lab to Product',
+        titleZh: '从实验室到产品',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'This line of work started during my internship at DJI and continued at HKUST, where the whole onboard pipeline — tracking, redetection, and the smooth following controller — came together on the quadrotor. The same recipe of coupling fast correlation-based tracking with cheap redetection later fed into the first generation of active tracking shipped on consumer drones such as the Phantom 4 and the Mavic series: tap a person on the screen, and the drone takes over the rest.',
+            textZh:
+              '这条研究线始于我在大疆的实习，随后在香港科技大学继续推进——跟踪、重检测与平滑跟随控制器整套机载链路在四旋翼上跑通。这套“快速相关跟踪 + 廉价重检测”的组合方案，后来融入了 Phantom 4、Mavic 系列等消费级无人机上的第一代主动跟踪功能：在屏幕上点一下人，剩下的交给飞机。',
+          },
+          {
+            type: 'quote',
+            text: 'Achieving real-time, automatic, smooth, and long-term target following on UAVs in practical scenarios.',
+            textZh: '在实际场景中实现无人机上实时、自动、平滑且长期的目标跟随。',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'neural-rendering-explained',
     title: 'Neural Rendering: From NeRF to Compact Radiance Fields',
     titleZh: '神经渲染：从 NeRF 到紧凑辐射场',
