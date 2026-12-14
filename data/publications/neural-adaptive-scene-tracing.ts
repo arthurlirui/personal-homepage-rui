@@ -28,6 +28,48 @@ const pub: Publication = {
     '八叉树结构与表征联合优化——场景越复杂的区域分配越多节点，同时解决表征与算力分配问题',
     '覆盖从类光场方向采集到无人机地形扫描的极端拍摄条件，质量与训练时间双双领先',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/neural-adaptive-scene-tracing/fig1.png',
+      caption:
+        'Ground-scene reconstruction from real UAV data: novel-view re-renderings comparing NAScenT against NeRF, KiloNeRF, and Mip-NeRF.',
+      captionZh:
+        '真实无人机数据的地面场景重建：新视角重渲染下 NAScenT 与 NeRF、KiloNeRF、Mip-NeRF 的对比。',
+    },
+    {
+      src: '/uploads/figures/neural-adaptive-scene-tracing/fig2.png',
+      caption:
+        'Novel view comparison on the synthetic dataset: NAScenT preserves fine geometric detail while training much faster than prior neural rendering approaches.',
+      captionZh:
+        '合成数据集上的新视角对比：NAScenT 在训练速度大幅领先的同时保留细粒度几何细节。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'M^{l}_{i}(\\mathbf{x}, \\mathbf{d}) = \\begin{cases} \\Phi^{l}_{i} : (\\mathbf{x}, \\mathbf{d}) \\mapsto (c, \\sigma), & \\text{if leaf node} \\\\ M^{l+1}_{j}(\\mathbf{x}, \\mathbf{d}), & \\text{else} \\end{cases}',
+      label: 'Eq. 2',
+      caption:
+        'Hybrid explicit-implicit scene model: each octree leaf node holds a lightweight network Φ mapping position and view direction to view-dependent color and view-independent density.',
+      captionZh:
+        '混合显式-隐式场景模型：八叉树每个叶子节点内嵌轻量网络 Φ，将空间坐标与视角方向映射为视角相关的颜色与视角无关的密度。',
+    },
+    {
+      latex: 'I(\\mathbf{r}) = \\sum_{i} T_i \\left(1 - e^{-\\sigma_i \\delta_i}\\right) c_i, \\qquad T_i = \\exp\\!\\left(-\\sum_{j=1}^{i-1} \\sigma_j \\delta_j\\right)',
+      label: 'Eq. 3',
+      caption:
+        'Front-to-back differentiable volume rendering. The cumulative transparency T_i allows culling samples behind opaque surfaces, which neither contribute to the pixel nor to the gradient.',
+      captionZh:
+        '前向-后向可微体渲染。累积透明度 T_i 使得不透明表面之后的样本可被剔除——它们对像素值和梯度均无贡献。',
+    },
+    {
+      latex: 'z_g = r \\cdot z_{\\max} + z_s',
+      label: 'Eq. 4',
+      caption:
+        'Global sorting key: each sample gets one sortable key from its ray ID r, the user-defined maximum scene depth, and its own depth z_s — a single parallel sort orders all samples per ray and by depth.',
+      captionZh:
+        '全局排序键：由光线 ID r、用户定义的最大场景深度与样本自身深度 z_s 合成唯一可排序键——一次并行排序即可完成全部样本的按光线、按深度排序。',
+    },
+  ],
   pdf: '/uploads/papers/neural-adaptive-scene-tracing.pdf',
   bibtex: `@inproceedings{Li2022NAScenT,
   author    = {Li, Rui and R{\\\"u}ckert, Darius and Wang, Yuanhao and Idoughi, Ramzi and Heidrich, Wolfgang},

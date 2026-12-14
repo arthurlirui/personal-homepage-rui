@@ -28,6 +28,48 @@ const pub: Publication = {
     '训练中节点自适应分裂、合并或禁用，把算力集中到信息丰富区域，计算时间开销在对比方法中最低',
     '在病毒与细胞真实数据上验证，缺失楔形处理与断层图信噪比均明显优于 SOTA 方法',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/adaptive-diff-grids-cryo-et/fig1.png',
+      caption:
+        'Reconstruction comparison on real cryo-ET data with zoomed details: SARS-CoV-2 (EMPIAR 10643-51), HIV-1 (EMPIAR 10643), and an ER-mitochondria encounter structure in cryo-FIB milled yeast cells (EMPIAR 11462).',
+      captionZh:
+        '真实 cryo-ET 数据的重建对比（含局部放大）：SARS-CoV-2（EMPIAR 10643-51）、HIV-1（EMPIAR 10643）与冷冻 FIB 铣切酵母细胞中的内质网-线粒体接触结构（EMPIAR 11462）。',
+    },
+    {
+      src: '/uploads/figures/adaptive-diff-grids-cryo-et/fig2.png',
+      caption:
+        'Reconstruction and intensity-profile analysis of EMPIAR 10643-40: the profile along the zoomed SARS-CoV-2 spike region shows sharper, cleaner density transitions than competing methods.',
+      captionZh:
+        'EMPIAR 10643-40 数据的重建与强度剖面分析：SARS-CoV-2 刺突放大区域的剖面曲线显示本方法的密度过渡更锐利、更干净。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'b_i = A_i x_i + n_i',
+      label: 'Eq. 1',
+      caption:
+        'Tomographic image formation: detector intensity b_i equals the Radon transform A_i of the density along the ray, corrupted by severe sensor noise n_i.',
+      captionZh:
+        '断层成像模型：探测器强度 b_i 等于射线方向密度的 Radon 变换 A_i，并被严重的传感器噪声 n_i 污染。',
+    },
+    {
+      latex: '\\mathcal{L}_{\\text{data}}(\\phi) = \\frac{1}{N} \\sum_{p} \\left\\| \\mathcal{M}\\!\\left( \\mathcal{A}_{\\phi}(p) \\right) - b \\right\\|_2^2',
+      label: 'Eq. 4',
+      caption:
+        'Data fidelity over a batch of N sampled rays: the differentiable forward projector A_φ renders the current adaptive density grids, compared against the captured projections b.',
+      captionZh:
+        '批量 N 条采样光线上的数据保真项：可微前向投影 A_φ 渲染当前自适应密度网格，与实测投影 b 比较。',
+    },
+    {
+      latex: '\\mathcal{L}_{\\text{total}} = \\mathcal{L}_{\\text{data}} + k_{\\text{tv}} \\mathcal{L}_{\\text{tv}} + k_{\\text{cnlc}} \\mathcal{L}_{\\text{cnlc}} + k_{\\text{bc}} \\mathcal{L}_{\\text{bc}}',
+      label: 'Eq. 9',
+      caption:
+        'Total loss: data fidelity plus total variation, a cross-nodes non-local constraint (CNLC), and a boundary-consistency prior that keeps density continuous across adjacent octree nodes.',
+      captionZh:
+        '总损失：数据保真 + 全变分、跨节点非局部约束（CNLC）与保证相邻八叉树节点密度连续的边界一致性先验。',
+    },
+  ],
   doi: 'https://doi.org/10.1093/bioadv/vbad131',
   pdf: '/uploads/papers/adaptive-diff-grids-cryo-et.pdf',
   code: 'https://github.com/yuanhaowang1213/adaptivediffgrid_ex',

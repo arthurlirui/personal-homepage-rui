@@ -30,7 +30,50 @@ const pub: Publication = {
     '混合架构：可学习的前向推断网络分离反射/透射分量，物理后向仿真损失进一步校验并精炼输出',
     '偏振传感器单次拍摄同时获取四张线偏振图像；并发布了真实场景偏振反射数据集',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/reflection-separation/fig1.png',
+      caption:
+        'Comparison with previous reflection-removal methods on our polarization dataset (pyramid, wood, DNA, bird): our approach suppresses complex reflections and thick-glass ghosting that baselines leave behind.',
+      captionZh:
+        '在我们的偏振数据集上（pyramid、wood、DNA、bird）与既有反射去除方法对比：本方法能压制基线难以处理的复杂反射与厚玻璃重影。',
+    },
+    {
+      src: '/uploads/figures/reflection-separation/fig2.png',
+      caption:
+        'Comparison with polarization-based approaches (ReflectNet, Lyu et al.) on real scenes (violin, paint, library, tea): our transmitted images keep faithful colors with reflections cleanly removed.',
+      captionZh:
+        '真实场景（violin、paint、library、tea）上与偏振类方法（ReflectNet、Lyu et al.）对比：我们的透射图像色彩忠实、反射去除干净。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'C(\\psi) = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & \\cos 2\\psi & -\\sin 2\\psi \\\\ 0 & \\sin 2\\psi & \\cos 2\\psi \\end{bmatrix}, \\qquad n_0 \\sin\\theta_i = n \\sin\\theta_t',
+      label: 'Eq. 2',
+      caption:
+        'Mueller rotation between the camera frame and the local frame of the transparent surface, plus Snell’s law linking incident and transmitted angles via the refractive indices.',
+      captionZh:
+        '相机坐标系与透明介质局部坐标系之间的 Mueller 旋转矩阵，以及联系入射角/透射角与折射率的斯涅尔定律。',
+    },
+    {
+      latex: '\\Delta x = 2d\\, \\tan\\theta_t \\sin\\theta_t',
+      label: 'Eq. 3',
+      caption:
+        'Spatial offset between successive ghost images, arising from the glass thickness d: each internal bounce shifts the ghost by Δx, producing the weak repeated images of bright light sources.',
+      captionZh:
+        '相邻重影之间的空间偏移，由玻璃厚度 d 决定：每次内部反弹让重影偏移 Δx，形成明亮光源的微弱重复像。',
+    },
+    {
+      latex: 's = C(\\psi)\\left( \\hat{s}_r(x) + \\hat{s}_t(x) \\right)',
+      label: 'Eq. 5',
+      caption:
+        'The total Stokes vector imaged by the camera: reflected and transmitted contributions, each a series of Mueller-matrix products over all multi-bounce light paths, combined and rotated into the camera frame.',
+      captionZh:
+        '相机成像的总 Stokes 向量：反射与透射贡献各自是覆盖全部多反弹光路的 Mueller 矩阵乘积级数，二者相加后旋转到相机坐标系。',
+    },
+  ],
   pdf: '/uploads/papers/reflection-separation.pdf',
+  teaser: '/uploads/teasers/reflection-sep.png',
   bibtex: `@inproceedings{Li2020ReflectionSeparation,
   author    = {Li, Rui and Qiu, Simeng and Zang, Guangming and Heidrich, Wolfgang},
   title     = {Reflection Separation via Multi-bounce Polarization State Tracing},

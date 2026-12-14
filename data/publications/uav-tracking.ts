@@ -28,6 +28,48 @@ const pub: Publication = {
     '完整机载系统：目标三维定位、自身定位与飞行控制一体，适用于无 GPS 环境',
     '部署于大疆 M100 四旋翼，室内外均实现实时、自动、平滑的长期目标跟随',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/uav-tracking/fig1.png',
+      caption:
+        'Benchmark evaluation over 50 sequences (OPE/TRE/SRE): FAST outperforms CSK, KCF, STC, Struck, TLD, MEEM, CN and RPT on both precision and success plots.',
+      captionZh:
+        '50 条序列的基准评测（OPE/TRE/SRE）：FAST 在精确率与成功率两项指标上均优于 CSK、KCF、STC、Struck、TLD、MEEM、CN 与 RPT。',
+    },
+    {
+      src: '/uploads/figures/uav-tracking/fig2.png',
+      caption:
+        'Outdoor tracking-accuracy validation against a Vicon motion-capture ground truth: the FAST trajectory (red) closely follows the Vicon reference (blue).',
+      captionZh:
+        '室外跟踪精度验证（与 Vicon 动捕真值对比）：FAST 轨迹（红）与 Vicon 参考轨迹（蓝）高度吻合。',
+    },
+  ],
+  formulas: [
+    {
+      latex: '\\min_{w} \\; \\sum_{k=1}^{p} \\alpha^{k} \\sum_{i,j} \\left| \\left\\langle x_{ij}^{k},\\, w \\right\\rangle - y_{ij} \\right|^{2} + \\lambda \\| w \\|^{2}',
+      label: 'Eq. 1',
+      caption:
+        'The tracking model as ridge regression over all cyclic shifts of the feature map, with a Gaussian-shaped regression target — solvable entirely in the frequency domain.',
+      captionZh:
+        '跟踪模型表述为特征图全部循环移位上的岭回归，回归目标为高斯形——可在频域内完整求解。',
+    },
+    {
+      latex: 'D^{p} = (1 - \\eta)\\, D^{p-1} + \\eta\\left( X^{p} \\odot \\overline{X}^{p} + \\lambda \\right)',
+      label: 'Eq. 3',
+      caption:
+        'Online model update: the denominator accumulates over frames with learning rate η, so the tracker retains temporal context — and the same model doubles as a redetection classifier.',
+      captionZh:
+        '在线模型更新：分母以学习率 η 跨帧累积，使跟踪器保留时序上下文——同一模型还可直接充当重检测分类器。',
+    },
+    {
+      latex: 'R = W \\odot Z, \\qquad r = \\mathcal{F}^{-1}(R)',
+      label: 'Eq. 4',
+      caption:
+        'Correlation response: multiplying the model with a candidate patch in the frequency domain and taking the inverse FFT, the peak of r marks the most confident target position.',
+      captionZh:
+        '相关性响应：模型与候选块在频域相乘后做逆 FFT，r 的峰值即置信度最高的目标位置。',
+    },
+  ],
   teaser: '/uploads/teasers/uav-tracking.gif',
   pdf: '/uploads/papers/uav-tracking.pdf',
   showcaseSlug: 'uav-tracking', // 演示页：/showcase/uav-tracking（含官方视频 Demo）

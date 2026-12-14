@@ -28,6 +28,48 @@ const pub: Publication = {
     '在学习到的稀疏性之上叠加完整压缩管线（8 位量化、游程编码、Huffman、LZMA）',
     '在 D-NeRF 与 DyNeRF 上以 10MB 存储预算达到 SOTA 渲染质量——较 K-Planes 压缩约 20 倍',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/cwc-dnerf/fig1.png',
+      caption:
+        'Qualitative comparison on the DyNeRF dataset: Cwc-DNeRF preserves rendering quality against uncompressed baselines while fitting in a 10MB storage budget.',
+      captionZh:
+        'DyNeRF 数据集上的定性对比：Cwc-DNeRF 在 10MB 存储预算内保持与未压缩基线相当的渲染质量。',
+    },
+    {
+      src: '/uploads/figures/cwc-dnerf/fig2.png',
+      caption:
+        'Rate-distortion curves: adjusting mask sparsity k and codebook size λ traces a favorable size-quality trade-off on D-NeRF.',
+      captionZh:
+        '率失真曲线：调整掩码稀疏度 k 与码本大小 λ，在 D-NeRF 上勾勒出优越的体积-质量权衡曲线。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'W_c = \\mathrm{DWT}(P_c), \\qquad c \\in \\{XY, XZ, YZ\\}',
+      label: 'Eq. 1',
+      caption:
+        'Space planes are transformed once into wavelet planes along the feature channels, so most energy concentrates in a few low-frequency coefficients ready for sparsification.',
+      captionZh:
+        '空间平面沿特征通道做一次离散小波变换，能量集中于少数低频系数，便于后续稀疏化。',
+    },
+    {
+      latex: 'B_c = \\begin{cases} 1, & \\sigma(M_c) \\ge 0.5 \\\\ 0, & \\sigma(M_c) < 0.5 \\end{cases}',
+      label: 'Eq. 2',
+      caption:
+        'Element-wise trainable masks, binarized through a sigmoid, jointly optimized with the wavelet planes to automatically zero unimportant coefficients — over 90% of parameters are zeroed in practice.',
+      captionZh:
+        '逐元素可训练掩码经 sigmoid 二值化，与小波平面联合优化、自动置零不重要系数——实测置零率超 90%。',
+    },
+    {
+      latex: '\\widetilde{W}_c = \\mathrm{sg}\\!\\left\\{ (B_c - \\sigma(M_c)) \\odot W_c \\right\\} + \\sigma(M_c) \\odot W_c',
+      label: 'Eq. 3',
+      caption:
+        'Straight-through estimation makes the non-differentiable binary mask trainable: gradients flow through the sigmoid branch while inference uses the hard mask.',
+      captionZh:
+        '直通估计（STE）让不可微的二值掩码可训练：前向用硬掩码，梯度经 sigmoid 支路回传。',
+    },
+  ],
   doi: 'https://doi.org/10.1109/ICIP55913.2025.11084343',
   teaser: '/uploads/teasers/cwc-dnerf.png',
   pdf: '/uploads/papers/cwc-dnerf.pdf',

@@ -28,6 +28,48 @@ const pub: Publication = {
     '内存高效的可微前向渲染与反向传播，以迭代、随机的方式直接优化真实场景参数',
     '支撑照片级真实应用：新视角合成、环境光照编辑等',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/shape-reflectance-diff-rendering/fig1.png',
+      caption:
+        'Full scene reconstruction (Fruit, Table 2): real captures vs. re-rendered virtual views, plus photo-realistic novel views synthesized from the optimized scene parameters.',
+      captionZh:
+        '完整场景重建（Fruit、Table 2）：实拍图像与重渲染虚拟视角对照，以及由优化后场景参数合成的照片级新视角。',
+    },
+    {
+      src: '/uploads/figures/shape-reflectance-diff-rendering/fig2.png',
+      caption:
+        'Viewpoint synthesis across camera poses and ranges (Table 1): ours vs. NeRF, COLMAP, and pixelNeRF — sharper geometry and reflections under uncontrolled lighting.',
+      captionZh:
+        '不同相机位姿与距离下的新视角合成（Table 1）：与 NeRF、COLMAP、pixelNeRF 对比——非受控光照下几何与反射更锐利。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'L_o(\\omega_o; x) = \\int_{\\Omega} f_r(x, \\omega_i, \\omega_o)\\, L_i(\\omega_i; x)\\, (\\omega_i \\cdot n(x))\\, d\\omega_i',
+      label: 'Eq. 3',
+      caption:
+        'The rendering equation at the heart of the differentiable forward model: radiance leaving a surface point integrates the BRDF against incident illumination.',
+      captionZh:
+        '可微前向模型的核心——渲染方程：表面出射辐亮度是 BRDF 对入射光照的积分。',
+    },
+    {
+      latex: 'f_r(x, \\omega_i, \\omega_o) = \\theta_d(x) + \\theta_s(x, \\omega_i, \\omega_o), \\qquad \\theta_d(x) = \\frac{\\rho_d(x)}{\\pi}',
+      label: 'Eq. 7–8',
+      caption:
+        'Cook-Torrance-style decomposition into a diffuse albedo term and a microfacet specular term (with distribution D, shadowing G, and Fresnel F), covering general real-world objects.',
+      captionZh:
+        'Cook-Torrance 式分解：漫反射反照率项 + 微facet 镜面项（含分布函数 D、遮蔽项 G 与菲涅尔项 F），覆盖一般真实物体。',
+    },
+    {
+      latex: 'I(u) = \\Phi\\!\\left(\\theta_g, \\theta_d, \\theta_s, \\theta_l\\right)\\!(x) = \\Delta t \\sum_{t=0}^{T} L_o^t(\\omega_o; x)',
+      label: 'Eq. 10',
+      caption:
+        'The image formation as a function of the scene parameters — geometry θg, diffuse and specular reflectance θd/θs, and environment lighting θl — which are optimized end-to-end through differentiable rendering.',
+      captionZh:
+        '成像被表述为场景参数的函数——几何 θg、漫反射/镜面反射 θd/θs 与环境光照 θl——通过可微渲染端到端优化。',
+    },
+  ],
   pdf: '/uploads/papers/shape-reflectance-diff-rendering.pdf',
   bibtex: `@article{Li2022ShapeReflectance,
   author  = {Li, Rui and Zang, Guangming and Qi, Miao and Heidrich, Wolfgang},

@@ -30,7 +30,50 @@ const pub: Publication = {
     '将 4D 光场分割表述为图熵率最大化——一次优化得到完整分割层级，贪心算法有 ½ 近似保证，时间 O(N log N)、内存 O(N)',
     '不相交树数据结构支撑超大图上的次模优化，其价值超越光场分割本身',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/light-field-segmentation/fig1.png',
+      caption:
+        'Quantitative comparison with SLIC, LFSP, Super-Rays and VideoSeg: Boundary Recall, Under-Segmentation Error, Achievable Segmentation Accuracy, and the proposed View Similarity metric, as the number of regions varies.',
+      captionZh:
+        '与 SLIC、LFSP、Super-Rays、VideoSeg 的定量对比：边界召回率、欠分割误差、可实现分割精度以及本文提出的视角相似度指标随区域数变化的曲线。',
+    },
+    {
+      src: '/uploads/figures/light-field-segmentation/fig2.png',
+      caption:
+        'Visual comparison on real scenes (~100 regions): EPI slices along the red/green/blue dashed lines show that our segments stay view-consistent, while competing methods flicker across viewpoints.',
+      captionZh:
+        '真实场景视觉对比（约 100 区域）：红/绿/蓝虚线处的 EPI 切片显示我们的分割区域保持视角一致，对比方法则随视点抖动。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'E(A) = \\mathcal{A}(A) + \\lambda\\, \\mathcal{V}(A) + \\beta\\, \\mathcal{C}(A) + \\gamma\\, \\mathcal{S}(A)',
+      label: 'Eq. 6',
+      caption:
+        'The submodular objective over selected graph edges A: occlusion- and depth-aware appearance, view consistency, spatial shape regularization, and cluster balance — greedy maximization achieves a (1 − 1/e) bound.',
+      captionZh:
+        '在所选图边集 A 上的次模目标：遮挡/深度感知的外观项、视角一致性、空间形状正则与簇均衡——贪心最大化可得 (1 − 1/e) 近似保证。',
+    },
+    {
+      latex: 'D(i, j) = \\left\\| f(i) - f(j) \\right\\|_2^2 + \\eta\\, \\left\\| \\mathrm{hist}(s(i)) - \\mathrm{hist}(s(j)) \\right\\|_2^2',
+      label: 'Eq. 7',
+      caption:
+        'Appearance distance between 4D rays: per-ray color features plus a histogram term over supporting rays, aligning region boundaries with occlusion edges.',
+      captionZh:
+        '4D 光线间的外观距离：逐光线颜色特征 + 支撑光线直方图项，使区域边界与遮挡边缘对齐。',
+    },
+    {
+      latex: 'p_{s_k}(u, v) = \\frac{\\left| s_k^{u,v} \\right|}{\\left| s_k \\right|}, \\qquad \\mathcal{V}(A) = -\\sum_{k} \\sum_{u, v} \\mu_{s_k}\\, p_{s_k}(u,v) \\log p_{s_k}(u,v)',
+      label: 'Eq. 14–15',
+      caption:
+        'View consistency as an entropy rate: the distribution of a region’s 2D (x, y) slices across viewpoints (u, v) should have high entropy — the same object point stays in the same region as the view changes.',
+      captionZh:
+        '视角一致性建模为熵率：区域在各视点 (u, v) 下二维切片的分布应具有高熵——视点变化时同一物点始终归属同一区域。',
+    },
+  ],
   pdf: '/uploads/papers/light-field-segmentation.pdf',
+  teaser: '/uploads/teasers/ER-SA2019.png',
   bibtex: `@article{Li2019LightFieldSegmentation,
   author    = {Li, Rui and Heidrich, Wolfgang},
   title     = {Hierarchical and View-invariant Light Field Segmentation by Maximizing Entropy Rate on {4D} Ray Graphs},

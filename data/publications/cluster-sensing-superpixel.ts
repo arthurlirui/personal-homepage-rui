@@ -27,6 +27,48 @@ const pub: Publication = {
     '中等分辨率图像上约 60 fps——比当时最快方法快 5 倍（比 SLIC 快 20 倍），标准指标性能相当',
     '将超像素线索融入二部图分割框架，成功应用于显微图像分割',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/cluster-sensing-superpixel/fig1.png',
+      caption:
+        'Visual comparison with state-of-the-art superpixel methods (TP, SLIC, SEEDS, LSC) at 400/600/800/1000 superpixels (top to bottom): CSS produces regular, homogeneous bricks with boundary adherence.',
+      captionZh:
+        '与 SOTA 超像素方法（TP、SLIC、SEEDS、LSC）在 400/600/800/1000 超像素数下的视觉对比（自上而下）：CSS 生成的超像素块规则、均匀且贴合边界。',
+    },
+    {
+      src: '/uploads/figures/cluster-sensing-superpixel/fig2.png',
+      caption:
+        'Application to microscopy image segmentation: CSS superpixels (columns 2–3) and bipartite-graph grouping results built on CSS cues (column 4).',
+      captionZh:
+        '显微图像分割应用：CSS 超像素结果（第 2–3 列），以及基于 CSS 线索的二部图分组结果（第 4 列）。',
+    },
+  ],
+  formulas: [
+    {
+      latex: '\\rho(p) = \\sum_{q \\in N_p} \\delta(p, q)',
+      label: 'Eq. 1',
+      caption:
+        'Pixel density: the accumulation of similarity δ between pixel p and its neighborhood N_p — a single channel that exposes smooth regions, textures, edges, and noise.',
+      captionZh:
+        '像素密度：像素 p 与邻域 N_p 相似度 δ 的累加——单一通道即可暴露平滑区域、纹理、边界与噪声。',
+    },
+    {
+      latex: '\\delta_s(p,q) = e^{-\\frac{D_s(p,q)^2}{2\\delta_s^2}}, \\qquad \\delta_c(p,q) = e^{-\\frac{D_c(p,q)^2}{2\\delta_c^2}}',
+      label: 'Eq. 2–3',
+      caption:
+        'Gaussian-kernel similarity over spatial and color distances, both mapped to [0, 1] so density has a consistent practical meaning.',
+      captionZh:
+        '空间与颜色距离的高斯核相似度，均映射到 [0, 1]，使密度具有一致的物理含义。',
+    },
+    {
+      latex: 'd(p, q) = d_c(p, q) + \\lambda\\, d_s(p, q)',
+      label: 'Eq. 5',
+      caption:
+        'Pixel aggregation distance: color term plus a weighted spatial term, where λ controls superpixel compactness — no k-means-style center adjustment needed.',
+      captionZh:
+        '像素聚合距离：颜色项 + 加权空间项，λ 控制超像素紧凑度——无需 k-means 式的聚类中心反复调整。',
+    },
+  ],
   pdf: '/uploads/papers/cluster-sensing-superpixel.pdf',
   bibtex: `@inproceedings{Li2016ClusterSensing,
   author    = {Li, Rui and Fang, Lu},

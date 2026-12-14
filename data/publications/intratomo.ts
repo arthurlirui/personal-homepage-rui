@@ -29,7 +29,50 @@ const pub: Publication = {
     '在 45° 有限角、少至 8 视角的稀疏采样与 8 倍超分辨率断层重建上达到 SOTA，覆盖 2D/3D 模拟与真实 CT 数据',
     '还能直接在投影域求解逆问题：正弦图外推、修补、超分辨率与去噪',
   ],
+  figures: [
+    {
+      src: '/uploads/figures/intratomo/fig1.png',
+      caption:
+        'Sparse-view tomographic reconstruction (8–20 views over 180°) on Shepp-Logan, BrainWeb, ATLAS and Covid-19 data: IntraTomo restores fine details where FBP/SART/TV and deep-prior baselines fail. PSNR/SSIM shown per method.',
+      captionZh:
+        '稀疏视角断层重建（180° 内 8–20 个视角）：Shepp-Logan、BrainWeb、ATLAS 与 Covid-19 数据上，IntraTomo 在 FBP/SART/TV 与深度先验基线失效之处恢复出精细细节。各方法附 PSNR/SSIM。',
+    },
+    {
+      src: '/uploads/figures/intratomo/fig2.png',
+      caption:
+        'Limited-angle tomography: with input angles as narrow as 45°, IntraTomo retrieves both the field boundary and high-frequency structure that stochastic model-based and deep-prior approaches miss.',
+      captionZh:
+        '有限角断层重建：即便输入角度范围窄至 45°，IntraTomo 仍能恢复随机模型法与深度先验法丢失的场边界与高频结构。',
+    },
+  ],
+  formulas: [
+    {
+      latex: 'F_{\\Theta}(p_i) = V_i, \\qquad M(p_i) = \\left[\\sin(2\\pi B p_i),\\; \\cos(2\\pi B p_i)\\right], \\quad B \\sim \\mathcal{N}(0, \\sigma^2)',
+      label: 'Eq. 1–2',
+      caption:
+        'The density field as a continuous differentiable function of coordinates: Gaussian random Fourier features map each voxel coordinate into a high-dimensional space, letting the self-supervised MLP recover high-frequency detail.',
+      captionZh:
+        '密度场表示为坐标的连续可微函数：高斯随机傅里叶特征将体素坐标映射到高维空间，让自监督 MLP 得以恢复高频细节。',
+    },
+    {
+      latex: 'V^{*} = \\underset{V}{\\operatorname{argmin}}\\; \\underbrace{f(V)}_{\\text{DFT}} + k_1 \\cdot \\underbrace{\\mathrm{TV}(V)}_{\\text{local prior}} + k_2 \\cdot \\underbrace{\\mathrm{NLM}(V)}_{\\text{non-local prior}}',
+      label: 'Eq. 3',
+      caption:
+        'Geometry refinement: a forward-backward splitting solver iteratively refines the estimated density field with local (TV) and non-local (NLM) geometric priors.',
+      captionZh:
+        '几何细化：以前向-后向分裂求解器迭代精炼估计的密度场，融合局部（TV）与非局部（NLM）几何先验。',
+    },
+    {
+      latex: 'f(V) = f_{\\text{captured}}(V) + W \\cdot f_{\\text{novel}}(V)',
+      label: 'Eq. 4',
+      caption:
+        'Data fidelity combines the captured sinogram with synthesized novel projections from the sinogram prediction module, weighted by a confidence matrix W ∈ [0, 1].',
+      captionZh:
+        '数据保真项同时约束实测正弦图与正弦图预测模块合成的新投影，由置信度矩阵 W ∈ [0, 1] 加权。',
+    },
+  ],
   pdf: '/uploads/papers/intratomo.pdf',
+  teaser: '/uploads/teasers/intratomo.png',
   code: 'https://github.com/vccimaging/intratomo',
   bibtex: `@inproceedings{Zang2021IntraTomo,
   author    = {Zang, Guangming and Idoughi, Ramzi and Li, Rui and Wonka, Peter and Heidrich, Wolfgang},
