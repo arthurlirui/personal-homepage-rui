@@ -5,10 +5,10 @@ const showcase: Showcase = {
   id: 'rtgaussian-pc',
   category: 'engineering',
   date: '2026-11',
-  title: 'RTGaussianPC — Real-Time Gaussian Point Cloud',
+  title: 'RTGaussianPC: Real-Time Gaussian Point Cloud',
   titleZh: 'RTGaussianPC · 实时高斯点云重建',
-  tagline: 'A camera-array 3D reconstruction research platform built on 3D Gaussian Splatting — calibration, feed-forward reconstruction, and event-driven dynamic splatting.',
-  taglineZh: '基于 3D Gaussian Splatting 的相机阵列三维重建研究平台——标定、前馈式重建与事件相机驱动的动态泼溅。',
+  tagline: 'A camera-array 3D reconstruction research platform built on 3D Gaussian Splatting, covering calibration, feed-forward reconstruction, and event-driven dynamic splatting.',
+  taglineZh: '基于 3D Gaussian Splatting 的相机阵列三维重建研究平台，覆盖标定、前馈式重建与事件相机驱动的动态泼溅。',
   tags: ['3DGS', 'Camera Array', 'Event Camera', 'CUDA'],
   cover: {
     type: 'image',

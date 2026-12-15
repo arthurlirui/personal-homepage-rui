@@ -11,9 +11,9 @@ const showcase: Showcase = {
   title: 'CT Tomography Reconstruction',
   titleZh: 'CT 断层扫描重建',
   tagline:
-    'Rebuilding the interior of objects from X-ray projections — a material-aware temporal Gaussian field for continuous-time dynamic CT (AAAI 2027) and geometry-adaptive convex polyhedra for sparse-view CT (ICME 2026).',
+    'Rebuilding the interior of objects from X-ray projections: a material-aware temporal Gaussian field for continuous-time dynamic CT (AAAI 2027) and geometry-adaptive convex polyhedra for sparse-view CT (ICME 2026).',
   taglineZh:
-    '从 X-ray 投影重建物体内部结构——材质感知时序高斯场攻克连续时间动态 CT（AAAI 2027），几何自适应凸多面体攻克稀疏视角 CT（ICME 2026）。',
+    '从 X-ray 投影重建物体内部结构：材质感知时序高斯场攻克连续时间动态 CT（AAAI 2027），几何自适应凸多面体攻克稀疏视角 CT（ICME 2026）。',
   tags: ['CT Reconstruction', 'X-ray Rendering', 'Gaussian Splatting', 'AAAI 2027', 'ICME 2026'],
   cover: {
     type: 'video',
@@ -22,8 +22,8 @@ const showcase: Showcase = {
     ratio: 'square',
     alt: 'Rose scene reconstructed as a 3D volume at T = 1.0',
     altZh: 'Rose 场景 T = 1.0 时刻的三维体重建',
-    caption: 'Rose (T = 1.0) — dynamic CT reconstruction rendered as a 3D volume · MAT-Gaussian, AAAI 2027',
-    captionZh: 'Rose（T = 1.0）——动态 CT 重建的三维体渲染 · MAT-Gaussian，AAAI 2027',
+    caption: 'Rose (T = 1.0) · dynamic CT reconstruction rendered as a 3D volume · MAT-Gaussian, AAAI 2027',
+    captionZh: 'Rose（T = 1.0）· 动态 CT 重建的三维体渲染 · MAT-Gaussian，AAAI 2027',
   },
   links: [
     { label: 'MAT-Gaussian · AAAI 2027', href: '/publications/mat-gaussian', icon: 'paper' },
@@ -36,9 +36,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'CT tomography reconstructs the interior structure of an object from a sequence of X-ray projections. My work pushes neural tomographic reconstruction along two axes: continuous-time dynamic reconstruction, where the object deforms while being scanned, and structure-adaptive representations for sparse, degraded measurements. Both methods represent the volume with differentiable primitives — temporal Gaussians and convex polyhedra respectively — so reconstruction and X-ray rendering stay differentiable end to end.',
+          text: 'CT tomography reconstructs the interior structure of an object from a sequence of X-ray projections. My work pushes neural tomographic reconstruction along two axes: continuous-time dynamic reconstruction, where the object deforms while being scanned, and structure-adaptive representations for sparse, degraded measurements. Both methods represent the volume with differentiable primitives, temporal Gaussians and convex polyhedra respectively, so reconstruction and X-ray rendering stay differentiable end to end.',
           textZh:
-            'CT 断层扫描从一序列 X-ray 投影中重建物体内部结构。我的工作沿两条主线推进神经断层重建：一是连续时间动态重建——物体在扫描过程中持续形变；二是面向稀疏、退化测量的结构自适应表征。两种方法均以可微分基元（时序高斯与凸多面体）表示体数据，使重建与 X-ray 渲染全程端到端可微。',
+            'CT 断层扫描从一序列 X-ray 投影中重建物体内部结构。我的工作沿两条主线推进神经断层重建：一是连续时间动态重建，处理物体在扫描过程中持续形变的问题；二是面向稀疏、退化测量的结构自适应表征。两种方法均以可微分基元（时序高斯与凸多面体）表示体数据，使重建与 X-ray 渲染全程端到端可微。',
         },
         {
           type: 'metrics',
@@ -52,26 +52,26 @@ const showcase: Showcase = {
       ],
     },
     {
-      title: 'Dynamic CT — MAT-Gaussian (AAAI 2027)',
-      titleZh: '动态 CT —— MAT-Gaussian（AAAI 2027）',
+      title: 'Dynamic CT: MAT-Gaussian (AAAI 2027)',
+      titleZh: '动态 CT：MAT-Gaussian（AAAI 2027）',
       blocks: [
         {
           type: 'paragraph',
-          text: 'MAT-Gaussian represents the scanned object as a material-aware temporal Gaussian field. Each Gaussian carries material-aware features so that attenuation at material interfaces stays physically consistent, while temporal Gaussians interpolate the object across the whole scan — recovering a high-quality volume at any continuous time from a streaming sequence of projections.',
+          text: 'MAT-Gaussian represents the scanned object as a material-aware temporal Gaussian field. Each Gaussian carries material-aware features so that attenuation at material interfaces stays physically consistent, while temporal Gaussians interpolate the object across the whole scan, recovering a high-quality volume at any continuous time from a streaming sequence of projections.',
           textZh:
-            'MAT-Gaussian 将被扫描物体表示为材质感知的时序高斯场。每个高斯携带材质感知特征，保证材料界面处衰减的物理一致性；时序高斯在整个扫描时段内对物体插值——从连续到来的投影流中恢复任意时刻的高质量体数据。',
+            'MAT-Gaussian 将被扫描物体表示为材质感知的时序高斯场。每个高斯携带材质感知特征，保证材料界面处衰减的物理一致性；时序高斯在整个扫描时段内对物体插值，从连续到来的投影流中恢复任意时刻的高质量体数据。',
         },
         {
           type: 'bullets',
           items: [
             'Material-aware decomposition keeps attenuation physically consistent at material interfaces',
-            'Temporal Gaussians support continuous-time queries — any t between scan start and end',
+            'Temporal Gaussians support continuous-time queries, any t between scan start and end',
             'Evaluated on five real dynamic scenes (Rose, Fluid, Dough, Seeds, Sugar) with complex motion',
             'Renders both 3D volumes and 360° novel-view X-ray images',
           ],
           itemsZh: [
             '材质感知分解，保证材料界面处衰减的物理一致性',
-            '时序高斯支持连续时间查询——扫描起止之间任意时刻 t',
+            '时序高斯支持连续时间查询，扫描起止之间任意时刻 t 均可',
             '在五个包含复杂运动的真实动态场景上验证（Rose、Fluid、Dough、Seeds、Sugar）',
             '同时支持三维体渲染与 360° 新视角 X-ray 图像渲染',
           ],
@@ -161,8 +161,8 @@ const showcase: Showcase = {
       ],
     },
     {
-      title: 'Sparse-View CT — Geometry-Adaptive Convex Polyhedra (ICME 2026)',
-      titleZh: '稀疏视角 CT —— 几何自适应凸多面体（ICME 2026）',
+      title: 'Sparse-View CT: Geometry-Adaptive Convex Polyhedra (ICME 2026)',
+      titleZh: '稀疏视角 CT：几何自适应凸多面体（ICME 2026）',
       blocks: [
         {
           type: 'paragraph',
@@ -196,7 +196,7 @@ const showcase: Showcase = {
               ratio: 'square',
               alt: 'Human head CT reconstruction',
               altZh: '人体头部 CT 重建',
-              caption: 'Head — human organs dataset',
+              caption: 'Head · human organs dataset',
               captionZh: 'Head · 人体器官数据集',
             },
             {
@@ -206,7 +206,7 @@ const showcase: Showcase = {
               ratio: 'square',
               alt: 'Bonsai CT reconstruction',
               altZh: '盆栽 CT 重建',
-              caption: 'Bonsai — plants & animals dataset',
+              caption: 'Bonsai · plants & animals dataset',
               captionZh: 'Bonsai · 动植物数据集',
             },
             {
@@ -216,7 +216,7 @@ const showcase: Showcase = {
               ratio: 'square',
               alt: 'Engine CT reconstruction',
               altZh: '发动机 CT 重建',
-              caption: 'Engine — artificial objects dataset',
+              caption: 'Engine · artificial objects dataset',
               captionZh: 'Engine · 人造物数据集',
             },
           ],

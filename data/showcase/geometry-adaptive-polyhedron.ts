@@ -14,9 +14,9 @@ const showcase: Showcase = {
   title: 'Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction',
   titleZh: '几何自适应三维凸多面体断层重建',
   tagline:
-    'Reconstructing CT volumes with deformable radiative convex polyhedra whose shapes adapt to object structure — sharp boundaries and spiky structures that Gaussians cannot capture, plus a fast X-ray-physics differentiable rasterizer. ICME 2026.',
+    'Reconstructing CT volumes with deformable radiative convex polyhedra whose shapes adapt to object structure, capturing sharp boundaries and spiky structures that Gaussians cannot, plus a fast X-ray-physics differentiable rasterizer. ICME 2026.',
   taglineZh:
-    '以可形变的辐射凸多面体重建 CT 体数据——形状随物体结构自适应，刻画高斯难以表达的锐利边界与尖刺结构；配套贴合 X-ray 物理成像的快速可微分光栅器。ICME 2026。',
+    '以可形变的辐射凸多面体重建 CT 体数据：形状随物体结构自适应，刻画高斯难以表达的锐利边界与尖刺结构；配套贴合 X-ray 物理成像的快速可微分光栅器。ICME 2026。',
   tags: ['Sparse-View CT', 'Convex Polyhedra', 'Differentiable Rendering', 'X-ray Rendering', 'ICME 2026'],
   links: [
     { label: 'Paper', href: '/publications/geometry-adaptive-polyhedron', icon: 'paper' },
@@ -41,8 +41,8 @@ const showcase: Showcase = {
               ratio: 'square',
               alt: 'Engine CT reconstructed with convex polyhedral primitives',
               altZh: '凸多面体基元重建的发动机 CT',
-              caption: 'Engine — sharp metallic boundaries · geometry-adaptive convex polyhedra, ICME 2026',
-              captionZh: 'Engine · 锐利的金属边界 —— 几何自适应凸多面体重建，ICME 2026',
+              caption: 'Engine · sharp metallic boundaries · geometry-adaptive convex polyhedra, ICME 2026',
+              captionZh: 'Engine · 锐利的金属边界 · 几何自适应凸多面体重建，ICME 2026',
             },
             {
               type: 'video',
@@ -51,16 +51,16 @@ const showcase: Showcase = {
               ratio: 'square',
               alt: 'Present CT reconstructed with convex polyhedral primitives',
               altZh: '凸多面体基元重建的礼盒 CT',
-              caption: 'Present — crisp box edges · geometry-adaptive convex polyhedra, ICME 2026',
-              captionZh: 'Present · 干净利落的盒体边缘 —— 几何自适应凸多面体重建，ICME 2026',
+              caption: 'Present · crisp box edges · geometry-adaptive convex polyhedra, ICME 2026',
+              captionZh: 'Present · 干净利落的盒体边缘 · 几何自适应凸多面体重建，ICME 2026',
             },
           ],
         },
         {
           type: 'paragraph',
-          text: 'Gaussian-based representations fall short for CT: they blur hard boundaries and smooth away spiky structures that dominate in tomographic scenes. This work instead reconstructs the volume with a set of deformable 3D convex polyhedral primitives, each parameterized by bounding planes and an associated density field. Primitives adapt their geometry to object structure, allocating capacity where it matters. A fast CUDA differentiable rasterizer simulates X-ray images through an unordered convex density-accumulation strategy — consistent with X-ray imaging physics rather than RGB alpha-blending — so reconstruction converges in about 10 minutes.',
+          text: 'Gaussian-based representations fall short for CT: they blur hard boundaries and smooth away spiky structures that dominate in tomographic scenes. This work instead reconstructs the volume with a set of deformable 3D convex polyhedral primitives, each parameterized by bounding planes and an associated density field. Primitives adapt their geometry to object structure, allocating capacity where it matters. A fast CUDA differentiable rasterizer simulates X-ray images through an unordered convex density-accumulation strategy consistent with X-ray imaging physics rather than RGB alpha-blending, so reconstruction converges in about 10 minutes.',
           textZh:
-            '高斯类表征在 CT 场景先天不足：边界发糊、尖刺结构被抹平——而这些正是断层场景的主导特征。本工作改用一组可形变的三维凸多面体基元重建体数据：每个基元由包围平面与关联密度场参数化，几何随物体结构自适应，把表征容量分配到关键结构处。快速 CUDA 可微分光栅器以无序凸密度累积策略模拟 X-ray 成像——贴合物理，而非 RGB 的 alpha 混合——整个重建约 10 分钟收敛。',
+            '高斯类表征在 CT 场景先天不足：边界发糊、尖刺结构被抹平，而这些正是断层场景的主导特征。本工作改用一组可形变的三维凸多面体基元重建体数据：每个基元由包围平面与关联密度场参数化，几何随物体结构自适应，把表征容量分配到关键结构处。快速 CUDA 可微分光栅器以无序凸密度累积策略模拟 X-ray 成像，贴合物理而非 RGB 的 alpha 混合，整个重建约 10 分钟收敛。',
         },
         {
           type: 'metrics',
@@ -74,13 +74,13 @@ const showcase: Showcase = {
         {
           type: 'bullets',
           items: [
-            'Radiative convex polyhedra with learnable density, vertices, smoothness, and sharpness — hard boundaries and spiky shapes stay crisp',
+            'Radiative convex polyhedra with learnable density, vertices, smoothness, and sharpness, so hard boundaries and spiky shapes stay crisp',
             'Differentiable X-ray rasterizer via unordered convex density-accumulation (not alpha-blending), converging in ~10 minutes',
             'Validated on 15 X-ray cases: human organs, plants & animals, and artificial objects',
             'Synthesized novel views plug into classical sparse-view CT solvers (FDK / SART / ASD-POCS), lifting reconstruction by up to 14.07 dB',
           ],
           itemsZh: [
-            '辐射凸多面体：密度、顶点、平滑度与锐度均可学习——硬边界与尖刺形状保持锐利',
+            '辐射凸多面体：密度、顶点、平滑度与锐度均可学习，硬边界与尖刺形状保持锐利',
             '无序凸密度累积的可微分 X-ray 光栅器（非 alpha 混合），约 10 分钟收敛',
             '在 15 个 X-ray 案例上验证：人体器官、动植物与人造物三类',
             '合成新视角图像可直接注入经典稀疏视角 CT 求解器（FDK / SART / ASD-POCS），重建质量最高提升 14.07 dB',
@@ -89,8 +89,8 @@ const showcase: Showcase = {
       ],
     },
     {
-      title: 'CT Reconstruction Results — 15 Objects · 3 Datasets',
-      titleZh: 'CT 重建结果 —— 15 个物体 · 3 类数据集',
+      title: 'CT Reconstruction Results: 15 Objects · 3 Datasets',
+      titleZh: 'CT 重建结果：15 个物体 · 3 类数据集',
       blocks: [
         {
           type: 'paragraph',
@@ -142,14 +142,14 @@ const showcase: Showcase = {
       ],
     },
     {
-      title: '360° X-ray Novel-View Rendering — Same 15 Objects',
-      titleZh: '360° X-ray 新视角渲染 —— 同样 15 个物体',
+      title: '360° X-ray Novel-View Rendering: Same 15 Objects',
+      titleZh: '360° X-ray 新视角渲染：同样 15 个物体',
       blocks: [
         {
           type: 'paragraph',
-          text: 'X-ray renderings on unseen novel views for the same 15 objects — this is the projection domain where the method is trained and evaluated. Sharp material boundaries and fine internal structures survive full 360° orbits, which is exactly what lets the synthesized views boost classical sparse-view CT solvers by up to 14.07 dB when injected as extra measurements.',
+          text: 'X-ray renderings on unseen novel views for the same 15 objects, in the projection domain where the method is trained and evaluated. Sharp material boundaries and fine internal structures survive full 360° orbits, which is exactly what lets the synthesized views boost classical sparse-view CT solvers by up to 14.07 dB when injected as extra measurements.',
           textZh:
-            '同样 15 个物体在未见新视角上的 X-ray 渲染——这正是方法训练与评估的投影域。锐利的材料边界与精细内部结构经受住完整 360° 旋转；也正因如此，合成的新视角图像作为额外测量注入经典稀疏视角 CT 求解器时，能带来最高 14.07 dB 的提升。',
+            '同样 15 个物体在未见新视角上的 X-ray 渲染，这正是方法训练与评估的投影域。锐利的材料边界与精细内部结构经受住完整 360° 旋转；也正因如此，合成的新视角图像作为额外测量注入经典稀疏视角 CT 求解器时，能带来最高 14.07 dB 的提升。',
         },
         {
           type: 'videoMatrix',
@@ -189,8 +189,8 @@ const showcase: Showcase = {
             },
           ],
           caption:
-            '360° novel-view X-ray renderings — synthesized projections stay sharp through full orbits and plug into classical sparse-view solvers.',
-          captionZh: '360° 新视角 X-ray 渲染——合成投影全程旋转保持锐利，可直接注入经典稀疏视角求解器。',
+            '360° novel-view X-ray renderings: synthesized projections stay sharp through full orbits and plug into classical sparse-view solvers.',
+          captionZh: '360° 新视角 X-ray 渲染：合成投影全程旋转保持锐利，可直接注入经典稀疏视角求解器。',
         },
       ],
     },

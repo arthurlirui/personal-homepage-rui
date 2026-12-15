@@ -8,10 +8,10 @@ const showcase: Showcase = {
   id: 'paper-studio',
   category: 'engineering',
   date: '2026-08',
-  title: 'Paper Studio — Multi-Agent Paper Writing System',
+  title: 'Paper Studio: Multi-Agent Paper Writing System',
   titleZh: 'Paper Studio · 论文编写智能体集群',
   tagline:
-    'A multi-agent swarm that walks a research idea through systematic survey, literature collection, innovation refinement, style profiling, and a 7-gate writing pipeline — up to a submission-ready manuscript. Backed by a web system with daily top-venue briefings and a searchable paper wiki.',
+    'A multi-agent swarm that walks a research idea through systematic survey, literature collection, innovation refinement, style profiling, and a 7-gate writing pipeline, all the way to a submission-ready manuscript. Backed by a web system with daily top-venue briefings and a searchable paper wiki.',
   taglineZh:
     '多智能体集群把一个研究想法推进成可投稿的完整论文：写作前系统性调研 → 论文收集 → 综述 → 创新凝练 → 风格画像 → 7-Gate 写作流水线。配套 Web 系统：顶会论文每日简报 + 可检索的论文知识库。',
   tags: ['LLM Agents', 'Academic Writing', 'RAG', 'FastAPI', 'Python'],
@@ -23,16 +23,16 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Paper Studio is a multi-agent creation team for academic papers: it takes a research idea (or existing experimental data, or a manuscript needing major revision) and drives it through the full publishing workflow — survey, collection, synthesis, innovation distillation, style profiling, then a gated writing pipeline that ends with a structured, well-argued draft meeting top-venue standards.',
+          text: 'Paper Studio is a multi-agent creation team for academic papers: it takes a research idea (or existing experimental data, or a manuscript needing major revision) and drives it through the full publishing workflow, from survey, collection, synthesis, innovation distillation, and style profiling to a gated writing pipeline that ends with a structured, well-argued draft meeting top-venue standards.',
           textZh:
-            'Paper Studio 是一支面向学术论文的多智能体创作团队：输入一个研究想法（或已有实验数据、或需要大修的稿件），系统驱动全流程——调研、收集、综述、创新凝练、风格画像，再经逐级 Gate 的写作流水线，产出结构严谨、论证有力、符合顶会/顶刊标准的完整初稿。',
+            'Paper Studio 是一支面向学术论文的多智能体创作团队：输入一个研究想法（或已有实验数据、或需要大修的稿件），系统驱动全流程，从调研、收集、综述、创新凝练、风格画像，到逐级 Gate 的写作流水线，产出结构严谨、论证有力、符合顶会/顶刊标准的完整初稿。',
         },
         {
           type: 'bullets',
           items: [
             'One command end-to-end: research → collect → synthesize → innovate → style → Gate 0..5',
             'Six CLI modules: search / kb / analyze / template / write / proofread / export',
-            'Academic sources: DBLP, Semantic Scholar, Crossref, arXiv — plus web search via Doubao FeedCoop',
+            'Academic sources: DBLP, Semantic Scholar, Crossref, arXiv, plus web search via Doubao FeedCoop',
             'Proofread with reviewer persona (--review), reference-grounded revision (--refs), and style metrics (--style)',
             'Export to LaTeX / PDF / DOCX / Markdown',
           ],
@@ -52,9 +52,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Every collected paper becomes a structured Chinese analysis note — metadata, one-line summary, inferred innovations, knowledge points — feeding both the writing agents and the web system. The wiki also stores the original PDFs, so downstream agents can quote from the true source instead of hallucinating.',
+          text: 'Every collected paper becomes a structured Chinese analysis note with metadata, a one-line summary, inferred innovations, and knowledge points, feeding both the writing agents and the web system. The wiki also stores the original PDFs, so downstream agents can quote from the true source instead of hallucinating.',
           textZh:
-            '每篇收录的论文都会生成结构化中文解读笔记——元数据、一句话概括、创新点、知识点——同时供给写作智能体与 Web 系统。知识库同步存档原始 PDF，下游智能体引用真实原文而非凭空编造。',
+            '每篇收录的论文都会生成结构化中文解读笔记，含元数据、一句话概括、创新点与知识点，同时供给写作智能体与 Web 系统。知识库同步存档原始 PDF，下游智能体引用真实原文而非凭空编造。',
         },
         {
           type: 'metrics',
@@ -73,9 +73,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'A full web stack wraps the agents for daily research operations: top-venue paper briefings generated every day, a browsable paper wiki, AI-assisted writing sessions, and community collaboration — with RSS / Feishu / WeChat push channels. FastAPI + PostgreSQL backend, responsive frontend with a dedicated mobile route.',
+          text: 'A full web stack wraps the agents for daily research operations: top-venue paper briefings generated every day, a browsable paper wiki, AI-assisted writing sessions, and community collaboration, with RSS / Feishu / WeChat push channels. FastAPI + PostgreSQL backend, responsive frontend with a dedicated mobile route.',
           textZh:
-            '完整的 Web 系统把智能体包装成日常科研工具：顶会论文每日简报、可浏览的论文 Wiki、AI 辅助写作会话与社区协作——支持 RSS / 飞书 / 微信多渠道推送。后端 FastAPI + PostgreSQL，前端桌面/移动端双路由。',
+            '完整的 Web 系统把智能体包装成日常科研工具：顶会论文每日简报、可浏览的论文 Wiki、AI 辅助写作会话与社区协作，支持 RSS / 飞书 / 微信多渠道推送。后端 FastAPI + PostgreSQL，前端桌面/移动端双路由。',
         },
         {
           type: 'bullets',

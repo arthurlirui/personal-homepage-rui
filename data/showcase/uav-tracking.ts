@@ -36,7 +36,7 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Long-term visual tracking on UAVs must survive occlusions, scale changes, and target disappearance — all under the strict power and latency budget of an airborne platform. This work proposes FAST (Frequency tracker And Spatial detector), a tracking algorithm that exploits the inherent correlation between the frequency-domain tracker and the spatial-domain detector.',
+          text: 'Long-term visual tracking on UAVs must survive occlusions, scale changes, and target disappearance, all under the strict power and latency budget of an airborne platform. This work proposes FAST (Frequency tracker And Spatial detector), a tracking algorithm that exploits the inherent correlation between the frequency-domain tracker and the spatial-domain detector.',
           textZh:
             '无人机上的长期视觉跟踪必须在遮挡、尺度变化与目标消失等情况下保持稳定，同时还要满足机载平台严苛的功耗与延迟预算。本工作提出 FAST（Frequency tracker And Spatial detector）跟踪算法，利用频率域跟踪器与空间域检测器之间的内在相关性。',
         },
@@ -70,9 +70,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'FAST was implemented on a low-cost quadrotor platform. In the demo, the drone follows a walking person through indoor corridors and open outdoor areas, recovering the target by redetection after full occlusions and out-of-view events — a workflow that later fed into the first generation of active tracking on consumer drones.',
+          text: 'FAST was implemented on a low-cost quadrotor platform. In the demo, the drone follows a walking person through indoor corridors and open outdoor areas, recovering the target by redetection after full occlusions and out-of-view events. This workflow later fed into the first generation of active tracking on consumer drones.',
           textZh:
-            'FAST 在低成本四旋翼平台上实现。演示中，无人机在室内走廊与开阔室外环境中跟随行人，在完全遮挡与目标出画后通过重检测重新捕获目标——这套流程后来融入了消费级无人机的第一代主动跟踪功能。',
+            'FAST 在低成本四旋翼平台上实现。演示中，无人机在室内走廊与开阔室外环境中跟随行人，在完全遮挡与目标出画后通过重检测重新捕获目标；这套流程后来融入了消费级无人机的第一代主动跟踪功能。',
         },
         {
           type: 'quote',

@@ -10,9 +10,9 @@ const showcase: Showcase = {
   title: 'NeAT: Neural Adaptive Tomography',
   titleZh: 'NeAT：神经自适应层析成像',
   tagline:
-    'The first adaptive, hierarchical neural rendering pipeline for tomography — full 3D cone-beam reconstruction in ~45 minutes instead of NeRF’s ~24 hours.',
+    'The first adaptive, hierarchical neural rendering pipeline for tomography: full 3D cone-beam reconstruction in ~45 minutes instead of NeRF’s ~24 hours.',
   taglineZh:
-    '首个自适应、层次化的层析成像神经渲染管线——整块三维锥束束重建约 45 分钟完成，而 NeRF 需要约 24 小时。',
+    '首个自适应、层次化的层析成像神经渲染管线：整块三维锥束重建约 45 分钟完成，而 NeRF 需要约 24 小时。',
   tags: ['SIGGRAPH 2022', 'Neural Rendering', 'CT Reconstruction', 'Octree', 'Differentiable Rendering'],
   cover: {
     type: 'image',
@@ -35,7 +35,7 @@ const showcase: Showcase = {
           type: 'paragraph',
           text: 'We present Neural Adaptive Tomography (NeAT), the first adaptive, hierarchical neural rendering pipeline for multi-view inverse rendering. Through a combination of neural features with an adaptive explicit representation, we achieve reconstruction times far superior to existing neural inverse rendering methods. The adaptive explicit representation improves efficiency by facilitating empty space culling and concentrating samples in complex regions, while the neural features act as a neural regularizer for the 3D reconstruction. The NeAT framework is designed specifically for the tomographic setting, which consists only of semi-transparent volumetric scenes instead of opaque objects. In this setting, NeAT outperforms the quality of existing optimization-based tomography solvers while being substantially faster.',
           textZh:
-            '我们提出 Neural Adaptive Tomography（NeAT）——首个自适应、层次化的多视角逆渲染神经管线。通过将神经特征与自适应显式表征相结合，重建速度远超现有神经逆渲染方法：显式表征支持空白空间剔除、把采样集中到复杂区域，神经特征则充当三维重建的神经正则化器。NeAT 专为半透明体场景的断层成像设定而设计；在该设定下，其重建质量超越现有基于优化的断层重建求解器，同时速度快得多。（ACM Transactions on Graphics 41(4)，SIGGRAPH 2022）',
+            '我们提出 Neural Adaptive Tomography（NeAT），首个自适应、层次化的多视角逆渲染神经管线。通过将神经特征与自适应显式表征相结合，重建速度远超现有神经逆渲染方法：显式表征支持空白空间剔除、把采样集中到复杂区域，神经特征则充当三维重建的神经正则化器。NeAT 专为半透明体场景的断层成像设定而设计；在该设定下，其重建质量超越现有基于优化的断层重建求解器，同时速度快得多。（ACM Transactions on Graphics 41(4)，SIGGRAPH 2022）',
         },
       ],
     },
@@ -45,9 +45,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Tomographic reconstruction estimates the 3D structure of a sample from its 2D X-ray projections. Filtered backprojection (FDP/FDK) is fast and accurate — but only when hundreds of uniformly spaced, low-noise projections are available. Once the problem becomes ill-posed (sparse views to cut X-ray dose, limited angular coverage, noisy detectors), analytic methods collapse, and iterative solvers with TV regularization take tens of minutes of carefully tuned CPU computation. Neural implicit representations (NeRF-style MLPs) improve quality but need hours of training, and prior works in tomography only handle 2D parallel-beam slices — not the full 3D cone-beam data used in real scanners.',
+          text: 'Tomographic reconstruction estimates the 3D structure of a sample from its 2D X-ray projections. Filtered backprojection (FBP/FDK) is fast and accurate, but only when hundreds of uniformly spaced, low-noise projections are available. Once the problem becomes ill-posed (sparse views to cut X-ray dose, limited angular coverage, noisy detectors), analytic methods collapse, and iterative solvers with TV regularization take tens of minutes of carefully tuned CPU computation. Neural implicit representations (NeRF-style MLPs) improve quality but need hours of training, and prior works in tomography only handle 2D parallel-beam slices, not the full 3D cone-beam data used in real scanners.',
           textZh:
-            '层析重建从一系列二维 X-ray 投影估计样品的三维结构。滤波反投影（FBP/FDK）快而准——但前提是有数百个均匀分布、低噪声的投影。一旦问题变成病态（为降低 X-ray 剂量而稀疏视角、角度覆盖受限、探测器噪声大），解析方法立刻失效；带 TV 正则的迭代求解器虽能撑住，却要几十分钟精调参数的 CPU 计算。NeRF 式的神经隐式表征能提升质量，但训练动辄数小时，且此前的层析工作只处理二维平行束切片——无法应对真实扫描仪的三维锥束束数据。',
+            '层析重建从一系列二维 X-ray 投影估计样品的三维结构。滤波反投影（FBP/FDK）快而准，但前提是有数百个均匀分布、低噪声的投影。一旦问题变成病态（为降低 X-ray 剂量而稀疏视角、角度覆盖受限、探测器噪声大），解析方法立刻失效；带 TV 正则的迭代求解器虽能撑住，却要几十分钟精调参数的 CPU 计算。NeRF 式的神经隐式表征能提升质量，但训练动辄数小时，且此前的层析工作只处理二维平行束切片，无法应对真实扫描仪的三维锥束数据。',
         },
         {
           type: 'bullets',
@@ -59,7 +59,7 @@ const showcase: Showcase = {
           itemsZh: [
             '稀疏视角与有限角度 CT：FDK 伪影严重，迭代求解器又慢又依赖调参',
             '神经隐式方法（COIL、IntraTomo 一系）：质量高，但训练以小时计且仅限二维切片',
-            '目标：分钟级完成整块三维锥束束重建，质量超过基于优化的求解器',
+            '目标：分钟级完成整块三维锥束重建，质量超过基于优化的求解器',
           ],
         },
       ],
@@ -70,9 +70,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'NeAT represents the scene as a sparse octree, where each leaf node holds a regular grid of 8-dimensional neural features. A shared, tiny decoder MLP (3 layers × 64 neurons, only 4,801 parameters) maps the trilinearly interpolated feature vector to a physically meaningful density value. Given the X-ray input images, the neural features are optimized by differentiable volume rendering based on a log-space Beer–Lambert line integral; during optimization the octree structure itself is refined and empty leaves are culled.',
+          text: 'NeAT represents the scene as a sparse octree, where each leaf node holds a regular grid of 8-dimensional neural features. A shared, tiny decoder MLP (3 layers × 64 neurons, only 4,801 parameters) maps the trilinearly interpolated feature vector to a physically meaningful density value. Given the X-ray input images, the neural features are optimized by differentiable volume rendering based on a log-space Beer-Lambert line integral; during optimization the octree structure itself is refined and empty leaves are culled.',
           textZh:
-            'NeAT 把场景表示为一棵稀疏八叉树：每个叶子节点内嵌一个 8 维神经特征的规则网格，由一个共享的微型解码器 MLP（3 层 × 64 神经元，仅 4,801 个参数）把三线性插值后的特征向量映射为物理上有意义的密度值。给定 X-ray 输入图像，神经特征通过对数域 Beer–Lambert 线积分的可微体渲染进行优化；优化过程中八叉树结构本身也在被细化，空白叶子被剔除。',
+            'NeAT 把场景表示为一棵稀疏八叉树：每个叶子节点内嵌一个 8 维神经特征的规则网格，由一个共享的微型解码器 MLP（3 层 × 64 神经元，仅 4,801 个参数）把三线性插值后的特征向量映射为物理上有意义的密度值。给定 X-ray 输入图像，神经特征通过对数域 Beer-Lambert 线积分的可微体渲染进行优化；优化过程中八叉树结构本身也在被细化，空白叶子被剔除。',
         },
         {
           type: 'image',
@@ -87,9 +87,9 @@ const showcase: Showcase = {
         },
         {
           type: 'paragraph',
-          text: 'Ray sampling follows the hierarchy: rays are intersected with the octree, and each segment receives a number of samples proportional to its relative length but independent of node size — so small, subdivided nodes in complex regions get a higher sample density. Integration weights use central differences (NeRF’s forward differences break across node boundaries). A custom indirect 3D grid-sampling kernel resolves variable sample counts per ray and node in one step, about 3× faster than a sort-and-batch implementation with standard operators.',
+          text: 'Ray sampling follows the hierarchy: rays are intersected with the octree, and each segment receives a number of samples proportional to its relative length but independent of node size, so small, subdivided nodes in complex regions get a higher sample density. Integration weights use central differences (NeRF’s forward differences break across node boundaries). A custom indirect 3D grid-sampling kernel resolves variable sample counts per ray and node in one step, about 3× faster than a sort-and-batch implementation with standard operators.',
           textZh:
-            '光线采样沿层级展开：先求光线与八叉树的交区间，每个区间的采样数与其相对长度成正比、与节点大小无关——细分到复杂区域的小节点因此获得更高的采样密度。积分权重采用中心差分（NeRF 的前向差分在节点边界处会断链）。自定义的间接三维网格采样算子一步完成「变长采样 + 节点索引」，比用标准算子做排序-批处理的实现快约 3 倍。',
+            '光线采样沿层级展开：先求光线与八叉树的交区间，每个区间的采样数与其相对长度成正比、与节点大小无关，细分到复杂区域的小节点因此获得更高的采样密度。积分权重采用中心差分（NeRF 的前向差分在节点边界处会断链）。自定义的间接三维网格采样算子一步完成「变长采样 + 节点索引」，比用标准算子做排序-批处理的实现快约 3 倍。',
         },
         {
           type: 'gallery',
@@ -115,9 +115,9 @@ const showcase: Showcase = {
         },
         {
           type: 'paragraph',
-          text: 'The training loss combines the ray-integral reprojection error with two regularizers: a total-variation loss on the feature grids (computed directly on features — slightly better and faster than on decoded densities), and a boundary-consistency loss that smooths the transition between neighboring nodes, removing the block-like artifacts caused by duplicated boundary features in sparse-view settings.',
+          text: 'The training loss combines the ray-integral reprojection error with two regularizers: a total-variation loss on the feature grids (computed directly on features, slightly better and faster than on decoded densities), and a boundary-consistency loss that smooths the transition between neighboring nodes, removing the block-like artifacts caused by duplicated boundary features in sparse-view settings.',
           textZh:
-            '训练损失由三部分组成：光线积分的重投影误差、特征网格上的全变差（TV）正则（直接算在特征上比算在解码密度上略好且更快），以及边界一致性（BC）正则——后者平滑相邻节点间的过渡，消除稀疏视角下由边界复制特征造成的块状伪影。',
+            '训练损失由三部分组成：光线积分的重投影误差、特征网格上的全变差（TV）正则（直接算在特征上比算在解码密度上略好且更快），以及边界一致性（BC）正则，后者平滑相邻节点间的过渡，消除稀疏视角下由边界复制特征造成的块状伪影。',
         },
         {
           type: 'image',
@@ -138,9 +138,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Because every step is differentiable, NeAT can refine the scanner itself during reconstruction. Geometric self-calibration back-propagates into camera poses, field of view, rotation-axis position and source/detector placement — recovering from heavily noised initial calibration (17.33 dB) to even slightly outperform the scanner’s baseline calibration (35.96 dB). Radiometric self-calibration jointly estimates the reference blank-scan image, per-view exposure, sensor bias map and response curve, which matters when the reference image is disturbed or the object is much thicker in one direction.',
+          text: 'Because every step is differentiable, NeAT can refine the scanner itself during reconstruction. Geometric self-calibration back-propagates into camera poses, field of view, rotation-axis position and source/detector placement, recovering from heavily noised initial calibration (17.33 dB) to even slightly outperform the scanner’s baseline calibration (35.96 dB). Radiometric self-calibration jointly estimates the reference blank-scan image, per-view exposure, sensor bias map and response curve, which matters when the reference image is disturbed or the object is much thicker in one direction.',
           textZh:
-            '因为全流程可微，NeAT 能在重建的同时「标定扫描仪本身」。几何自标定通过反向传播优化相机位姿、视场角、旋转轴位置与射线源/探测器安置——从被严重噪声污染的初始标定（17.33 dB）中恢复，甚至略超扫描仪出厂标定的效果（35.96 dB）。光度自标定则联合估计参考空白扫描图、逐视图曝光、传感器偏置图与响应曲线——当参考图失效、或物体某个方向厚得多时尤其有效。',
+            '因为全流程可微，NeAT 能在重建的同时「标定扫描仪本身」。几何自标定通过反向传播优化相机位姿、视场角、旋转轴位置与射线源/探测器安置，从被严重噪声污染的初始标定（17.33 dB）中恢复，甚至略超扫描仪出厂标定的效果（35.96 dB）。光度自标定则联合估计参考空白扫描图、逐视图曝光、传感器偏置图与响应曲线，当参考图失效、或物体某个方向厚得多时尤其有效。',
         },
         {
           type: 'gallery',
@@ -172,9 +172,9 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'The octree structure is updated every few epochs. From the 2D reprojection errors, NeAT estimates a per-node volumetric error by integrating the error along all rays through the node, weighted by the node’s maximum density. A mixed-integer program then finds the best tree configuration — splitting high-error nodes, merging low-error ones, and culling empty space — under a fixed leaf-node budget. Resources are automatically concentrated on the difficult parts of the scene.',
+          text: 'The octree structure is updated every few epochs. From the 2D reprojection errors, NeAT estimates a per-node volumetric error by integrating the error along all rays through the node, weighted by the node’s maximum density. A mixed-integer program then finds the best tree configuration under a fixed leaf-node budget, splitting high-error nodes, merging low-error ones, and culling empty space. Resources are automatically concentrated on the difficult parts of the scene.',
           textZh:
-            '八叉树结构每隔若干轮更新一次。NeAT 把二维重投影误差沿穿过节点的所有光线积分、并以节点最大密度加权，从而估计出每个节点的体积误差；再用混合整数规划在固定叶子预算下找出最优树形——分裂高误差节点、合并低误差节点、剔除空白空间，把资源自动集中到场景的困难区域。',
+            '八叉树结构每隔若干轮更新一次。NeAT 把二维重投影误差沿穿过节点的所有光线积分、并以节点最大密度加权，从而估计出每个节点的体积误差；再用混合整数规划在固定叶子预算下找出最优树形：分裂高误差节点、合并低误差节点、剔除空白空间，把资源自动集中到场景的困难区域。',
         },
         {
           type: 'image',
@@ -189,9 +189,9 @@ const showcase: Showcase = {
         },
         {
           type: 'paragraph',
-          text: 'An ablation on limited-angle tomography also shows why the neural decoder matters: with the same number of variables, the decoder variant reconstructs object silhouettes more accurately and acts as a neural regularizer under difficult conditions. A hybrid explicit-implicit design à la ACORN, by contrast, performs worse here — its implicit network amplifies the missing-wedge blur — while dramatically increasing training time and memory.',
+          text: 'An ablation on limited-angle tomography also shows why the neural decoder matters: with the same number of variables, the decoder variant reconstructs object silhouettes more accurately and acts as a neural regularizer under difficult conditions. A hybrid explicit-implicit design à la ACORN, by contrast, performs worse here (its implicit network amplifies the missing-wedge blur) while dramatically increasing training time and memory.',
           textZh:
-            '在有限角度层析上的消融也说明了神经解码器的价值：在变量数相同的前提下，带解码器的版本对物体轮廓的重建更准确，在困难条件下起到神经正则的作用。相反，ACORN 式的显式-隐式混合设计在此表现更差——隐式网络会加剧缺失楔形（missing wedge）带来的模糊——同时大幅增加训练时间与显存开销。',
+            '在有限角度层析上的消融也说明了神经解码器的价值：在变量数相同的前提下，带解码器的版本对物体轮廓的重建更准确，在困难条件下起到神经正则的作用。相反，ACORN 式的显式加隐式混合设计在此表现更差：隐式网络会加剧缺失楔形（missing wedge）带来的模糊，同时大幅增加训练时间与显存开销。',
         },
         {
           type: 'image',
@@ -221,9 +221,9 @@ const showcase: Showcase = {
         },
         {
           type: 'paragraph',
-          text: 'NeAT is compared against FDK, SART, PSART-TV, NeRF and Kilo-NeRF on sparse-view and limited-angle configurations of synthetic volumes (Flower, Orange) and four real datasets captured by a Nikon industrial CT scanner (Pomegranate, Pepper, Ceramic Coral, Wind-Up Teapot) using only 25–50 projections. On synthetic data, NeAT leads on the Flower dataset by almost 2 dB over the second-best method; on all real datasets it delivers the visually best reconstructions — nearly noise-free volumes, sharp edges, and fine details such as the pepper seeds.',
+          text: 'NeAT is compared against FDK, SART, PSART-TV, NeRF and Kilo-NeRF on sparse-view and limited-angle configurations of synthetic volumes (Flower, Orange) and four real datasets captured by a Nikon industrial CT scanner (Pomegranate, Pepper, Ceramic Coral, Wind-Up Teapot) using only 25-50 projections. On synthetic data, NeAT leads on the Flower dataset by almost 2 dB over the second-best method; on all real datasets it delivers the visually best reconstructions: nearly noise-free volumes, sharp edges, and fine details such as the pepper seeds.',
           textZh:
-            '论文在合成体数据（Flower、Orange）与四组 Nikon 工业 CT 扫描的真实数据（石榴、辣椒、陶瓷珊瑚、发条茶壶，仅用 25–50 个投影）上，将 NeAT 与 FDK、SART、PSART-TV、NeRF、Kilo-NeRF 在稀疏视角与有限角度两种设定下对比。合成数据上，NeAT 在 Flower 数据集领先第二名近 2 dB；四组真实数据上全部取得视觉最佳——体数据几乎无噪、边缘锐利、辣椒籽等细节得以保留。',
+            '论文在合成体数据（Flower、Orange）与四组 Nikon 工业 CT 扫描的真实数据（石榴、辣椒、陶瓷珊瑚、发条茶壶，仅用 25-50 个投影）上，将 NeAT 与 FDK、SART、PSART-TV、NeRF、Kilo-NeRF 在稀疏视角与有限角度两种设定下对比。合成数据上，NeAT 在 Flower 数据集领先第二名近 2 dB；四组真实数据上全部取得视觉最佳：体数据几乎无噪、边缘锐利、辣椒籽等细节得以保留。',
         },
         {
           type: 'image',
@@ -266,15 +266,15 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'The authors note an honest caveat: neural methods produce physically plausible artifacts that are harder to spot than the obvious streaks of classical solvers — e.g., all limited-angle reconstructions of the teapot dataset hallucinate a topology change in one corner, and the neural completions look deceptively credible. NeAT is also currently restricted to order-independent (tomographic) image formation; opaque-surface scenes with front-to-back compositing would require additional bookkeeping in the octree.',
+          text: 'The authors note an honest caveat: neural methods produce physically plausible artifacts that are harder to spot than the obvious streaks of classical solvers. For example, all limited-angle reconstructions of the teapot dataset hallucinate a topology change in one corner, and the neural completions look deceptively credible. NeAT is also currently restricted to order-independent (tomographic) image formation; opaque-surface scenes with front-to-back compositing would require additional bookkeeping in the octree.',
           textZh:
-            '作者也坦率指出局限：神经方法产生的伪影「物理上貌似可信」，比经典求解器一眼可辨的条纹伪影更难察觉——例如茶壶数据集所有有限角度重建都在一角幻构出拓扑变化，神经补全看起来煞有介事。此外 NeAT 目前仅适用于与顺序无关的（断层）成像模型；不透明表面场景的前后向合成需要在八叉树中做额外的簿记。',
+            '作者也坦率指出局限：神经方法产生的伪影「物理上貌似可信」，比经典求解器一眼可辨的条纹伪影更难察觉。例如茶壶数据集所有有限角度重建都在一角幻构出拓扑变化，神经补全看起来煞有介事。此外 NeAT 目前仅适用于与顺序无关的（断层）成像模型；不透明表面场景的前后向合成需要在八叉树中做额外的簿记。',
         },
         {
           type: 'quote',
-          text: 'NeAT is the first neural rendering architecture to directly train an adaptive, hierarchical neural representation from images — superior image quality and training time compared to other recent neural rendering methods, and better quality than traditional optimization-based tomography solvers at matched computational performance.',
+          text: 'NeAT is the first neural rendering architecture to directly train an adaptive, hierarchical neural representation from images, with superior image quality and training time compared to other recent neural rendering methods, and better quality than traditional optimization-based tomography solvers at matched computational performance.',
           textZh:
-            'NeAT 是首个直接从图像训练自适应、层次化神经表征的神经渲染架构——相比近年神经渲染方法，图像质量与训练时间俱佳；相比传统基于优化的断层求解器，在相当的计算耗时下取得更优的质量。',
+            'NeAT 是首个直接从图像训练自适应、层次化神经表征的神经渲染架构：相比近年神经渲染方法，图像质量与训练时间俱佳；相比传统基于优化的断层求解器，在相当的计算耗时下取得更优的质量。',
         },
       ],
     },

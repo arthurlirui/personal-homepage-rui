@@ -7,7 +7,7 @@ const showcase: Showcase = {
   date: '2026-11',
   title: 'Submodular View Planning for Camera Trajectory Optimization',
   titleZh: '次模视角规划：相机轨迹优化',
-  tagline: 'Planning camera trajectories that maximize coverage and reconstruction quality under movement or energy budgets — with (1−1/e) greedy guarantees.',
+  tagline: 'Planning camera trajectories that maximize coverage and reconstruction quality under movement or energy budgets, with (1−1/e) greedy guarantees.',
   taglineZh: '在运动或能量预算下最大化覆盖与重建质量的相机轨迹规划，具备 (1−1/e) 贪心近似保证。',
   tags: ['CVPR 2027', 'IROS 2027', 'Submodular', '3DGS', 'View Planning'],
   cover: {
@@ -32,14 +32,14 @@ const showcase: Showcase = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'How should a camera move through an unknown 3D environment to see as much as possible, as well as possible, within a movement or energy budget? We model coverage and reconstruction quality as monotone submodular functions over viewpoints and plan trajectories with a saturation + efficiency-ratio greedy that keeps the classical (1−1/e) approximation guarantee — and runs on pre-trained 3D Gaussian Splatting maps as well as on classic NeRF-style benchmarks.',
-          textZh: '相机该如何在未知三维环境中运动，才能在运动或能量预算内「看得又多又好」？我们把覆盖与重建质量建模为视点上的单调次模函数，用「饱和 + 效率比」贪心规划轨迹，保留经典的 (1−1/e) 近似保证——既能在预训练 3DGS 地图上运行，也适配经典 NeRF 基准。',
+          text: 'How should a camera move through an unknown 3D environment to see as much as possible, as well as possible, within a movement or energy budget? We model coverage and reconstruction quality as monotone submodular functions over viewpoints and plan trajectories with a saturation + efficiency-ratio greedy that keeps the classical (1−1/e) approximation guarantee. The planner runs on pre-trained 3D Gaussian Splatting maps as well as on classic NeRF-style benchmarks.',
+          textZh: '相机该如何在未知三维环境中运动，才能在运动或能量预算内「看得又多又好」？我们把覆盖与重建质量建模为视点上的单调次模函数，用「饱和 + 效率比」贪心规划轨迹，保留经典的 (1−1/e) 近似保证：既能在预训练 3DGS 地图上运行，也适配经典 NeRF 基准。',
         },
         {
           type: 'bullets',
           items: [
             'Receding-horizon greedy NBV with an exploration term, on a YOLO26-Depth backend (CVPR 2027 main draft, 26 pp)',
-            'Communication-coupled CC-Greedy for energy-aware multi-UAV 3D search — map exchange as the only coordination (IROS 2027, real results)',
+            'Communication-coupled CC-Greedy for energy-aware multi-UAV 3D search, with map exchange as the only coordination (IROS 2027, real results)',
             'Energy-aware ground-vehicle planning with speed-annotated viewpoints and a speed DP (IROS 2027, pre-registered protocol)',
             'A unified 15-method comparison framework: 3 classical + 10 learning-based surrogates + 2 variants of ours, over 23 scenes',
           ],
@@ -83,7 +83,7 @@ const showcase: Showcase = {
               src: '/uploads/showcase/cto-budget.jpg',
               alt: 'Budget-quality tradeoff',
               altZh: '预算-质量权衡',
-              caption: 'The budget–reconstruction-quality tradeoff.',
+              caption: 'The budget-reconstruction-quality tradeoff.',
               captionZh: '预算与重建质量的权衡关系。',
             },
           ],
