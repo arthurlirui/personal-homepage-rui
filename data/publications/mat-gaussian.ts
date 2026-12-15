@@ -75,7 +75,7 @@ const pub: Publication = {
   teaser: '/uploads/teasers/mat-gaussian.gif',
   pdf: '/uploads/papers/mat-gaussian.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
-  showcaseSlug: 'ct-tomography',
+  showcaseSlug: 'mat-gaussian',
   blogId: 'mat-gaussian-dynamic-ct',
   bibtex: `@inproceedings{xu2027matgaussian,
   title     = {MAT-Gaussian: Material-Aware Temporal Gaussian Field for Continuous-Time Tomographic Reconstruction},

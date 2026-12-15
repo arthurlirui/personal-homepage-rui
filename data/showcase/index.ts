@@ -13,6 +13,7 @@ export type {
   ShowcaseBlock,
   ShowcaseSection,
   ShowcaseLink,
+  ShowcaseMatrixRow,
   ShowcaseTheme,
 } from './types'
 export { showcaseThemes } from './types'
@@ -25,6 +26,7 @@ import uavTrackingSystem from './uav-tracking-system'
 import paperStudio from './paper-studio'
 import neatPaper from './neat-paper'
 import ctTomography from './ct-tomography'
+import matGaussian from './mat-gaussian'
 import pointLadderTuning from './point-ladder-tuning'
 import uavTracking from './uav-tracking'
 
@@ -40,6 +42,7 @@ export const allShowcases: Showcase[] = [
   paperStudio,
   neatPaper,
   ctTomography,
+  matGaussian,
   pointLadderTuning,
   uavTracking,
 ].sort((a, b) => b.date.localeCompare(a.date))
