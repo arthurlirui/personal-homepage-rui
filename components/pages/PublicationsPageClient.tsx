@@ -5,7 +5,7 @@ import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { ExternalLink, Code2 } from 'lucide-react'
+import { ExternalLink, Code2, Globe } from 'lucide-react'
 import Link from 'next/link'
 
 export default function PublicationsPageClient() {
@@ -79,8 +79,15 @@ export default function PublicationsPageClient() {
                               <VenueMonogram venueShort={p.venueShort} />
                             </span>
                             <div className="flex-1 min-w-0">
-                              {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
-                              {p.pdf ? (
+                              {/* 标题：有项目主页时进入演示页，有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                              {p.showcaseSlug ? (
+                                <Link href={`/showcase/${p.showcaseSlug}`} className="hover:text-accent transition-colors">
+                                  <h4 className="font-serif font-semibold text-slate-900 leading-snug">
+                                    {p.title}
+                                    <Globe size={13} className="inline-block ml-1 align-[-2px] text-slate-400" aria-label="Project page" />
+                                  </h4>
+                                </Link>
+                              ) : p.pdf ? (
                                 <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                                   <h4 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h4>
                                 </a>

@@ -6,7 +6,7 @@ import { ui } from '@/data/i18n'
 import { SectionTitle, LinkButton, Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import TiltCard from '@/components/ui/TiltCard'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Globe } from 'lucide-react'
 import Link from 'next/link'
 
 // Flagship venues featured in the "Selected Papers" section, ordered newest-first.
@@ -48,8 +48,15 @@ export default function PaperHighlights() {
                       </span>
                     )}
                     <div className="flex-1 min-w-0">
-                      {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
-                      {p.pdf ? (
+                      {/* 标题：有项目主页时进入演示页，有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                      {p.showcaseSlug ? (
+                        <Link href={`/showcase/${p.showcaseSlug}`} className="hover:text-accent transition-colors">
+                          <h3 className="font-serif font-semibold text-slate-900 leading-snug">
+                            {p.title}
+                            <Globe size={13} className="inline-block ml-1 align-[-2px] text-slate-400" aria-label="Project page" />
+                          </h3>
+                        </Link>
+                      ) : p.pdf ? (
                         <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                           <h3 className="font-serif font-semibold text-slate-900 leading-snug">{p.title}</h3>
                         </a>

@@ -9,7 +9,7 @@ import { publications, pubLevels } from '@/data/publications'
 import { projects } from '@/data/projects'
 import type { ResearchTopic } from '@/data/research'
 import { researchTopics } from '@/data/research'
-import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, Box, Camera, Waves, Scan, Bot } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, Box, Camera, Waves, Scan, Bot, Globe } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box }
 
@@ -97,8 +97,16 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                       <VenueMonogram venueShort={pub.venueShort} size="md" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      {/* 标题：有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
-                      {pub.pdf ? (
+                      {/* 标题：有项目主页时进入演示页，有 PDF 时直接打开全文（新标签页），否则进入详情页 */}
+                      {pub.showcaseSlug ? (
+                        <Link
+                          href={`/showcase/${pub.showcaseSlug}`}
+                          className="font-serif text-lg font-semibold text-slate-900 hover:text-accent transition-colors leading-snug"
+                        >
+                          {pub.title}
+                          <Globe size={14} className="inline-block ml-1 align-[-2px] text-slate-400" aria-label="Project page" />
+                        </Link>
+                      ) : pub.pdf ? (
                         <a
                           href={pub.pdf}
                           target="_blank"
