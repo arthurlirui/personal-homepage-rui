@@ -113,11 +113,26 @@ function Lightbox({
   )
 }
 
-/** 视频块：按 provider 渲染本地 <video>、B站或 YouTube iframe（统一 16:9 圆角容器）。 */
+/** 视频块：按 provider 渲染本地 <video>、B站或 YouTube iframe（统一 16:9 圆角容器）。
+ *  本地视频三种播放形态：
+ *   - autoplay=true：静音循环自动播放（短视频 teaser 墙）
+ *   - 其余：hover 预览——默认显示 poster/首帧，悬停即静音循环播放，移开暂停；
+ *     保留控制条，点击仍可带声音完整观看
+ */
 export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
   const { lang } = useLang()
+  const hoverRef = useRef<HTMLVideoElement | null>(null)
   const caption = pick(media.caption ?? '', media.captionZh ?? '', lang)
   const provider = media.provider ?? 'local'
+
+  // hover 预览：显式设 muted property（React 只写 attribute，部分浏览器会拦截播放）
+  const playPreview = () => {
+    const el = hoverRef.current
+    if (!el) return
+    el.muted = true
+    void el.play().catch(() => {})
+  }
+  const pausePreview = () => hoverRef.current?.pause()
 
   let embed: React.ReactNode
   if (provider === 'bilibili') {
@@ -140,36 +155,53 @@ export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
       />
     )
   } else {
-    // autoplay：静音循环自动播放，作短视频 teaser；ratio='square'：1:1 contain，不裁切近方形视频
     const autoplay = media.autoplay ?? false
     const square = media.ratio === 'square'
-    // React 只把 muted 写成 attribute（非 property），部分浏览器会因此拦截自动播放；
-    // 且挂载瞬间调用 play() 会被 <source> 触发的 load 算法 abort 掉，
-    // 因此显式设置 muted property，并在 canplay 就绪后再触发播放。
-    const videoRef = (el: HTMLVideoElement | null) => {
-      if (!el || !autoplay) return
-      el.muted = true
-      const tryPlay = () => {
-        void el.play().catch(() => {})
+    if (autoplay) {
+      // React 只把 muted 写成 attribute（非 property），部分浏览器会因此拦截自动播放；
+      // 且挂载瞬间调用 play() 会被 <source> 触发的 load 算法 abort 掉，
+      // 因此显式设置 muted property，并在 canplay 就绪后再触发播放。
+      const videoRef = (el: HTMLVideoElement | null) => {
+        if (!el) return
+        el.muted = true
+        const tryPlay = () => {
+          void el.play().catch(() => {})
+        }
+        if (el.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) tryPlay()
+        else el.addEventListener('canplay', tryPlay, { once: true })
       }
-      if (el.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) tryPlay()
-      else el.addEventListener('canplay', tryPlay, { once: true })
+      embed = (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={media.poster}
+          className={`w-full h-full ${square ? 'object-contain' : 'object-cover'} bg-slate-900`}
+        >
+          <source src={media.src} />
+        </video>
+      )
+    } else {
+      // hover 预览形态：preload=metadata 显示首帧，悬停静音循环播放，移开暂停
+      embed = (
+        <video
+          ref={hoverRef}
+          controls
+          loop
+          playsInline
+          preload="metadata"
+          poster={media.poster}
+          onMouseEnter={playPreview}
+          onMouseLeave={pausePreview}
+          className={`w-full h-full ${square ? 'object-contain' : 'object-cover'} bg-slate-900`}
+        >
+          <source src={media.src} />
+        </video>
+      )
     }
-    embed = (
-      <video
-        ref={videoRef}
-        controls={!autoplay}
-        autoPlay={autoplay}
-        muted={autoplay}
-        loop={autoplay}
-        playsInline={autoplay}
-        preload={autoplay ? 'auto' : 'metadata'}
-        poster={media.poster}
-        className={`w-full h-full ${square ? 'object-contain' : 'object-cover'} bg-slate-900`}
-      >
-        <source src={media.src} />
-      </video>
-    )
   }
 
   return (
@@ -185,9 +217,12 @@ export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
 }
 
 /** 矩阵单元格视频：进入视口（含 200px 余量）才静音循环播放，离开即暂停。
- *  preload='none' 避免整页几十个视频同时加载——视频矩阵墙的核心性能保障。 */
+ *  preload='none' 避免整页几十个视频同时加载——视频矩阵墙的核心性能保障。
+ *  media.caption 存在时渲染为视频下方的居中小标签（如物体名）。 */
 function MatrixVideoCell({ media }: { media: ShowcaseMedia }) {
   const ref = useRef<HTMLVideoElement | null>(null)
+  const { lang } = useLang()
+  const label = pick(media.caption ?? '', media.captionZh ?? '', lang)
 
   useEffect(() => {
     const el = ref.current
@@ -208,41 +243,48 @@ function MatrixVideoCell({ media }: { media: ShowcaseMedia }) {
   }, [])
 
   return (
-    <div className="aspect-square rounded-lg overflow-hidden border border-slate-100 shadow-sm bg-slate-900">
-      <video ref={ref} muted loop playsInline preload="none" className="w-full h-full object-contain">
-        <source src={media.src} />
-      </video>
+    <div>
+      <div className="aspect-square rounded-lg overflow-hidden border border-slate-100 shadow-sm bg-slate-900">
+        <video ref={ref} muted loop playsInline preload="none" className="w-full h-full object-contain">
+          <source src={media.src} />
+        </video>
+      </div>
+      {label && <div className="mt-1 text-[11px] text-slate-500 text-center leading-tight">{label}</div>}
     </div>
   )
 }
 
-/** 实验结果视频矩阵：左侧行标（时刻等条件）+ 列头（场景名）+ 方形视频网格。
- *  行标/列头由调用方按当前语言解析后传入；窄屏整体横向滚动。 */
+/** 实验结果视频矩阵：左侧行标（时刻/数据集等条件）+ 可选列头（场景名）+ 方形视频网格。
+ *  行标/列头由调用方按当前语言解析后传入；窄屏整体横向滚动。
+ *  columns 省略时不渲染表头行，列数取首行视频数（每行物体不同的网格模式）。 */
 export function ShowcaseVideoMatrix({
   columns,
   rows,
   caption,
 }: {
-  columns: string[]
+  columns?: string[]
   rows: Pick<ShowcaseMatrixRow, 'label' | 'videos'>[]
   caption?: string
 }) {
+  const colCount = columns?.length || rows[0]?.videos.length || 1
   // 列头 + 每行行标 + 视频 → 统一网格列：行标列固定窄宽，其余等分
-  const gridCols = { gridTemplateColumns: `2.75rem repeat(${columns.length}, minmax(0, 1fr))` }
+  const gridCols = { gridTemplateColumns: `2.75rem repeat(${colCount}, minmax(0, 1fr))` }
 
   return (
     <figure>
       <div className="overflow-x-auto pb-1 -mx-1 px-1">
         <div className="min-w-[640px]">
-          {/* 列头 */}
-          <div className="grid gap-2 mb-2" style={gridCols}>
-            <div />
-            {columns.map((c) => (
-              <div key={c} className="text-center text-xs font-semibold text-slate-600 tracking-wide">
-                {c}
-              </div>
-            ))}
-          </div>
+          {/* 列头（可选） */}
+          {columns && columns.length > 0 && (
+            <div className="grid gap-2 mb-2" style={gridCols}>
+              <div />
+              {columns.map((c) => (
+                <div key={c} className="text-center text-xs font-semibold text-slate-600 tracking-wide">
+                  {c}
+                </div>
+              ))}
+            </div>
+          )}
           {/* 数据行 */}
           <div className="space-y-2">
             {rows.map((row) => (
