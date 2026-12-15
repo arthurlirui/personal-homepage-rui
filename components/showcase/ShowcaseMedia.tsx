@@ -1,9 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { useLang, pick } from '@/components/context/LanguageContext'
-import type { ShowcaseMedia } from '@/data/showcase'
+import type { ShowcaseMedia, ShowcaseMatrixRow } from '@/data/showcase'
 
 //
 // 演示页媒体组件：图片（点击放大 Lightbox）与视频（本地 / B站 / YouTube）。
@@ -180,6 +180,83 @@ export function ShowcaseVideo({ media }: { media: ShowcaseMedia }) {
         {embed}
       </div>
       {caption && <figcaption className="mt-2 text-xs text-slate-500 text-center">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+/** 矩阵单元格视频：进入视口（含 200px 余量）才静音循环播放，离开即暂停。
+ *  preload='none' 避免整页几十个视频同时加载——视频矩阵墙的核心性能保障。 */
+function MatrixVideoCell({ media }: { media: ShowcaseMedia }) {
+  const ref = useRef<HTMLVideoElement | null>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    // 同 ShowcaseVideo：显式设置 muted property，否则部分浏览器拦截自动播放
+    el.muted = true
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) void el.play().catch(() => {})
+          else el.pause()
+        }
+      },
+      { rootMargin: '200px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div className="aspect-square rounded-lg overflow-hidden border border-slate-100 shadow-sm bg-slate-900">
+      <video ref={ref} muted loop playsInline preload="none" className="w-full h-full object-contain">
+        <source src={media.src} />
+      </video>
+    </div>
+  )
+}
+
+/** 实验结果视频矩阵：左侧行标（时刻等条件）+ 列头（场景名）+ 方形视频网格。
+ *  行标/列头由调用方按当前语言解析后传入；窄屏整体横向滚动。 */
+export function ShowcaseVideoMatrix({
+  columns,
+  rows,
+  caption,
+}: {
+  columns: string[]
+  rows: Pick<ShowcaseMatrixRow, 'label' | 'videos'>[]
+  caption?: string
+}) {
+  // 列头 + 每行行标 + 视频 → 统一网格列：行标列固定窄宽，其余等分
+  const gridCols = { gridTemplateColumns: `2.75rem repeat(${columns.length}, minmax(0, 1fr))` }
+
+  return (
+    <figure>
+      <div className="overflow-x-auto pb-1 -mx-1 px-1">
+        <div className="min-w-[640px]">
+          {/* 列头 */}
+          <div className="grid gap-2 mb-2" style={gridCols}>
+            <div />
+            {columns.map((c) => (
+              <div key={c} className="text-center text-xs font-semibold text-slate-600 tracking-wide">
+                {c}
+              </div>
+            ))}
+          </div>
+          {/* 数据行 */}
+          <div className="space-y-2">
+            {rows.map((row) => (
+              <div key={row.label} className="grid gap-2 items-center" style={gridCols}>
+                <div className="text-[11px] leading-tight text-slate-500 text-center">{row.label}</div>
+                {row.videos.map((v, i) => (
+                  <MatrixVideoCell key={i} media={v} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {caption && <figcaption className="mt-3 text-xs text-slate-500 text-center">{caption}</figcaption>}
     </figure>
   )
 }

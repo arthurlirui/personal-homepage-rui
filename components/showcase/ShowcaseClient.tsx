@@ -8,7 +8,7 @@ import type { Showcase, ShowcaseBlock, ShowcaseCategory, ShowcaseLink } from '@/
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { Badge, LinkButton } from '@/components/ui'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
-import { ShowcaseImage, ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
+import { ShowcaseImage, ShowcaseVideo, ShowcaseVideoMatrix } from '@/components/showcase/ShowcaseMedia'
 import { ArrowLeft, Cog, Code2, BookOpen, Globe, FileText, ExternalLink } from 'lucide-react'
 
 //
@@ -78,6 +78,18 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
         )
       case 'video':
         return <ShowcaseVideo key={key} media={block.media} />
+      case 'videoMatrix':
+        return (
+          <ShowcaseVideoMatrix
+            key={key}
+            columns={block.columns}
+            rows={block.rows.map((row) => ({
+              label: pick(row.label, row.labelZh, lang),
+              videos: row.videos,
+            }))}
+            caption={pick(block.caption ?? '', block.captionZh ?? '', lang) || undefined}
+          />
+        )
       case 'quote':
         return (
           <blockquote

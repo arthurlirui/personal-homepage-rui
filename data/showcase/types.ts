@@ -27,6 +27,13 @@ export interface ShowcaseMedia {
   ratio?: 'wide' | 'square'
 }
 
+// 视频矩阵行：行标（如时刻 T = 1.0）+ 该行各列的视频（数量须与矩阵列头一致）。
+export interface ShowcaseMatrixRow {
+  label: string
+  labelZh: string
+  videos: ShowcaseMedia[]
+}
+
 // 数据指标行（沿用 startups.ts 的双语惯例：label/labelEn + value/valueEn）
 export interface ShowcaseMetric {
   label: string
@@ -42,6 +49,15 @@ export type ShowcaseBlock =
   | { type: 'image'; media: ShowcaseMedia }
   | { type: 'gallery'; images: ShowcaseMedia[]; cols?: 2 | 3 }
   | { type: 'video'; media: ShowcaseMedia }
+  // 实验结果视频矩阵：列头（场景/方法名，双语同文名可直接复用）+ 若干行。
+  // 单元格视频进入视口才自动播放、离开即暂停，适合大量短视频的对比墙。
+  | {
+      type: 'videoMatrix'
+      columns: string[]
+      rows: ShowcaseMatrixRow[]
+      caption?: string
+      captionZh?: string
+    }
   | { type: 'quote'; text: string; textZh: string }
   | { type: 'metrics'; items: ShowcaseMetric[] }
 
