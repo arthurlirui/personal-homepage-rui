@@ -1,160 +1,123 @@
 import type { Showcase } from './types'
 
-// 【示例·工程项目】实时无人机视觉追踪系统
-// 这是一份模版示例：复制本文件、替换 id 与内容即可生成新的演示页。
-// 图片放在 public/uploads/showcase/ 下，视频可本地 / B站 / YouTube 三选一。
+// 【工程项目】UAVRec — 无人机航拍采集与三维重建数据集
+// 真实项目：D:\Code\UAVRec（4 架次 DJI 航拍 + OpenSfM/ODM 重建管线）。
+// id 保留 'uav-tracking-system'（历史路由），内容已从模板占位改为真实项目。
+// 素材：4K 航拍视频截段压 720p（public/uploads/showcase/uavrec/uav-aerial-*.mp4），
+// 航拍抽帧做 gallery（uav-frame-*.jpg）。架次影像数为 data/ 目录真实统计。
 const showcase: Showcase = {
   id: 'uav-tracking-system',
   category: 'engineering',
-  date: '2024-06',
-  title: 'Real-time UAV Visual Tracking System',
-  titleZh: '实时无人机视觉追踪系统',
-  tagline: 'Edge-deployed multi-target tracking for UAV platforms, from algorithm to airborne system.',
-  taglineZh: '面向无人机平台的多目标实时追踪，从算法到机载系统的完整工程落地。',
-  tags: ['Computer Vision', 'Edge AI', 'Robotics', 'C++'],
+  date: '2025-10',
+  title: 'UAVRec — Aerial Acquisition & 3D Reconstruction Dataset',
+  titleZh: 'UAVRec · 无人机航拍采集与三维重建数据集',
+  tagline:
+    'Four DJI sorties, 11,000+ geotagged aerial images, and 4K flight footage — systematically collected and pushed through an OpenSfM + OpenDroneMap reconstruction pipeline to ground UAV vision research in real flight data.',
+  taglineZh:
+    '4 个 DJI 航拍架次、11,000+ 张带地理标记的航拍影像与 4K 飞行视频——系统化采集后经 OpenSfM + OpenDroneMap 重建管线处理，为无人机视觉研究提供真实飞行数据底座。',
+  tags: ['UAV', 'Photogrammetry', '3D Reconstruction', 'OpenSfM', 'OpenDroneMap'],
   cover: {
-    // TODO: 替换为项目实拍图，如 /uploads/showcase/uav-cover.png
     type: 'image',
-    src: '/uploads/showcase/placeholder-hero.svg',
-    alt: 'UAV tracking system in flight',
-    altZh: '无人机追踪系统飞行实拍',
-    caption: 'Field test with the tracking module mounted on the drone.',
-    captionZh: '追踪模组装机后的外场试飞。',
+    src: '/uploads/showcase/uavrec/uav-frame-1.jpg',
+    alt: 'Aerial view captured during the DJI_0023 sortie',
+    altZh: 'DJI_0023 架次航拍画面',
+    caption: 'Onboard aerial view from the DJI_0023 sortie (4K footage).',
+    captionZh: 'DJI_0023 架次的机载航拍画面（4K 视频）。',
   },
-  links: [
-    { label: 'Demo Video', href: 'https://example.com', icon: 'demo' },
-    { label: 'Documentation', href: 'https://example.com', icon: 'external' },
-  ],
+  links: [],
   sections: [
     {
       title: 'Overview',
-      titleZh: '系统概述',
+      titleZh: '项目概述',
       blocks: [
         {
           type: 'paragraph',
-          text: 'This project delivers a complete onboard perception pipeline for consumer UAV platforms: detection, multi-target tracking, and geolocation, all running in real time on an embedded GPU with strict power and latency budgets.',
-          textZh: '本项目为消费级无人机平台打造完整的机载感知链路：目标检测、多目标追踪与地理定位全部在嵌入式 GPU 上实时运行，同时满足严苛的功耗与延迟预算。',
-        },
-        {
-          type: 'paragraph',
-          text: 'The system went through three iterations of hardware-software co-design, and has accumulated over 200 hours of flight testing across urban, mountain, and maritime scenarios.',
-          textZh: '系统历经三轮软硬件协同设计迭代，在城市、山地与海上场景累计完成超过 200 小时的飞行测试。',
-        },
-        {
-          type: 'bullets',
-          items: [
-            'Single-chip edge inference at 120 FPS with INT8 quantization',
-            'Robust tracking under occlusion via appearance-motion fusion',
-            'On-screen telemetry overlay with sub-100 ms glass-to-glass latency',
-            'OTA update pipeline for fielded units',
-          ],
-          itemsZh: [
-            'INT8 量化下单芯片 120 FPS 边缘推理',
-            '外观-运动融合策略，遮挡下稳定跟踪',
-            '端到端显示延迟低于 100 ms 的屏幕遥测叠加',
-            '面向已部署机队的 OTA 升级管线',
-          ],
+          text: 'UAVRec is a self-collected aerial dataset infrastructure for UAV vision research — target following, novel-view reconstruction, and geolocation all need data from real flights, not just simulations. Four sorties were flown with a DJI platform across different areas and altitudes, yielding over eleven thousand geotagged images plus long 4K flight recordings.',
+          textZh:
+            'UAVRec 是自采集的无人机视觉研究数据基座——目标跟随、新视角重建与地理定位都需要真实飞行数据而非仅靠仿真。项目用 DJI 平台在多个区域与高度执行了 4 个架次，累计一万一千余张带地理标记影像与长时 4K 飞行录像。',
         },
         {
           type: 'metrics',
           items: [
-            { label: '追踪帧率', labelEn: 'Tracking FPS', value: '120 FPS', valueEn: '120 FPS' },
-            { label: '整机功耗', labelEn: 'Module Power', value: '11 W', valueEn: '11 W' },
-            { label: '飞行测试', labelEn: 'Flight Hours', value: '200+ 小时', valueEn: '200+ hrs' },
-            { label: '跟踪精度', labelEn: 'Mean IoU', value: '0.82', valueEn: '0.82' },
+            { label: '航拍架次', labelEn: 'Sorties', value: '4 次', valueEn: '4' },
+            { label: '航拍影像', labelEn: 'Geotagged images', value: '11,016 张', valueEn: '11,016' },
+            { label: '飞行录像', labelEn: 'Flight footage', value: '4K · 6 分钟', valueEn: '4K · 6 min' },
+            { label: '重建管线', labelEn: 'Reconstruction stack', value: 'SfM + ODM', valueEn: 'SfM + ODM' },
+          ],
+        },
+        {
+          type: 'bullets',
+          items: [
+            'DJI_0023 — 3,392 images; DJI_0024 — 6,973 images; DJI_0024_2 — 498 images; DJI_0025 — 153 images',
+            'Full 4K flight videos preserved per sortie (e.g. DJI_0023: 114 s, DJI_0024: 233 s) for video-based tracking benchmarks',
+            'OpenSfM feature extraction and reconstruction with georeferenced camera poses (reference LLA anchored)',
+            'OpenDroneMap pipeline for georeferenced 3D products and benchmarked processing runtimes',
+          ],
+          itemsZh: [
+            'DJI_0023 —— 3,392 张；DJI_0024 —— 6,973 张；DJI_0024_2 —— 498 张；DJI_0025 —— 153 张',
+            '每个架次保留完整 4K 飞行视频（如 DJI_0023：114 秒、DJI_0024：233 秒），可直接做视频跟踪基准',
+            'OpenSfM 特征提取与重建，相机位姿带地理参考（LLA 锚定）',
+            'OpenDroneMap 管线产出地理配准的三维成果，处理耗时纳入 benchmark 记录',
           ],
         },
       ],
     },
     {
-      title: 'System Architecture',
-      titleZh: '系统架构',
+      title: 'Flight Footage',
+      titleZh: '飞行录像',
       blocks: [
         {
           type: 'paragraph',
-          text: 'The perception stack is split into a latency-critical tracking path and a throughput-oriented detection path, connected by a zero-copy ring buffer so that frames never leave the GPU memory.',
-          textZh: '感知链路拆分为低延迟追踪通路与高吞吐检测通路，两者通过零拷贝环形缓冲区连接，图像帧全程不离开显存。',
+          text: 'Excerpts from the 4K onboard recordings — the raw material for video-based tracking and reconstruction experiments. Full recordings are preserved in the dataset.',
+          textZh: '4K 机载录像节选——视频跟踪与重建实验的原始素材。完整录像随数据集保存。',
         },
-        {
-          type: 'image',
-          media: {
-            // TODO: 替换为架构图
-            type: 'image',
-            src: '/uploads/showcase/placeholder-arch.svg',
-            alt: 'System architecture diagram',
-            altZh: '系统架构图',
-            caption: 'Dual-path perception architecture: tracking runs at frame rate, detection refreshes targets at 15 Hz.',
-            captionZh: '双通路感知架构：追踪按帧率运行，检测以 15 Hz 刷新目标。',
-          },
-        },
-      ],
-    },
-    {
-      title: 'Live Demo',
-      titleZh: '实机演示',
-      blocks: [
-        {
-          type: 'video',
-          media: {
-            // B站示例视频（BV 号），替换为你的项目视频即可
-            type: 'video',
-            provider: 'bilibili',
-            src: 'BV1GJ411x7h7',
-            caption: 'Full field test recording: takeoff, acquisition, and continuous tracking.',
-            captionZh: '外场试飞完整记录：起飞、目标捕获与持续追踪。',
-          },
-        },
-        // 本地视频示例：把 mp4 放入 public/uploads/showcase/ 后取消以下注释即可播放
-        // {
-        //   type: 'video',
-        //   media: {
-        //     type: 'video',
-        //     provider: 'local',
-        //     src: '/uploads/showcase/demo-local.mp4',
-        //     poster: '/uploads/showcase/placeholder-1.svg',
-        //     caption: 'Onboard FPV recording with tracking overlay.',
-        //     captionZh: '带追踪叠加显示的机载第一视角录像。',
-        //   },
-        // },
         {
           type: 'gallery',
+          cols: 2,
           images: [
             {
-              type: 'image',
-              src: '/uploads/showcase/placeholder-1.svg',
-              alt: 'Urban scenario test',
-              altZh: '城市场景测试',
+              type: 'video',
+              src: '/uploads/showcase/uavrec/uav-aerial-0023.mp4',
+              poster: '/uploads/showcase/uavrec/uav-frame-1.jpg',
+              ratio: 'wide',
+              alt: 'DJI_0023 sortie footage excerpt',
+              altZh: 'DJI_0023 架次飞行录像节选',
+              caption: 'DJI_0023 — sortie excerpt (18 s, from 4K).',
+              captionZh: 'DJI_0023 —— 架次节选（18 秒，源自 4K）。',
             },
             {
-              type: 'image',
-              src: '/uploads/showcase/placeholder-2.svg',
-              alt: 'Mountain scenario test',
-              altZh: '山地场景测试',
-            },
-            {
-              type: 'image',
-              src: '/uploads/showcase/placeholder-3.svg',
-              alt: 'Maritime scenario test',
-              altZh: '海上场景测试',
-            },
-            {
-              type: 'image',
-              src: '/uploads/showcase/placeholder-4.svg',
-              alt: 'Ground control station',
-              altZh: '地面站界面',
+              type: 'video',
+              src: '/uploads/showcase/uavrec/uav-aerial-0024.mp4',
+              poster: '/uploads/showcase/uavrec/uav-frame-3.jpg',
+              ratio: 'wide',
+              alt: 'DJI_0024 sortie footage excerpt',
+              altZh: 'DJI_0024 架次飞行录像节选',
+              caption: 'DJI_0024 — sortie excerpt (18 s, from 4K).',
+              captionZh: 'DJI_0024 —— 架次节选（18 秒，源自 4K）。',
             },
           ],
         },
-      ],
-    },
-    {
-      title: 'Feedback',
-      titleZh: '评价反馈',
-      blocks: [
         {
-          type: 'quote',
-          text: 'The tracking stayed locked through the bridge crossing — the previous generation lost the target every single time.',
-          textZh: '穿越大桥那一段跟踪完全没有丢——上一代系统每次都会跟丢。',
+          type: 'gallery',
+          cols: 2,
+          images: [
+            {
+              type: 'image',
+              src: '/uploads/showcase/uavrec/uav-frame-2.jpg',
+              alt: 'Aerial frame from the DJI_0023 recording',
+              altZh: 'DJI_0023 录像航拍帧',
+              caption: 'DJI_0023 aerial frame.',
+              captionZh: 'DJI_0023 航拍帧。',
+            },
+            {
+              type: 'image',
+              src: '/uploads/showcase/uavrec/uav-frame-4.jpg',
+              alt: 'Aerial frame from the DJI_0024 recording',
+              altZh: 'DJI_0024 录像航拍帧',
+              caption: 'DJI_0024 aerial frame.',
+              captionZh: 'DJI_0024 航拍帧。',
+            },
+          ],
         },
       ],
     },
