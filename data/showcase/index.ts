@@ -27,6 +27,7 @@ import paperStudio from './paper-studio'
 import neatPaper from './neat-paper'
 import ctTomography from './ct-tomography'
 import matGaussian from './mat-gaussian'
+import polyhedronCt from './geometry-adaptive-polyhedron'
 import pointLadderTuning from './point-ladder-tuning'
 import uavTracking from './uav-tracking'
 
@@ -43,6 +44,7 @@ export const allShowcases: Showcase[] = [
   neatPaper,
   ctTomography,
   matGaussian,
+  polyhedronCt,
   pointLadderTuning,
   uavTracking,
 ].sort((a, b) => b.date.localeCompare(a.date))

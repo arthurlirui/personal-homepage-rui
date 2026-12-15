@@ -29,7 +29,7 @@ const pub: Publication = {
   teaser: '/uploads/teasers/geometry-adaptive-polyhedron.gif',
   pdf: '/uploads/papers/geometry-adaptive-polyhedron.pdf',
   // code: 'https://github.com/arthurlirui/xxx',
-  showcaseSlug: 'ct-tomography',
+  showcaseSlug: 'geometry-adaptive-polyhedron',
   blogId: 'polyhedron-sparse-view-ct',
   bibtex: `@inproceedings{xu2026polyhedron,
   title     = {Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction},

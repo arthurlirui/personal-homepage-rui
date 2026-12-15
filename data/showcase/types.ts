@@ -49,11 +49,13 @@ export type ShowcaseBlock =
   | { type: 'image'; media: ShowcaseMedia }
   | { type: 'gallery'; images: ShowcaseMedia[]; cols?: 2 | 3 }
   | { type: 'video'; media: ShowcaseMedia }
-  // 实验结果视频矩阵：列头（场景/方法名，双语同文名可直接复用）+ 若干行。
+  // 实验结果视频矩阵：可选列头（场景/方法名，双语同文名可直接复用）+ 若干行。
   // 单元格视频进入视口才自动播放、离开即暂停，适合大量短视频的对比墙。
+  // columns 省略时不渲染表头行（ICME 物体网格模式：每行物体不同，
+  // 物体名写在各视频 media.caption，渲染为单元格下方小标签）。
   | {
       type: 'videoMatrix'
-      columns: string[]
+      columns?: string[]
       rows: ShowcaseMatrixRow[]
       caption?: string
       captionZh?: string
