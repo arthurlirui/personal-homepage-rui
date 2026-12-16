@@ -75,6 +75,10 @@ export interface UIStrings {
     visit: string
     reload: string
   }
+  dynamicDemo: {
+    play: string
+    viewDemo: string
+  }
   students: {
     title: string
     enrolled: (year: number) => string
@@ -267,6 +271,10 @@ const en: UIStrings = {
     subtitle: 'Live in-browser previews of three venture demos — small windows on the left, click through to explore',
     visit: 'Visit site',
     reload: 'Reload preview',
+  },
+  dynamicDemo: {
+    play: 'Play video',
+    viewDemo: 'View demo page',
   },
   students: {
     title: 'PhD Supervision',
@@ -477,6 +485,10 @@ const zh: UIStrings = {
     subtitle: '三大创业项目在线演示 · 小窗口实时预览，点击直达探索',
     visit: '访问网站',
     reload: '重新加载预览',
+  },
+  dynamicDemo: {
+    play: '播放视频',
+    viewDemo: '查看演示页',
   },
   students: {
     title: '指导博士生',

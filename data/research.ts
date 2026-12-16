@@ -185,7 +185,7 @@ export const researchTopics: ResearchTopic[] = [
       'neural-adaptive-scene-tracing',
       'shape-reflectance-diff-rendering',
     ],
-    relatedProjectIds: ['neural-3d-reconstruction'],
+    relatedProjectIds: ['neural-3d-reconstruction', 'dynamic-gs'],
     demos: [
       {
         type: 'image',

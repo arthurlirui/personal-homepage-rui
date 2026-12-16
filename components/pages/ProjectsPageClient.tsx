@@ -5,6 +5,7 @@ import { startups } from '@/data/startups'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LinkButton } from '@/components/ui'
+import ClickToPlayVideo from '@/components/ui/ClickToPlayVideo'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { FolderKanban, ExternalLink, TrendingUp, Palette, FileText, BookOpen, Globe, Sparkles, Check, CornerDownRight, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
@@ -60,6 +61,14 @@ export default function ProjectsPageClient() {
                     </ul>
                   )}
 
+                  {p.demoVideos && p.demoVideos.length > 0 && (
+                    <div className="mt-5 max-w-2xl space-y-5">
+                      {p.demoVideos.map((m) => (
+                        <ClickToPlayVideo key={m.src} media={m} />
+                      ))}
+                    </div>
+                  )}
+
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {p.tags.map((tag) => (
                       <Badge key={tag} variant="outline">
@@ -78,6 +87,17 @@ export default function ProjectsPageClient() {
                       >
                         {t.projectsPage.visitProject} <ExternalLink size={14} />
                       </a>
+                    </div>
+                  )}
+
+                  {p.detailUrl && (
+                    <div className="mt-4">
+                      <Link
+                        href={p.detailUrl}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+                      >
+                        {t.dynamicDemo.viewDemo} <ArrowRight size={14} />
+                      </Link>
                     </div>
                   )}
                 </div>

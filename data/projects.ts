@@ -1,5 +1,8 @@
 // 科研项目数据 — 来源: resume-academic/content/project/**
 
+import type { ShowcaseMedia } from './showcase/types'
+import { dynamicGsDemos } from './showcase/dynamic-gs'
+
 export interface Project {
   id: string
   title: string
@@ -11,9 +14,30 @@ export interface Project {
   externalUrl?: string
   image?: string
   highlights?: string[]
+  // 卡片内嵌的点击播放 demo 视频（封面帧 + 播放按钮），渲染于描述之后
+  demoVideos?: ShowcaseMedia[]
+  // 站内详情页链接（如项目演示页 /showcase/[id]）
+  detailUrl?: string
 }
 
 export const projects: Project[] = [
+  {
+    id: 'dynamic-gs',
+    title: 'Dynamic 3D Reconstruction',
+    summary: 'Real-time Gaussian splatting reconstruction of dynamic scenes from real multi-camera captures.',
+    description:
+      'A real-time dynamic 3D reconstruction system built on 3D Gaussian Splatting. Multi-view cameras capture a moving scene, and the system updates the Gaussian representation on the fly so the reconstructed 3D scene follows the motion as it happens. The demo video below shows live reconstruction on real captured data; click to play.',
+    tags: ['3DGS', 'Dynamic Scene', 'Real-time', 'CUDA'],
+    date: '2026-12',
+    featured: true,
+    highlights: [
+      'Real-data capture: reconstruction runs directly on real multi-camera footage, not synthetic benchmarks',
+      'Real-time splatting: the Gaussian representation is updated on the fly as the scene changes',
+      'Dynamic scenes: moving objects stay sharp without per-frame optimization from scratch',
+    ],
+    demoVideos: dynamicGsDemos,
+    detailUrl: '/showcase/dynamic-gs',
+  },
   {
     id: 'neural-3d-reconstruction',
     title: 'Neural 3D Reconstruction and Rendering',
