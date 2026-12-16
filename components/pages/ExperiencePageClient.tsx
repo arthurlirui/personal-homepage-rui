@@ -7,6 +7,7 @@ import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LinkButton } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { Briefcase, GraduationCap, Rocket, ExternalLink } from 'lucide-react'
+import Image from 'next/image'
 
 export default function ExperiencePageClient() {
   const { lang } = useLang()
@@ -27,11 +28,22 @@ export default function ExperiencePageClient() {
           {profile.education.map((e, i) => (
             <ScrollReveal key={e.institution} delay={i * 0.06}>
               <div className="card p-5 flex items-center justify-between gap-4 flex-wrap">
-                <div>
-                  <p className="font-serif font-semibold text-slate-900">
-                    {e.degree} · {e.field}
-                  </p>
-                  <p className="text-sm text-slate-600 mt-0.5">{e.institution}</p>
+                <div className="flex items-center gap-4">
+                  {e.logo && (
+                    <Image
+                      src={e.logo}
+                      alt={`${e.institution} logo`}
+                      width={96}
+                      height={40}
+                      className="h-10 w-24 shrink-0 object-contain"
+                    />
+                  )}
+                  <div>
+                    <p className="font-serif font-semibold text-slate-900">
+                      {e.degree} · {e.field}
+                    </p>
+                    <p className="text-sm text-slate-600 mt-0.5">{e.institution}</p>
+                  </div>
                 </div>
                 <Badge variant="accent">{e.year}</Badge>
               </div>
@@ -61,7 +73,18 @@ export default function ExperiencePageClient() {
                       {x.isStartup && <Rocket size={16} className="text-amber-500" />}
                       <h4 className="font-serif font-semibold text-slate-900">{x.role}</h4>
                     </div>
-                    <span className="text-xs text-slate-400">{x.period}</span>
+                    <div className="flex items-center gap-3">
+                      {x.logo && (
+                        <Image
+                          src={x.logo}
+                          alt={`${x.organization} logo`}
+                          width={96}
+                          height={36}
+                          className="h-9 w-24 shrink-0 object-contain"
+                        />
+                      )}
+                      <span className="text-xs text-slate-400">{x.period}</span>
+                    </div>
                   </div>
                   <p className="mt-1 text-sm text-accent font-medium">
                     {x.orgUrl ? (
