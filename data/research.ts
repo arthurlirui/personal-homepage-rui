@@ -2,6 +2,11 @@
 // 每个专题对应一个独立页面 /research/[id]，逐篇介绍相关论文工作。
 // relatedPubIds 按年份降序排列（与 publications 全局排序一致）。
 
+// 首页「研究方向」卡片内的并排研究 demo 小窗（3 个一组）。
+// 素材为压缩版 tile（/uploads/showcase/research-tiles/，图 ~30KB、视频 ~130KB），
+// caption 用作小窗下方的双语标签；视频静音循环自动播放。
+import type { ShowcaseMedia } from './showcase/types'
+
 // 专题页"主题研究内容"板块：逐篇论文的主题化解读。
 // theme 为该篇论文在此专题下的子主题标签；problem / method / finding
 // 分别是「面对的问题 / 提出的方法 / 取得的成果」三段式内容分析。
@@ -30,6 +35,7 @@ export interface ResearchTopic {
   relatedPubIds: string[]
   relatedProjectIds: string[]
   paperIntros: PaperIntro[]
+  demos: ShowcaseMedia[]
 }
 
 export const researchTopics: ResearchTopic[] = [
@@ -53,6 +59,26 @@ export const researchTopics: ResearchTopic[] = [
       'intratomo',
     ],
     relatedProjectIds: [],
+    demos: [
+      {
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-mat-gaussian.mp4',
+        caption: 'Dynamic CT',
+        captionZh: '动态 CT 重建',
+      },
+      {
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-polyhedron.mp4',
+        caption: 'Polyhedron Recon',
+        captionZh: '多面体重建',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-intratomo.jpg',
+        caption: 'IntraTomo',
+        captionZh: 'IntraTomo 有限角 CT',
+      },
+    ],
     paperIntros: [
       {
         pubId: 'mat-gaussian',
@@ -160,6 +186,26 @@ export const researchTopics: ResearchTopic[] = [
       'shape-reflectance-diff-rendering',
     ],
     relatedProjectIds: ['neural-3d-reconstruction'],
+    demos: [
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-nast.jpg',
+        caption: 'Dynamic Scene Recon',
+        captionZh: '动态场景重建',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-cwc-dnerf.jpg',
+        caption: 'Compact Dynamic NeRF',
+        captionZh: '紧凑动态 NeRF',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-plt.jpg',
+        caption: 'Point Ladder Tuning',
+        captionZh: '点云分层适配',
+      },
+    ],
     paperIntros: [
       {
         pubId: 'point-ladder-tuning',
@@ -249,6 +295,26 @@ export const researchTopics: ResearchTopic[] = [
       'cluster-sensing-superpixel',
     ],
     relatedProjectIds: ['reflection-separation', 'light-field-segmentation'],
+    demos: [
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-reflection.jpg',
+        caption: 'Reflection Separation',
+        captionZh: '偏振反射分离',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-lightfield.jpg',
+        caption: 'Light Field Segmentation',
+        captionZh: '光场分割',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-superpixel.jpg',
+        caption: 'Cluster Superpixel',
+        captionZh: '簇感知超像素',
+      },
+    ],
     paperIntros: [
       {
         pubId: 'reflection-separation',
@@ -317,6 +383,26 @@ export const researchTopics: ResearchTopic[] = [
     keywords: ['UAV Tracking', 'Haptic Twin', 'Telecooperation', 'IoRT', 'Real-time Vision'],
     relatedPubIds: ['haptic-twin-telecooperation', 'uav-tracking'],
     relatedProjectIds: ['uav-tracking'],
+    demos: [
+      {
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-uav-tracking.mp4',
+        caption: 'UAV Long-term Tracking',
+        captionZh: '无人机长期跟踪',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-uav-frame1.jpg',
+        caption: 'Aerial Capture',
+        captionZh: '航拍实飞画面',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-uav-frame4.jpg',
+        caption: 'Onboard View',
+        captionZh: '机载视角',
+      },
+    ],
     paperIntros: [
       {
         pubId: 'haptic-twin-telecooperation',
