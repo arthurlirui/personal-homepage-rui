@@ -30,6 +30,7 @@ import matGaussian from './mat-gaussian'
 import polyhedronCt from './geometry-adaptive-polyhedron'
 import pointLadderTuning from './point-ladder-tuning'
 import uavTracking from './uav-tracking'
+import dynamicGs from './dynamic-gs'
 
 import type { Showcase } from './types'
 
@@ -47,4 +48,5 @@ export const allShowcases: Showcase[] = [
   polyhedronCt,
   pointLadderTuning,
   uavTracking,
+  dynamicGs,
 ].sort((a, b) => b.date.localeCompare(a.date))
