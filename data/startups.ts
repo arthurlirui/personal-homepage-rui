@@ -428,6 +428,8 @@ export interface StartupDemo {
   name: string
   nameZh: string
   url: string
+  // 方向口号小标题（AI Startup 当前四大方向），品牌口号保留英文不翻译
+  slogan: string
   tagline: string
   taglineZh: string
   relatedStartupId?: string // 关联的创业项目（可选）
@@ -441,6 +443,7 @@ export const startupDemos: StartupDemo[] = [
     name: 'AIforEducation · Digital Art Gallery',
     nameZh: 'AI 教育 · 数字艺术画廊',
     url: 'https://art.arthurlirui.com',
+    slogan: 'Build Your Art',
     tagline:
       'A 3D WebGL gallery of nine research projects and papers at the intersection of AI, education and art.',
     taglineZh:
@@ -454,6 +457,7 @@ export const startupDemos: StartupDemo[] = [
     name: "Rui's AI for Game",
     nameZh: 'AI GAMEBOX · AI 游戏合集',
     url: 'https://game.arthurlirui.com',
+    slogan: 'Build Your Game',
     tagline: 'AI GAMEBOX — a one-click collection of AI-built mini games, for learning and fun.',
     taglineZh: 'AI GAMEBOX —— AI 生成小游戏合集，一键即玩，寓学于乐。',
     accent: 'bg-violet-50 text-violet-700',
@@ -464,6 +468,7 @@ export const startupDemos: StartupDemo[] = [
     name: 'AIRobotSim · City Simulation',
     nameZh: 'AIRobotSim · 城市仿真',
     url: 'https://citysim.arthurlirui.com',
+    slogan: 'Build Your City',
     tagline:
       'City-scale digital twin and multi-robot swarm simulation built on 3D Gaussian Splatting, URDF robots and physics-grade sensor models.',
     taglineZh:
@@ -476,6 +481,7 @@ export const startupDemos: StartupDemo[] = [
     name: 'CloudBrain Research Copilot',
     nameZh: '鹏城云脑 · 科研合伙人',
     url: 'https://research.arthurlirui.com',
+    slogan: 'Build Your Brain',
     tagline: 'Daily top-conference paper briefings and an AI paper-writing copilot.',
     taglineZh: '每日顶会论文速递与 AI 论文写作助手。',
     accent: 'bg-emerald-50 text-emerald-700',

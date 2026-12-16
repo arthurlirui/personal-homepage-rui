@@ -90,7 +90,13 @@ function DemoWindow({
           <span className={`w-9 h-9 shrink-0 rounded-lg flex items-center justify-center ${demo.accent}`}>
             <Icon size={18} />
           </span>
-          <h3 className="font-serif font-semibold text-slate-900 leading-snug">{name}</h3>
+          <div className="min-w-0">
+            {/* 方向口号小标题：AI Startup 四大当前方向 */}
+            <div className="text-[11px] font-bold tracking-widest uppercase text-accent leading-none">
+              {demo.slogan}
+            </div>
+            <h3 className="mt-1 font-serif font-semibold text-slate-900 leading-snug">{name}</h3>
+          </div>
         </div>
         <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{tagline}</p>
         <a
