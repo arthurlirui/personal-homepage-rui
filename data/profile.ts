@@ -5,6 +5,7 @@ export interface EducationItem {
   field: string
   institution: string
   year: string
+  logo?: string // 学校 logo，存于 public/uploads/logos/
 }
 
 export interface SocialLink {
@@ -47,9 +48,9 @@ export const profile = {
   ],
 
   education: [
-    { degree: 'Ph.D.', field: 'Electrical and Computer Engineering', institution: 'KAUST', year: '2023' },
-    { degree: 'M.S.', field: 'Information and Communication Engineering', institution: 'University of Science and Technology of China', year: '2016' },
-    { degree: 'B.Sc.', field: 'Communication Engineering', institution: 'Xidian University', year: '2013' },
+    { degree: 'Ph.D.', field: 'Electrical and Computer Engineering', institution: 'KAUST', year: '2023', logo: '/uploads/logos/kaust.jpg' },
+    { degree: 'M.S.', field: 'Information and Communication Engineering', institution: 'University of Science and Technology of China', year: '2016', logo: '/uploads/logos/ustc.jpg' },
+    { degree: 'B.Sc.', field: 'Communication Engineering', institution: 'Xidian University', year: '2013', logo: '/uploads/logos/xidian.jpg' },
   ] as EducationItem[],
 
   socials: [
