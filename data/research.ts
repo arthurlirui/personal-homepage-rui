@@ -58,7 +58,7 @@ export const researchTopics: ResearchTopic[] = [
       'neat',
       'intratomo',
     ],
-    relatedProjectIds: [],
+    relatedProjectIds: ['ct-tomography'],
     demos: [
       {
         type: 'video',

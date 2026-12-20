@@ -39,6 +39,45 @@ export const projects: Project[] = [
     detailUrl: '/showcase/dynamic-gs',
   },
   {
+    id: 'ct-tomography',
+    title: 'Computed Tomography Reconstruction',
+    summary:
+      'A five-paper line of work on ill-posed CT: from self-supervised IntraTomo (ICCV 2021) and NeAT (SIGGRAPH 2022) to continuous-time dynamic CT with MAT-Gaussian (AAAI 2027).',
+    description:
+      'Computed Tomography reconstructs the interior of an object from X-ray projections, and it turns ill-posed the moment measurements become sparse, limited-angle, or the object moves during the scan. My work on this topic unifies learning-based and model-based priors through differentiable rendering. IntraTomo (ICCV 2021) represents the density field as a continuous network trained self-supervised from the incomplete sinogram itself, recovering volumes from 45° limited-angle, as few as 8 views, and 8× super-resolution scans without any ground-truth training data. NeAT (SIGGRAPH 2022) generalizes the idea into neural adaptive tomography: a physically grounded differentiable forward model plus a learned adaptive sampling strategy, reaching state-of-the-art quality across cone-beam, propagation-based, and heavily sparse setups. Adaptive differentiable grids (Bioinformatics Advances 2023) bring joint reconstruction and denoising to cryo-electron tomography at extreme noise levels. Two recent works renew the representation itself: geometry-adaptive 3D convex polyhedra (ICME 2026) conform their shape to object structure for sparse-view CT, and MAT-Gaussian (AAAI 2027) models the object as a material-aware temporal Gaussian field, reconstructing any continuous moment of a deforming specimen from a streaming projection sequence. The demo videos below show reconstructed volumes; the full collection lives on the CT Tomography showcase page.',
+    tags: ['CT Reconstruction', 'Inverse Problems', 'Differentiable Rendering', 'Sparse-view CT', 'Dynamic CT'],
+    date: '2026-12',
+    featured: true,
+    highlights: [
+      'IntraTomo (ICCV 2021): self-supervised reconstruction from 45° limited-angle, 8-view, and 8× super-resolution scans',
+      'NeAT (SIGGRAPH 2022): differentiable volume rendering with learned adaptive sampling, state of the art across sparse and unconventional CT setups',
+      'Cryo-ET (Bioinformatics Advances 2023): joint reconstruction and denoising on adaptive differentiable grids at very low SNR',
+      'Sparse-view CT (ICME 2026): geometry-adaptive convex polyhedra concentrate representational capacity on object structure',
+      'Dynamic CT (AAAI 2027): material-aware temporal Gaussians recover any continuous moment of a deforming object',
+    ],
+    demoVideos: [
+      {
+        type: 'video',
+        src: '/uploads/showcase/ct-rose-t10.mp4',
+        poster: '/uploads/showcase/ct-rose-t10-poster.jpg',
+        alt: 'Rose scene reconstructed as a 3D volume at T = 1.0 by continuous-time dynamic CT',
+        altZh: 'Rose 场景 T = 1.0 时刻的动态 CT 三维体重建',
+        caption: 'Rose (T = 1.0) · continuous-time dynamic CT · MAT-Gaussian, AAAI 2027',
+        captionZh: 'Rose（T = 1.0）· 连续时间动态 CT · MAT-Gaussian，AAAI 2027',
+      },
+      {
+        type: 'video',
+        src: '/uploads/showcase/ct-head.mp4',
+        poster: '/uploads/showcase/ct-head-poster.jpg',
+        alt: 'Human head CT volume reconstructed from sparse views with geometry-adaptive convex polyhedra',
+        altZh: '几何自适应凸多面体稀疏视角 CT 重建的人体头部体数据',
+        caption: 'Head · sparse-view CT with convex polyhedra · ICME 2026',
+        captionZh: 'Head · 凸多面体稀疏视角 CT · ICME 2026',
+      },
+    ],
+    detailUrl: '/showcase/ct-tomography',
+  },
+  {
     id: 'neural-3d-reconstruction',
     title: 'Neural 3D Reconstruction and Rendering',
     summary: 'Neural / differentiable rendering toolkit for high-quality photorealistic 3D reconstruction and novel viewpoint synthesis.',
