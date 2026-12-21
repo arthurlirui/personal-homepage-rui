@@ -55,14 +55,14 @@ export default function ResearchPreview() {
   return (
     <section className="section-container section-compact">
       <SectionTitle compact>{t.researchPreview.title}</SectionTitle>
-      {/* 2x2 研究方向矩阵 */}
+      {/* 研究方向卡片：首个专题（合并后的主方向）通栏置顶，其余两卡一行并排 */}
       <div className="grid sm:grid-cols-2 gap-5">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
           const title = pick(area.title, area.titleZh, lang)
           const summary = pick(area.summary, area.summaryZh, lang)
           return (
-            <ScrollReveal key={area.id} delay={i * 0.1}>
+            <ScrollReveal key={area.id} delay={i * 0.1} className={i === 0 ? 'sm:col-span-2' : undefined}>
               <Link href={`/research/${area.id}`} className="card p-6 block h-full">
                 <div className="w-10 h-10 rounded-lg bg-accent-subtle text-accent flex items-center justify-center mb-4">
                   <Icon size={20} />

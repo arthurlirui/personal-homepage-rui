@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   // 本地经 127.0.0.1 访问 dev server（3000 被 CloudBrain 占用，惯用 3100），
   // Next.js 16 默认拦截跨域 dev 资源，放行 127.0.0.1 避免页面 JS 全部加载失败。
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  async redirects() {
+    return [
+      // CT 与场景重建两个研究专题已合并为 Inside-Out 3D Reconstruction，旧链接永久重定向。
+      { source: "/research/tomography", destination: "/research/inside-out-reconstruction", permanent: true },
+      {
+        source: "/research/scene-reconstruction",
+        destination: "/research/inside-out-reconstruction",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

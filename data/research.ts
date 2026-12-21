@@ -40,26 +40,45 @@ export interface ResearchTopic {
 
 export const researchTopics: ResearchTopic[] = [
   {
-    id: 'tomography',
-    title: 'CT & Tomographic Reconstruction',
-    titleZh: 'CT 与层析重建',
-    icon: 'scan',
-    summary: 'Learning-based and model-based methods for ill-posed CT, limited-angle, sparse-view, and cryo-ET reconstruction.',
-    summaryZh: '面向病态 CT、有限角、稀疏视图与冷冻电镜层析的学习与模型混合重建方法。',
+    id: 'inside-out-reconstruction',
+    title: 'Inside-Out 3D Reconstruction',
+    titleZh: '三维重建：由外而内，透视万物',
+    icon: 'box',
+    summary:
+      'Neural rendering and differentiable tomography that reconstruct appearance and geometry from the outside, and hidden interior structure from within.',
+    summaryZh: '神经渲染与可微层析：由外重建物体的外观与几何，由内透视隐藏的内部结构。',
     description:
-      'Reconstructing interior volumes from incomplete, degraded, or extremely sparse projections is a classically ill-posed inverse problem. My work unifies learning-based and model-based priors — continuous differentiable density fields, adaptive sampling, geometry-adaptive representations, and temporal Gaussian fields — to push reconstruction quality in limited-angle CT (45°), sparse-view CT (as few as 8 views), super-resolution tomography, and cryo-electron tomography with denoising. The line of work spans IntraTomo (ICCV 2021), NeAT (SIGGRAPH 2022), differentiable grids for cryo-ET, and recent continuous-time tomographic reconstruction with material-aware temporal Gaussians.',
+      'Every problem in this line of work is an inverse problem: given rays that bounced off or passed through an object, recover the 3D reality behind the measurements. From the outside, I build neural and differentiable rendering systems that reconstruct appearance and geometry from casual multi-view photography, covering joint shape and reflectance recovery in uncontrolled environments, dynamic scene reconstruction without masks or segmentation, and compact dynamic NeRF built on wavelet transforms and learnable codebooks. From the inside, the same differentiable rendering engine drives tomographic reconstruction where the rays are X-rays: IntraTomo (ICCV 2021) recovers 45° limited-angle, 8-view sparse, and 8× super-resolution CT from self-supervised density fields; NeAT (SIGGRAPH 2022) generalizes the idea into neural adaptive tomography; adaptive differentiable grids bring joint reconstruction and denoising to cryo-electron tomography; and newer representations, from geometry-adaptive polyhedra to material-aware temporal Gaussians, push into sparse-view and continuous-time dynamic CT. Beyond reconstruction itself, ladder-style parameter-efficient tuning adapts large point-cloud models for 3D understanding at a fraction of the full fine-tuning cost.',
     descriptionZh:
-      '从不完整、退化或极度稀疏的投影数据中重建内部体积，是一类典型的病态反问题。我的工作统一了基于学习与基于模型的先验——连续可微密度场、自适应采样、几何自适应表示与时间高斯场——在有限角 CT（45°）、稀疏视图 CT（最少 8 视图）、超分辨层析以及带去噪的冷冻电子层析成像上不断逼近重建质量上限。工作脉络贯穿 IntraTomo（ICCV 2021）、NeAT（SIGGRAPH 2022）、面向 cryo-ET 的可微网格，以及最新的基于材质感知时间高斯场的连续时间层析重建。',
-    keywords: ['CT Reconstruction', 'Cryo-ET', 'Sparse-view', 'Limited-angle', 'Differentiable Rendering'],
+      '这条线上的每个问题都是反问题：给定从物体表面反射或穿透物体的光线，恢复测量背后的三维真实。由外，我构建神经与可微渲染系统，从随手拍摄的多视角照片重建外观与几何，涵盖非受控环境下的形状与反射率联合恢复、无需掩码与分割的动态场景重建，以及基于小波变换与可学习码本的紧凑动态 NeRF。由内，同一套可微渲染引擎驱动光线变为 X 射线的层析重建：IntraTomo（ICCV 2021）以自监督密度场恢复 45° 有限角、8 视图稀疏与 8× 超分辨 CT；NeAT（SIGGRAPH 2022）将这一思路推广为神经自适应层析；可微自适应网格为冷冻电子层析带来重建与去噪的联合求解；从几何自适应多面体到材质感知时间高斯场的新表示，则把能力推进到稀疏视图与连续时间动态 CT。在重建之外，阶梯式参数高效适配让大型点云模型以远低于全量微调的代价获得三维理解能力。',
+    keywords: [
+      'Neural Rendering',
+      'Gaussian Splatting',
+      'Volumetric Reconstruction',
+      'CT Reconstruction',
+      'Differentiable Rendering',
+      'Novel View Synthesis',
+      'Cryo-ET',
+    ],
     relatedPubIds: [
       'mat-gaussian',
+      'point-ladder-tuning',
       'geometry-adaptive-polyhedron',
+      'cwc-dnerf',
       'adaptive-diff-grids-cryo-et',
       'neat',
+      'neural-adaptive-scene-tracing',
+      'shape-reflectance-diff-rendering',
       'intratomo',
     ],
-    relatedProjectIds: ['ct-tomography'],
+    relatedProjectIds: ['ct-tomography', 'neural-3d-reconstruction', 'dynamic-gs'],
     demos: [
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-nast.jpg',
+        caption: 'Dynamic Scene Recon',
+        captionZh: '动态场景重建',
+      },
       {
         type: 'video',
         src: '/uploads/showcase/research-tiles/tile-mat-gaussian.mp4',
@@ -72,12 +91,6 @@ export const researchTopics: ResearchTopic[] = [
         caption: 'Polyhedron Recon',
         captionZh: '多面体重建',
       },
-      {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-intratomo.jpg',
-        caption: 'IntraTomo',
-        captionZh: 'IntraTomo 有限角 CT',
-      },
     ],
     paperIntros: [
       {
@@ -89,9 +102,9 @@ export const researchTopics: ResearchTopic[] = [
         problemZh:
           '传统层析假设扫描期间物体静止。当样品或工业部件在投影采集过程中发生变化时，逐帧重建忽略时间连续性，产生不一致的体积。',
         method:
-          'Represents the object as a material-aware temporal Gaussian field — a continuous-time model of density and material change — so the whole projection stream is exploited jointly instead of frame by frame.',
+          'Represents the object as a material-aware temporal Gaussian field, a continuous-time model of density and material change, so that the whole projection stream is exploited jointly instead of frame by frame.',
         methodZh:
-          '将物体表示为材质感知的时间高斯场——密度与材质变化的连续时间模型——使整条投影流被联合利用，而非逐帧处理。',
+          '将物体表示为材质感知的时间高斯场（密度与材质变化的连续时间模型），使整条投影流被联合利用，而非逐帧处理。',
         finding:
           'Recovers high-quality time-varying volumes from continuous projection streams, extending tomography to dynamic processes.',
         findingZh:
@@ -136,9 +149,9 @@ export const researchTopics: ResearchTopic[] = [
         theme: 'Neural Adaptive Tomography',
         themeZh: '神经自适应层析',
         problem:
-          'Unconventional tomographic setups — cone-beam, propagation-based, or heavily sparse acquisition — normally each demand a bespoke reconstruction pipeline.',
+          'Unconventional tomographic setups such as cone-beam, propagation-based, or heavily sparse acquisition normally each demand a bespoke reconstruction pipeline.',
         problemZh:
-          '非常规层析设置——锥束、传播式或极度稀疏采集——通常各自需要定制的重建管线。',
+          '非常规层析设置（锥束、传播式或极度稀疏采集）通常各自需要定制的重建管线。',
         method:
           'Casts tomographic reconstruction as differentiable volume rendering: a physically grounded forward model plus a learned adaptive sampling strategy, optimized end-to-end on the measured projections.',
         methodZh:
@@ -165,48 +178,6 @@ export const researchTopics: ResearchTopic[] = [
         findingZh:
           '在 45° 有限角、少至 8 视图与 8× 超分辨层析上显著超越此前方法。',
       },
-    ],
-  },
-  {
-    id: 'scene-reconstruction',
-    title: 'Scene Reconstruction & Understanding',
-    titleZh: '场景重建与理解',
-    icon: 'box',
-    summary: 'High-speed 3D reconstruction, neural rendering, and point-cloud understanding from multi-view imagery.',
-    summaryZh: '高速三维重建、神经渲染与点云场景理解。',
-    description:
-      'Building neural and differentiable rendering systems for high-quality, scalable 3D reconstruction and novel view synthesis — from dynamic scenes captured by hand-held cameras in uncontrolled environments to compact dynamic NeRF with wavelet transforms and learnable codebooks. Beyond reconstruction, the work extends to scene understanding: parameter-efficient hierarchical adaptation for 3D point cloud models enables efficient transfer to downstream perception tasks.',
-    descriptionZh:
-      '构建神经与可微渲染系统，实现高质量、可扩展的三维重建与新视角合成——涵盖非受控环境下手持相机的动态场景、基于小波变换与可学习码本的紧凑动态 NeRF。在重建之外，工作进一步延伸到场景理解：面向 3D 点云模型的参数高效分层适配方法，使大模型能够低成本迁移到下游感知任务。',
-    keywords: ['NeRF', 'Differentiable Rendering', 'Novel View Synthesis', '3D Point Cloud', 'Inverse Rendering'],
-    relatedPubIds: [
-      'point-ladder-tuning',
-      'cwc-dnerf',
-      'neural-adaptive-scene-tracing',
-      'shape-reflectance-diff-rendering',
-    ],
-    relatedProjectIds: ['neural-3d-reconstruction', 'dynamic-gs'],
-    demos: [
-      {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-nast.jpg',
-        caption: 'Dynamic Scene Recon',
-        captionZh: '动态场景重建',
-      },
-      {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-cwc-dnerf.jpg',
-        caption: 'Compact Dynamic NeRF',
-        captionZh: '紧凑动态 NeRF',
-      },
-      {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-plt.jpg',
-        caption: 'Point Ladder Tuning',
-        captionZh: '点云分层适配',
-      },
-    ],
-    paperIntros: [
       {
         pubId: 'point-ladder-tuning',
         theme: 'Efficient 3D Understanding',
@@ -246,9 +217,9 @@ export const researchTopics: ResearchTopic[] = [
         theme: 'Dynamic Scene Reconstruction',
         themeZh: '动态场景重建',
         problem:
-          'Real-world dynamic scenes — uncontrolled capture, no object masks, no segmentation — defeat reconstruction pipelines that assume static or well-segmented content.',
+          'Real-world dynamic scenes with uncontrolled capture, no object masks, and no segmentation defeat reconstruction pipelines that assume static or well-segmented content.',
         problemZh:
-          '真实世界动态场景——采集不受控、无物体掩码、无分割——使假设静态或已分割内容的重建管线失效。',
+          '真实世界动态场景采集不受控、没有物体掩码与分割，使假设静态或已分割内容的重建管线失效。',
         method:
           'Extends neural adaptive tomography to the temporal dimension: rays are traced through a learned time-varying representation with an adaptive sampling strategy matched to dynamic content.',
         methodZh:
@@ -263,9 +234,9 @@ export const researchTopics: ResearchTopic[] = [
         theme: 'Inverse Rendering in the Wild',
         themeZh: '非受控环境逆渲染',
         problem:
-          'Jointly recovering geometry and reflectance usually requires controlled lighting and calibrated rigs — unavailable for hand-held capture in uncontrolled environments.',
+          'Jointly recovering geometry and reflectance usually requires controlled lighting and calibrated rigs, which are unavailable for hand-held capture in uncontrolled environments.',
         problemZh:
-          '同时恢复几何与反射率通常需要受控光照与标定装置——手持相机在非受控环境下并不具备这些条件。',
+          '同时恢复几何与反射率通常需要受控光照与标定装置，而手持相机在非受控环境下并不具备这些条件。',
         method:
           'Builds a virtual scene inside a differentiable rendering system and optimizes shape and reflectance jointly through alternating and stochastic photometric objectives.',
         methodZh:

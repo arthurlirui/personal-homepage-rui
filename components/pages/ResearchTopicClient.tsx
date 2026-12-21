@@ -150,6 +150,13 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                         )
                       )}
 
+                      {/* 论文 teaser 图（有则展示） */}
+                      {pub.teaser && (
+                        <figure className="mt-4 rounded-lg overflow-hidden border border-slate-100 bg-slate-50">
+                          <img src={pub.teaser} alt={pub.title} className="w-full object-contain" loading="lazy" />
+                        </figure>
+                      )}
+
                       <div className="mt-4 flex flex-wrap items-center gap-4">
                         <Link
                           href={`/publications/${pub.id}`}
