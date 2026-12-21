@@ -85,8 +85,8 @@ export const researchTopics: ResearchTopic[] = [
     relatedProjectIds: ['ct-tomography', 'neural-3d-reconstruction', 'dynamic-gs'],
     demos: [
       {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-nast.jpg',
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-dynamic-gs.mp4',
         caption: 'Dynamic Scene Recon',
         captionZh: '动态场景重建',
       },
