@@ -439,18 +439,17 @@ export interface StartupDemo {
 
 export const startupDemos: StartupDemo[] = [
   {
-    id: 'art',
-    name: 'AIforEducation · Digital Art Gallery',
-    nameZh: 'AI 教育 · 数字艺术画廊',
-    url: 'https://art.arthurlirui.com',
-    slogan: 'Build Your Art',
+    id: 'citysim',
+    name: 'AIRobotSim · City Simulation',
+    nameZh: 'AIRobotSim · 城市仿真',
+    url: 'https://citysim.arthurlirui.com',
+    slogan: 'Build Your City',
     tagline:
-      'A 3D WebGL gallery of nine research projects and papers at the intersection of AI, education and art.',
+      'City-scale digital twin and multi-robot swarm simulation built on 3D Gaussian Splatting, URDF robots and physics-grade sensor models.',
     taglineZh:
-      '三维 WebGL 展示画廊，呈现 AI、教育与艺术交叉方向的九个研究项目与论文。',
-    relatedStartupId: 'ai-for-education',
-    accent: 'bg-amber-50 text-amber-700',
-    icon: 'palette',
+      '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
+    accent: 'bg-sky-50 text-sky-700',
+    icon: 'building-2',
   },
   {
     id: 'game',
@@ -458,8 +457,8 @@ export const startupDemos: StartupDemo[] = [
     nameZh: 'AI GAMEBOX · AI 游戏合集',
     url: 'https://game.arthurlirui.com',
     slogan: 'Build Your Game',
-    tagline: 'AI GAMEBOX — a one-click collection of AI-built mini games, for learning and fun.',
-    taglineZh: 'AI GAMEBOX —— AI 生成小游戏合集，一键即玩，寓学于乐。',
+    tagline: 'AI GAMEBOX, a one-click collection of AI-built mini games, for learning and fun.',
+    taglineZh: 'AI GAMEBOX：AI 生成小游戏合集，一键即玩，寓学于乐。',
     accent: 'bg-violet-50 text-violet-700',
     icon: 'gamepad-2',
   },
@@ -473,5 +472,19 @@ export const startupDemos: StartupDemo[] = [
     taglineZh: '每日顶会论文速递与 AI 论文写作助手。',
     accent: 'bg-emerald-50 text-emerald-700',
     icon: 'file-text',
+  },
+  {
+    id: 'art',
+    name: 'AIforEducation · Digital Art Gallery',
+    nameZh: 'AI 教育 · 数字艺术画廊',
+    url: 'https://art.arthurlirui.com',
+    slogan: 'Build Your Art',
+    tagline:
+      'A 3D WebGL gallery of nine research projects and papers at the intersection of AI, education and art.',
+    taglineZh:
+      '三维 WebGL 展示画廊，呈现 AI、教育与艺术交叉方向的九个研究项目与论文。',
+    relatedStartupId: 'ai-for-education',
+    accent: 'bg-amber-50 text-amber-700',
+    icon: 'palette',
   },
 ]

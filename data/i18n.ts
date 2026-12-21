@@ -270,7 +270,7 @@ const en: UIStrings = {
   },
   demoMatrix: {
     title: 'Startup Projects',
-    subtitle: 'Live in-browser previews of three venture demos — small windows on the left, click through to explore',
+    subtitle: 'Live in-browser previews of four venture demos, small windows with click-through to explore',
     visit: 'Visit site',
     reload: 'Reload preview',
   },
@@ -485,7 +485,7 @@ const zh: UIStrings = {
   },
   demoMatrix: {
     title: '创业项目',
-    subtitle: '三大创业项目在线演示 · 小窗口实时预览，点击直达探索',
+    subtitle: '四大创业项目在线演示 · 小窗口实时预览，点击直达探索',
     visit: '访问网站',
     reload: '重新加载预览',
   },
