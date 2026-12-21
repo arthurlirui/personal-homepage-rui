@@ -22,11 +22,21 @@ export interface PaperIntro {
   findingZh: string
 }
 
+// 专题详情页内嵌的实时在线演示：浏览器小窗口（iframe）预览外部站点，
+// 版式复用首页创业项目演示窗（顶栏 + iframe + 说明）。
+export interface ResearchLiveDemo {
+  url: string
+  name: string
+  nameZh: string
+  tagline: string
+  taglineZh: string
+}
+
 export interface ResearchTopic {
   id: string
   title: string
   titleZh: string
-  icon: 'box' | 'sparkles' | 'camera' | 'waves' | 'scan' | 'bot'
+  icon: 'box' | 'sparkles' | 'camera' | 'waves' | 'scan' | 'bot' | 'globe'
   summary: string
   summaryZh: string
   description: string
@@ -36,6 +46,7 @@ export interface ResearchTopic {
   relatedProjectIds: string[]
   paperIntros: PaperIntro[]
   demos: ShowcaseMedia[]
+  liveDemo?: ResearchLiveDemo
 }
 
 export const researchTopics: ResearchTopic[] = [
@@ -247,6 +258,53 @@ export const researchTopics: ResearchTopic[] = [
           '新视角合成超越当时 SOTA，从随手拍摄的多视角照片生成照片级真实渲染。',
       },
     ],
+  },
+  {
+    id: 'world-simulation',
+    title: 'World Simulation',
+    titleZh: '世界模拟',
+    icon: 'globe',
+    summary:
+      'City-scale digital twins and multi-robot swarm simulation built on 3D Gaussian Splatting, real URDF robots, and physics-grade sensor models: a live simulated world for embodied AI.',
+    summaryZh:
+      '基于三维高斯溅射空间底座的城市级数字孪生与多机器人集群仿真，内置真实 URDF 机器人与物理级传感器模型，为具身智能构建可交互的模拟世界。',
+    description:
+      'The step beyond reconstructing a world is making it interactive. This direction turns the 3D Gaussian Splatting substrate from the reconstruction line into a live simulated world for embodied AI. The AIRobotSim platform hosts a city-scale digital twin where multi-robot swarms drive through the Shenzhen road network, service robots carry out community missions, and day-night cycles stress-test perception, all backed by real URDF robot models and physics-grade sensor and communication simulation. It is where the reconstruction and robotics lines meet: the reconstructed city provides the stage, and the robots play on it.',
+    descriptionZh:
+      '重建世界只是上半场，让世界可交互才是下半场。这条方向把重建方向的三维高斯溅射底座，变成具身智能可以在其中行动的模拟世界。AIRobotSim 平台承载了一个城市级数字孪生：多机器人集群在深圳路网数字孪生中穿行，服务机器人在社区执行任务，昼夜循环持续考验感知系统，底层由真实 URDF 机器人模型与物理级传感器、通信仿真支撑。它也是重建与机器人两条研究线的交汇点：重建出的城市提供舞台，机器人在其上行动。',
+    keywords: ['World Simulation', 'Digital Twin', 'Gaussian Splatting', 'Robot Swarm', 'Embodied AI'],
+    relatedPubIds: [],
+    relatedProjectIds: ['dynamic-gs'],
+    demos: [
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-city-digital-twin.jpg',
+        caption: 'Dynamic City Twin',
+        captionZh: '城市数字孪生',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-urban-fleet.jpg',
+        caption: 'Multi-Robot Fleet',
+        captionZh: '多机器人集群',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-shenzhen-roads.jpg',
+        caption: 'Road Network Twin',
+        captionZh: '路网数字孪生',
+      },
+    ],
+    liveDemo: {
+      url: 'https://citysim.arthurlirui.com',
+      name: 'AIRobotSim · City Simulation',
+      nameZh: 'AIRobotSim · 城市仿真',
+      tagline:
+        'City-scale digital twin and multi-robot swarm simulation built on 3D Gaussian Splatting, URDF robots and physics-grade sensor models.',
+      taglineZh:
+        '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
+    },
+    paperIntros: [],
   },
   {
     id: 'computational-imaging',

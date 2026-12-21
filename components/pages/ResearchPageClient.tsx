@@ -7,9 +7,9 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { Box, Camera, Waves, Scan, Bot, ArrowRight } from 'lucide-react'
+import { Box, Camera, Waves, Scan, Bot, ArrowRight, Globe } from 'lucide-react'
 
-const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box }
+const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
 
 export default function ResearchPageClient() {
   const { lang } = useLang()

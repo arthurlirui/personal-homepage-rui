@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
@@ -9,9 +10,9 @@ import { publications, pubLevels } from '@/data/publications'
 import { projects } from '@/data/projects'
 import type { ResearchTopic } from '@/data/research'
 import { researchTopics } from '@/data/research'
-import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, Box, Camera, Waves, Scan, Bot, Globe } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, Box, Camera, Waves, Scan, Bot, Globe, RotateCw } from 'lucide-react'
 
-const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box }
+const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
 
 export default function ResearchTopicClient({ topic }: { topic: ResearchTopic }) {
   const { lang } = useLang()
@@ -75,15 +76,35 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
         </div>
       </section>
 
-      {/* 主题研究内容：逐篇介绍每篇论文 */}
+      {/* 在线演示：专题内嵌的实时 demo（浏览器小窗口），无论文的专题以此为主体内容 */}
       <section className="section-container">
-        <div className="mb-8">
-          <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
-            {t.researchTopic.contentTitle}
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-500">{t.researchTopic.contentSubtitle}</p>
-          <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
-        </div>
+        {topic.liveDemo && (
+          <div className="mb-12">
+            <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
+              {t.researchTopic.liveDemo}
+            </h2>
+            <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
+            <div className="mt-6">
+              <LiveDemoWindow
+                demo={topic.liveDemo}
+                lang={lang}
+                visitLabel={t.demoMatrix.visit}
+                reloadLabel={t.demoMatrix.reload}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* 主题研究内容：逐篇介绍每篇论文 */}
+        {pubs.length > 0 && (
+          <div className="mb-8">
+            <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
+              {t.researchTopic.contentTitle}
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-500">{t.researchTopic.contentSubtitle}</p>
+            <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
+          </div>
+        )}
 
         <div className="space-y-6">
           {pubs.map((pub, i) => {
@@ -250,6 +271,72 @@ function IntroRow({ label, text }: { label: string; text: string }) {
         {label}
       </span>
       <p className="flex-1 text-slate-600 leading-relaxed">{text}</p>
+    </div>
+  )
+}
+
+// 在线演示窗：浏览器小窗口（iframe 实时预览）+ 说明，版式同首页创业项目演示矩阵
+function LiveDemoWindow({
+  demo,
+  lang,
+  visitLabel,
+  reloadLabel,
+}: {
+  demo: NonNullable<ResearchTopic['liveDemo']>
+  lang: 'en' | 'zh'
+  visitLabel: string
+  reloadLabel: string
+}) {
+  const name = pick(demo.name, demo.nameZh, lang)
+  const tagline = pick(demo.tagline, demo.taglineZh, lang)
+  // key 变化即强制 iframe 重新加载（站点临时不可达时的手动重试）
+  const [frameKey, setFrameKey] = useState(0)
+
+  return (
+    <div className="card overflow-hidden">
+      {/* 浏览器窗口顶栏 */}
+      <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100/80 border-b border-slate-200">
+        <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+        <span className="ml-2 flex-1 min-w-0 truncate text-[10px] text-slate-400 bg-white rounded px-2 py-0.5 border border-slate-200">
+          {demo.url.replace('https://', '')}
+        </span>
+        <button
+          onClick={() => setFrameKey((k) => k + 1)}
+          title={reloadLabel}
+          aria-label={reloadLabel}
+          className="p-1 text-slate-400 hover:text-accent transition-colors"
+        >
+          <RotateCw size={12} />
+        </button>
+      </div>
+
+      {/* 实时预览小窗口 */}
+      <div className="aspect-[16/10] bg-white border-b border-slate-100">
+        <iframe
+          key={frameKey}
+          src={demo.url}
+          title={name}
+          loading="lazy"
+          className="w-full h-full border-0"
+        />
+      </div>
+
+      {/* 演示说明 */}
+      <div className="p-5">
+        <h3 className="font-serif font-semibold text-slate-900">{name}</h3>
+        <p className="mt-2 text-sm text-slate-600 leading-relaxed">{tagline}</p>
+        <a
+          href={demo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3.5 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-light transition-colors group"
+        >
+          {visitLabel}
+          <ExternalLink size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      </div>
     </div>
   )
 }

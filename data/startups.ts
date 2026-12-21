@@ -464,19 +464,6 @@ export const startupDemos: StartupDemo[] = [
     icon: 'gamepad-2',
   },
   {
-    id: 'citysim',
-    name: 'AIRobotSim · City Simulation',
-    nameZh: 'AIRobotSim · 城市仿真',
-    url: 'https://citysim.arthurlirui.com',
-    slogan: 'Build Your City',
-    tagline:
-      'City-scale digital twin and multi-robot swarm simulation built on 3D Gaussian Splatting, URDF robots and physics-grade sensor models.',
-    taglineZh:
-      '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
-    accent: 'bg-sky-50 text-sky-700',
-    icon: 'building-2',
-  },
-  {
     id: 'research',
     name: 'CloudBrain Research Copilot',
     nameZh: '鹏城云脑 · 科研合伙人',

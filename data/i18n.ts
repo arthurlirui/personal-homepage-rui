@@ -68,6 +68,7 @@ export interface UIStrings {
     problemLabel: string
     methodLabel: string
     findingLabel: string
+    liveDemo: string
   }
   demoMatrix: {
     title: string
@@ -265,6 +266,7 @@ const en: UIStrings = {
     problemLabel: 'Problem',
     methodLabel: 'Method',
     findingLabel: 'Findings',
+    liveDemo: 'Live Demo',
   },
   demoMatrix: {
     title: 'Startup Projects',
@@ -479,6 +481,7 @@ const zh: UIStrings = {
     problemLabel: '问题',
     methodLabel: '方法',
     findingLabel: '成果',
+    liveDemo: '在线演示',
   },
   demoMatrix: {
     title: '创业项目',

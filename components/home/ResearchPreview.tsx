@@ -5,11 +5,11 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, LinkButton, Badge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { Box, Camera, Waves, Scan, Bot, Sparkles } from 'lucide-react'
+import { Box, Camera, Waves, Scan, Bot, Sparkles, Globe } from 'lucide-react'
 import Link from 'next/link'
 import type { ShowcaseMedia } from '@/data/showcase/types'
 
-const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Sparkles }
+const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Sparkles, globe: Globe }
 
 // 卡片内 3 列并排研究 demo 小窗：视频静音循环自动播放，图片懒加载。
 // 素材为 research-tiles 压缩版（见 data/research.ts demos 字段注释）。
