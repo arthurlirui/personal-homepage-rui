@@ -19,7 +19,6 @@ export default function ResearchPageClient() {
     <div className="section-container">
       <SectionTitle subtitle={t.researchPage.subtitle}>{t.researchPage.title}</SectionTitle>
 
-      {/* 专题卡片：首个专题（合并后的主方向）通栏置顶，其余两卡一行并排 */}
       <div className="grid md:grid-cols-2 gap-5">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
@@ -27,7 +26,7 @@ export default function ResearchPageClient() {
           const title = pick(area.title, area.titleZh, lang)
           const summary = pick(area.summary, area.summaryZh, lang)
           return (
-            <ScrollReveal key={area.id} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : undefined}>
+            <ScrollReveal key={area.id} delay={i * 0.08}>
               <Link href={`/research/${area.id}`} className="card p-6 flex flex-col h-full group">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
