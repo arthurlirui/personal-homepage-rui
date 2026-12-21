@@ -29,7 +29,9 @@ export default function PublicationsPageClient() {
 
   return (
     <div className="section-container">
-      <SectionTitle subtitle={t.publicationsPage.subtitle(publicationStats.total, publicationStats.byType.journal, publicationStats.byType.conference, publicationStats.byType.preprint)}>
+      {/* 论文计数副标题（暂时隐藏，需要时取消注释即可恢复）：
+          subtitle={t.publicationsPage.subtitle(publicationStats.total, publicationStats.byType.journal, publicationStats.byType.conference, publicationStats.byType.preprint)} */}
+      <SectionTitle>
         {t.publicationsPage.title}
       </SectionTitle>
 

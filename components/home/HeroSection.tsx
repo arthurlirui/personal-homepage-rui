@@ -21,7 +21,7 @@ const bioEn = `Dr. Rui Li's research spans computer graphics, computer vision, a
 
 Dr. Li is currently an Assistant Researcher in the Mobile Communications Division at Peng Cheng Laboratory (PCL), where he also serves as a Ph.D. advisor. As a key technical contributor to three major PCL projects, he leads the development of core technologies for holographic communication systems, including real-time 3D capture, reconstruction, transmission, and rendering, providing essential support for a next-generation communication testbed. His lab is equipped with 15 high-performance servers, event cameras, high-speed global-shutter cameras, RGBD cameras, and other imaging systems, and benefits from near-unlimited large-model access via the Peng Cheng Cloud Brain.`
 
-const bioZh = `李睿博士，研究方向涵盖计算机图形学、计算机视觉和无线通信，专攻高速三维重建、可微渲染、实时系统领域。2023底年于阿卜杜拉国王科技大学（KAUST）电子与计算机工程系获博士学位，师从Prof. Wolfgang Heidrich教授；在此之前，他在中国科学技术大学获工学硕士学位，在西安电子科技大学获得工学学士学位。曾赴香港科技大学、大疆创新（DJI）、索尼（SONY）等机构开展科研合作。他的学术成果发表在SIGGRAPH、SIGGRAPH Asia、Trans. on Graphics (TOG)、CVPR、ECCV、ICCV等旗舰会议和期刊，总计发表高水平论文十余篇。
+const bioZh = `李睿博士，研究方向涵盖计算机图形学、计算机视觉和无线通信，专攻高速三维重建、可微渲染、实时系统领域。2023底年于阿卜杜拉国王科技大学（KAUST）电子与计算机工程系获博士学位，师从Prof. Wolfgang Heidrich教授；在此之前，他在中国科学技术大学获工学硕士学位，在西安电子科技大学获得工学学士学位。曾赴香港科技大学、大疆创新（DJI）、索尼（SONY）等机构开展科研合作。他的学术成果发表在SIGGRAPH、SIGGRAPH Asia、Trans. on Graphics (TOG)、CVPR、ECCV、ICCV等旗舰会议和期刊。
 
 李睿博士现任鹏城国家实验室通信部移动所助理研究员，担任实验室博士生导师。在科研项目方面，李博士作为技术骨干参与鹏城实验室重大科研项目3项，主导研发三维场景实时采集、重建、传输及渲染等全息通信体系关键技术，为构建新一代通信测试平台提供了核心技术支撑。实验室内配置高性能服务15台（5090、5880、4090等），并有多目事件相机、高速全局快门相机、RGBD相机等成像设备，以及依托鹏城云脑基础设施，拥有几乎无限的GLM、DeepSeek大模型token。`
 
