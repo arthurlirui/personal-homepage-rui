@@ -75,6 +75,7 @@ const pub: Publication = {
   pdf: '/uploads/papers/point-ladder-tuning.pdf',
   code: 'https://github.com/JunLinChang/ECCV2026-PLT',
   showcaseSlug: 'point-ladder-tuning',
+  blogId: 'point-ladder-tuning', // 博文：/blog/point-ladder-tuning
   bibtex: `@inproceedings{Chang2026PointLadderTuning,
   author    = {Chang, Junlin and Zou, Longhao and Li, Rui},
   title     = {Point Ladder Tuning: Parameter-Efficient Hierarchical Adaptation for {3D} Point Cloud Understanding},

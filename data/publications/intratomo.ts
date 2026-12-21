@@ -72,6 +72,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/intratomo.pdf',
+  blogId: 'intratomo-self-supervised-tomography', // 博文：/blog/intratomo-self-supervised-tomography
   teaser: '/uploads/teasers/intratomo.png',
   code: 'https://github.com/vccimaging/intratomo',
   bibtex: `@inproceedings{Zang2021IntraTomo,

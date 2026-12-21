@@ -73,6 +73,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/light-field-segmentation.pdf',
+  blogId: 'light-field-entropy-rate-segmentation', // 博文：/blog/light-field-entropy-rate-segmentation
   teaser: '/uploads/teasers/ER-SA2019.png',
   bibtex: `@article{Li2019LightFieldSegmentation,
   author    = {Li, Rui and Heidrich, Wolfgang},

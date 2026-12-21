@@ -71,6 +71,7 @@ const pub: Publication = {
     },
   ],
   doi: 'https://doi.org/10.1093/bioadv/vbad131',
+  blogId: 'adaptive-diff-grids-cryo-et', // 博文：/blog/adaptive-diff-grids-cryo-et
   pdf: '/uploads/papers/adaptive-diff-grids-cryo-et.pdf',
   code: 'https://github.com/yuanhaowang1213/adaptivediffgrid_ex',
   bibtex: `@article{Wang2023AdaptiveDiffGrid,

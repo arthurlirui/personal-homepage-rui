@@ -71,6 +71,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/shape-reflectance-diff-rendering.pdf',
+  blogId: 'shape-reflectance-diff-rendering', // 博文：/blog/shape-reflectance-diff-rendering
   bibtex: `@article{Li2022ShapeReflectance,
   author  = {Li, Rui and Zang, Guangming and Qi, Miao and Heidrich, Wolfgang},
   title   = {Shape and Reflectance Reconstruction in Uncontrolled Environments by Differentiable Rendering},

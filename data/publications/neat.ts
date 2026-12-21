@@ -34,6 +34,7 @@ const pub: Publication = {
   teaser: '/uploads/teasers/neat2.png',
   code: 'https://github.com/darglein/NeAT',
   showcaseSlug: 'neat-paper',
+  blogId: 'neat-neural-adaptive-tomography', // 博文：/blog/neat-neural-adaptive-tomography
   bibtex: `@article{Rueckert2022NeAT,
   author    = {R{\\\"u}ckert, Darius and Wang, Yuanhao and Li, Rui and Idoughi, Ramzi and Heidrich, Wolfgang},
   title     = {{NeAT}: Neural Adaptive Tomography},

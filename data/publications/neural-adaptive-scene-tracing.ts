@@ -71,6 +71,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/neural-adaptive-scene-tracing.pdf',
+  blogId: 'neural-adaptive-scene-tracing', // 博文：/blog/neural-adaptive-scene-tracing
   bibtex: `@inproceedings{Li2022NAScenT,
   author    = {Li, Rui and R{\\\"u}ckert, Darius and Wang, Yuanhao and Idoughi, Ramzi and Heidrich, Wolfgang},
   title     = {Neural Adaptive Scene Tracing},

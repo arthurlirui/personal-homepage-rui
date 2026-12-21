@@ -73,6 +73,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/reflection-separation.pdf',
+  blogId: 'reflection-separation-polarization', // 博文：/blog/reflection-separation-polarization
   teaser: '/uploads/teasers/reflection-sep.png',
   bibtex: `@inproceedings{Li2020ReflectionSeparation,
   author    = {Li, Rui and Qiu, Simeng and Zang, Guangming and Heidrich, Wolfgang},

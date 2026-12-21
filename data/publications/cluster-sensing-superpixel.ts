@@ -70,6 +70,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/cluster-sensing-superpixel.pdf',
+  blogId: 'cluster-sensing-superpixel', // 博文：/blog/cluster-sensing-superpixel
   bibtex: `@inproceedings{Li2016ClusterSensing,
   author    = {Li, Rui and Fang, Lu},
   title     = {Cluster Sensing Superpixel and Grouping},

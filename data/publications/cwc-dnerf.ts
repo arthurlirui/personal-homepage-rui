@@ -71,6 +71,7 @@ const pub: Publication = {
     },
   ],
   doi: 'https://doi.org/10.1109/ICIP55913.2025.11084343',
+  blogId: 'cwc-dnerf-compact-dynamic-nerf', // 博文：/blog/cwc-dnerf-compact-dynamic-nerf
   teaser: '/uploads/teasers/cwc-dnerf.png',
   pdf: '/uploads/papers/cwc-dnerf.pdf',
   bibtex: `@inproceedings{Xu2025CwcDNeRF,
