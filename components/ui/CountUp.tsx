@@ -20,17 +20,25 @@ export default function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [display, setDisplay] = useState(0)
-  const startedRef = useRef(false)
+  const rafRef = useRef<number | null>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
+    const cancelLoop = () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = null
+      }
+    }
+
+    let started = false
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && !startedRef.current) {
-            startedRef.current = true
+          if (entry.isIntersecting && !started) {
+            started = true
             const start = performance.now()
             const tick = (now: number) => {
               const elapsed = (now - start) / 1000
@@ -38,9 +46,13 @@ export default function CountUp({
               // easeOutCubic
               const eased = 1 - Math.pow(1 - t, 3)
               setDisplay(Math.round(eased * value))
-              if (t < 1) requestAnimationFrame(tick)
+              if (t < 1) {
+                rafRef.current = requestAnimationFrame(tick)
+              } else {
+                rafRef.current = null
+              }
             }
-            requestAnimationFrame(tick)
+            rafRef.current = requestAnimationFrame(tick)
             io.disconnect()
           }
         }
@@ -48,7 +60,12 @@ export default function CountUp({
       { rootMargin: '-40px' },
     )
     io.observe(el)
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      // 清理 rAF 循环：避免 value 变化重跑 effect 时旧循环（带过期的 value
+      // 闭包）与新循环并发 setState，也避免卸载后继续跑到动画结束
+      cancelLoop()
+    }
   }, [value, duration])
 
   return (

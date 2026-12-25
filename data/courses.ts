@@ -27,7 +27,8 @@ export const courses: Course[] = [
     levelZh: '本科',
     duration: '16 weeks',
     topics: ['Computational Photography', 'Polarization', 'Light Field', 'Inverse Problems'],
-    status: 'upcoming',
+    // 2025-09 学期已结束，不再是 upcoming；下次开课时改回并更新日期
+    status: 'available',
     date: '2025-09',
   },
   {
@@ -42,7 +43,7 @@ export const courses: Course[] = [
     levelZh: '研究生',
     duration: '12 weeks',
     topics: ['NeRF', 'Differentiable Rendering', '3D Reconstruction', 'Novel View Synthesis'],
-    status: 'upcoming',
+    status: 'available',
     date: '2026-02',
   },
   {
@@ -57,7 +58,7 @@ export const courses: Course[] = [
     levelZh: '研究生',
     duration: '10 weeks',
     topics: ['3D Reconstruction', 'Real-time Rendering', 'Holographic Communication', 'Digital Twin'],
-    status: 'upcoming',
+    status: 'available',
     date: '2026-09',
   },
 ]

@@ -17,6 +17,9 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    // 刷新后浏览器可能恢复滚动位置而不触发 scroll 事件，
+    // 挂载时先同步读一次，避免透明 header 叠在内容上
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -30,6 +33,10 @@ export default function Header() {
     { href: '/experience', label: t.nav.experience },
     { href: '/contact', label: t.nav.contact },
   ]
+
+  // 首页精确匹配，其余路由按路径前缀匹配，让子路由（如 /publications/xxx）也高亮对应导航项
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 
   const brand = lang === 'zh' ? profile.nameZh : profile.name
 
@@ -53,8 +60,9 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                pathname === item.href
+                isActive(item.href)
                   ? 'text-accent bg-accent-subtle'
                   : 'text-slate-600 hover:text-accent hover:bg-slate-100'
               }`}
@@ -70,6 +78,8 @@ export default function Header() {
           className="md:hidden p-2 text-slate-600 hover:text-accent transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -77,15 +87,16 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 shadow-lg">
+        <div className="md:hidden bg-white border-t border-slate-200 shadow-lg" id="mobile-nav-menu">
           <div className="px-6 py-3 flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
+                aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
-                  pathname === item.href
+                  isActive(item.href)
                     ? 'text-accent bg-accent-subtle'
                     : 'text-slate-600 hover:text-accent hover:bg-slate-100'
                 }`}

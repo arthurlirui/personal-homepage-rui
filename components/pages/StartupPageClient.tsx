@@ -5,19 +5,9 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LinkButton } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { TrendingUp, Palette, ExternalLink, Check, Rocket, Cpu, Boxes, Link2, FileText, BookOpen, Globe, Sparkles, CornerDownRight, ArrowRight } from 'lucide-react'
+import { ExternalLink, Check, Rocket, Cpu, Boxes, Link2, FileText, Sparkles, CornerDownRight, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-
-const iconMap = {
-  'trending-up': TrendingUp,
-  palette: Palette,
-  box: Boxes,
-  cpu: Cpu,
-  'file-text': FileText,
-  'book-open': BookOpen,
-  globe: Globe,
-  sparkles: Sparkles,
-}
+import { getStartupIcon } from '@/components/ui/startupIcons'
 
 const capIconMap: Record<string, typeof Cpu> = {
   cpu: Cpu,
@@ -59,7 +49,7 @@ export default function StartupPageClient() {
 
         <div className="space-y-8">
           {topLevel.map((s, i) => {
-            const Icon = iconMap[s.icon] ?? TrendingUp
+            const Icon = getStartupIcon(s.icon)
             const statusLabel = s.status === 'active' ? t.startupHighlight.statusActive : t.startupHighlight.statusArchived
             const description = pick(s.description, s.descriptionZh, lang)
             const features = pick(s.features, s.featuresZh, lang)
@@ -143,7 +133,7 @@ export default function StartupPageClient() {
                       </p>
                       <div className="grid sm:grid-cols-3 gap-3">
                         {children.map((c) => {
-                          const ChildIcon = iconMap[c.icon] ?? TrendingUp
+                          const ChildIcon = getStartupIcon(c.icon)
                           const childDesc = pick(c.description, c.descriptionZh, lang)
                           const childFeatures = pick(c.features, c.featuresZh, lang)
                           return (

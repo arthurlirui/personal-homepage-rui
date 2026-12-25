@@ -6,15 +6,6 @@ interface IconProps {
   className?: string
 }
 
-export function GoogleScholarIcon({ size = 18, className = '' }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L1 9h11l2-2-2-2H5L0 0h12l4 4h8v6h-9l-2 2 2 2h9v6h-8l-4 4H0l5-5h6l2-2-2-2H4l-4-4h12z" />
-      <path d="M5.246 21.097c-.46-.418-.762-.99-.762-1.676 0-1.29 1.1-2.343 2.457-2.343.6 0 1.146.21 1.572.557.41-.336.945-.557 1.534-.557 1.357 0 2.457 1.053 2.457 2.343 0 .686-.302 1.258-.762 1.676.46.418.762.99.762 1.676 0 1.29-1.1 2.343-2.457 2.343-.59 0-1.124-.22-1.534-.557-.426.347-.972.557-1.572.557-1.357 0-2.457-1.053-2.457-2.343 0-.686.302-1.258.762-1.676z" opacity="0" />
-    </svg>
-  )
-}
-
 // Simplified Google Scholar icon (the classic graduation cap shape)
 export function ScholarIcon({ size = 18, className = '' }: IconProps) {
   return (

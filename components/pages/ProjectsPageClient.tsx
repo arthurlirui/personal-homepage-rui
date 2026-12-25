@@ -7,19 +7,9 @@ import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LinkButton } from '@/components/ui'
 import ClickToPlayVideo from '@/components/ui/ClickToPlayVideo'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { FolderKanban, ExternalLink, TrendingUp, Palette, FileText, BookOpen, Globe, Sparkles, Check, CornerDownRight, ArrowRight } from 'lucide-react'
+import { FolderKanban, ExternalLink, FileText, CornerDownRight, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-
-const iconMap = {
-  'trending-up': TrendingUp,
-  palette: Palette,
-  box: TrendingUp,
-  cpu: TrendingUp,
-  'file-text': FileText,
-  'book-open': BookOpen,
-  globe: Globe,
-  sparkles: Sparkles,
-}
+import { getStartupIcon } from '@/components/ui/startupIcons'
 
 export default function ProjectsPageClient() {
   const { lang } = useLang()
@@ -115,7 +105,7 @@ export default function ProjectsPageClient() {
 
         <div className="space-y-5">
           {topLevel.map((s, i) => {
-            const Icon = iconMap[s.icon] ?? TrendingUp
+            const Icon = getStartupIcon(s.icon)
             const statusLabel = s.status === 'active' ? t.startupHighlight.statusActive : t.startupHighlight.statusArchived
             const tagline = pick(s.tagline, s.taglineZh, lang)
             const children = startups.filter((c) => c.parentId === s.id)
@@ -159,7 +149,7 @@ export default function ProjectsPageClient() {
                   {children.length > 0 && (
                     <div className="mt-3 ml-6 grid md:grid-cols-3 gap-3">
                       {children.map((c) => {
-                        const ChildIcon = iconMap[c.icon] ?? TrendingUp
+                        const ChildIcon = getStartupIcon(c.icon)
                         const childTagline = pick(c.tagline, c.taglineZh, lang)
                         return (
                           <div key={c.id} className="card p-4 flex flex-col bg-surface-muted/40">

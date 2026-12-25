@@ -7,11 +7,14 @@ export function generateStaticParams() {
   return blogPosts.filter((p) => p.status === 'published').map((p) => ({ id: p.id }))
 }
 
-// 为每篇博文生成标题。
+// 为每篇博文生成标题与摘要（供搜索结果与社交分享卡片使用）。
 export function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   return params.then((p) => {
     const post = blogPosts.find((post) => post.id === p.id && post.status === 'published')
-    return { title: post ? `${post.title} · Rui Li` : 'Blog · Rui Li' }
+    return {
+      title: post ? `${post.title} · Rui Li` : 'Blog · Rui Li',
+      description: post?.excerpt,
+    }
   })
 }
 

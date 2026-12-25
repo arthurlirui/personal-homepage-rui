@@ -11,13 +11,18 @@ import { ArrowRight, Clock, FileText } from 'lucide-react'
 export default function BlogPageClient() {
   const { lang } = useLang()
   const t = ui(lang)
+  // 按日期降序展示，不再依赖手工维护的数组顺序；published 优先于 coming-soon
+  const sortedPosts = [...blogPosts].sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'published' ? -1 : 1
+    return b.date.localeCompare(a.date)
+  })
 
   return (
     <div className="section-container">
       <SectionTitle subtitle={t.blogPage.subtitle}>{t.blogPage.title}</SectionTitle>
 
       <div className="space-y-5">
-        {blogPosts.map((post, i) => {
+        {sortedPosts.map((post, i) => {
           const title = pick(post.title, post.titleZh, lang)
           const excerpt = pick(post.excerpt, post.excerptZh, lang)
           const published = post.status === 'published'

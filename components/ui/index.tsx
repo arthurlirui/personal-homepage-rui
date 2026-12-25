@@ -1,9 +1,12 @@
+'use client'
 //
 // ─── 公共 UI 组件 ─────────────────────────────────────────
+// 本文件含使用 useLang 的 LevelBadge，标记为 client 组件；
+// server component 从此 barrel 导入纯展示组件也安全。
 //
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { ExternalLink, FileText } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { useLang } from '@/components/context/LanguageContext'
 
 export function SectionTitle({
@@ -211,21 +214,6 @@ export function VenueMonogram({
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-transparent" />
       <span className={`relative ${font}`}>{code}</span>
     </span>
-  )
-}
-
-export function IconLink({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
-  const isExternal = href.startsWith('http') || href.startsWith('mailto')
-  return (
-    <a
-      href={href}
-      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
-    >
-      {icon}
-      <span>{label}</span>
-      {isExternal && <ExternalLink size={12} />}
-    </a>
   )
 }
 

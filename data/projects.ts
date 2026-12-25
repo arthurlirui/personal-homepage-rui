@@ -100,7 +100,8 @@ export const projects: Project[] = [
     description:
       'Generalizes reflection removal to real-world complex light interactions. A polarization sensor captures 4 linearly polarized photos simultaneously; a polarization-guided image formation model plus supervised learning for the ray-tracing model yield unprecedented reconstruction quality on real and synthetic data.',
     tags: ['Computational Photography', 'Polarization', 'Reflection Removal'],
-    date: '2016-04',
+    // ECCV 2020（2020-08）发表；此前误用 2016-04 占位日期
+    date: '2020-08',
     featured: true,
   },
   {
@@ -110,7 +111,8 @@ export const projects: Project[] = [
     description:
       'A new light field segmentation method respecting texture appearance, depth consistency, and occlusion, producing well-shaped segments robust to viewpoint changes. Hierarchical — a single optimization yields a whole hierarchy of segmentations. Introduces a "disjoint tree" data structure for efficient submodular optimization on very large graphs.',
     tags: ['Light Field', 'Segmentation', 'Depth', 'Submodular Function'],
-    date: '2016-04',
+    // SIGGRAPH Asia 2019（2019-11）发表；此前误用 2016-04 占位日期
+    date: '2019-11',
     featured: true,
   },
   {

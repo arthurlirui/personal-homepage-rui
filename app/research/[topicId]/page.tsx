@@ -7,11 +7,14 @@ export function generateStaticParams() {
   return researchTopics.map((topic) => ({ topicId: topic.id }))
 }
 
-// 为每个专题生成标题。
+// 为每个专题生成标题与简介。
 export function generateMetadata({ params }: { params: Promise<{ topicId: string }> }) {
   return params.then((p) => {
     const topic = researchTopics.find((t) => t.id === p.topicId)
-    return { title: topic ? `${topic.title} · Rui Li` : 'Research · Rui Li' }
+    return {
+      title: topic ? `${topic.title} · Rui Li` : 'Research · Rui Li',
+      description: topic?.summary,
+    }
   })
 }
 

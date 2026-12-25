@@ -33,6 +33,22 @@ interface WeekData {
   days: DayData[]
 }
 
+// 本地时区的 YYYY-MM-DD。GitHub 的 data-date 按查看者本地日期组织，
+// 热力图也必须用本地日期做 key；toISOString 是 UTC，在 UTC+8 下凌晨时段会错一天。
+function toLocalDateKey(d: Date): string {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+// 解析 YYYY-MM-DD 为 { year, month }，避免 new Date('YYYY-MM-DD')
+// 按 UTC 午夜解析后在负时区把月初错算成上月。
+function parseDateKey(dateStr: string): { year: number; month: number } {
+  const [y, m] = dateStr.split('-').map(Number)
+  return { year: y, month: m - 1 }
+}
+
 function buildGrid(counts: Record<string, number>): WeekData[] {
   const today = new Date()
   const weeks: WeekData[] = []
@@ -41,11 +57,11 @@ function buildGrid(counts: Record<string, number>): WeekData[] {
   start.setDate(today.getDate() - 364)
   start.setDate(start.getDate() - start.getDay()) // align to Sunday
 
-  let current = new Date(start)
+  const current = new Date(start)
   while (current <= today) {
     const week: DayData[] = []
     for (let d = 0; d < 7; d++) {
-      const dateStr = current.toISOString().slice(0, 10)
+      const dateStr = toLocalDateKey(current)
       const count = counts[dateStr] || 0
       week.push({ date: dateStr, count, level: getLevel(count) })
       current.setDate(current.getDate() + 1)
@@ -65,10 +81,13 @@ export default function GithubContributions() {
   const [activeDays, setActiveDays] = useState(0)
 
   useEffect(() => {
+    // 离开页面后取消请求，避免对已卸载组件 setState
+    const controller = new AbortController()
+
     async function fetchContributions() {
       try {
         // Fetch from our own API route (server-side proxy to GitHub)
-        const res = await fetch('/api/github-contributions')
+        const res = await fetch('/api/github-contributions', { signal: controller.signal })
         if (!res.ok) {
           setError(true)
           setLoading(false)
@@ -97,13 +116,15 @@ export default function GithubContributions() {
         setTotalContribs(total)
         setActiveDays(active)
         setLoading(false)
-      } catch {
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') return
         setError(true)
         setLoading(false)
       }
     }
 
     fetchContributions()
+    return () => controller.abort()
   }, [])
 
   const monthLabels = lang === 'zh'
@@ -121,7 +142,7 @@ export default function GithubContributions() {
     weeks.forEach((week, col) => {
       const firstDay = week.days[0]
       if (firstDay) {
-        const month = new Date(firstDay.date).getMonth()
+        const month = parseDateKey(firstDay.date).month
         if (month !== lastMonth) {
           monthLabelPositions.push({ label: monthLabels[month], col })
           lastMonth = month
@@ -237,6 +258,8 @@ export default function GithubContributions() {
                       {week.days.map((day, row) => (
                         <div
                           key={row}
+                          role="img"
+                          aria-label={`${day.date}: ${day.count} ${lang === 'zh' ? '次贡献' : 'contributions'}`}
                           className="w-[11px] h-[11px] rounded-[2px] transition-colors hover:ring-1 hover:ring-slate-300 cursor-default"
                           style={{ backgroundColor: LEVEL_COLORS[day.level] }}
                           title={`${day.date}: ${day.count} ${lang === 'zh' ? '次贡献' : 'contributions'}`}

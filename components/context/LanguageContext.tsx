@@ -1,6 +1,13 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useSyncExternalStore,
+  useEffect,
+  useCallback,
+  type ReactNode,
+} from 'react'
 
 export type Lang = 'en' | 'zh'
 
@@ -14,33 +21,56 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 const STORAGE_KEY = 'site-lang'
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Default to English; persisted preference is read in an effect to avoid
-  // hydration mismatches between the server render and the client.
-  const [lang, setLangState] = useState<Lang>('en')
+// —— localStorage 作为外部 store 管理语言偏好 ——
+// 读写集中在此：服务端渲染用 'en'，水合后读到持久化值再切换，
+// 避免 hydration mismatch；storage 事件让多标签页保持同步。
+const listeners = new Set<() => void>()
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Lang | null
-    if (saved === 'en' || saved === 'zh') {
-      setLangState(saved)
-    }
-  }, [])
+function isLang(v: string | null): v is Lang {
+  return v === 'en' || v === 'zh'
+}
+
+function readStore(): Lang {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    return isLang(saved) ? saved : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+function writeStore(next: Lang) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // 隐私模式等场景写入失败，仅本次会话生效
+  }
+  for (const fn of listeners) fn()
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback)
+  window.addEventListener('storage', callback)
+  return () => {
+    listeners.delete(callback)
+    window.removeEventListener('storage', callback)
+  }
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  // 服务端快照固定 'en'，客户端水合后自动切换到持久化的偏好
+  const lang = useSyncExternalStore(subscribe, readStore, (): Lang => 'en')
 
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next)
-    localStorage.setItem(STORAGE_KEY, next)
+    writeStore(next)
   }, [])
 
   const toggle = useCallback(() => {
-    setLangState((prev) => {
-      const next = prev === 'en' ? 'zh' : 'en'
-      localStorage.setItem(STORAGE_KEY, next)
-      return next
-    })
+    writeStore(readStore() === 'en' ? 'zh' : 'en')
   }, [])
 
   return (

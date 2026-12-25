@@ -58,7 +58,11 @@ export default function LatestNews() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-slate-800">
-                    {n.pinned && <span className="text-accent mr-1">★</span>}
+                    {n.pinned && (
+                      <span className="text-accent mr-1" aria-hidden="true">
+                        ★
+                      </span>
+                    )}
                     {n.url ? (
                       <Link
                         href={n.url}

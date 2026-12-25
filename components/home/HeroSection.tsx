@@ -95,9 +95,8 @@ export default function HeroSection() {
           </motion.p>
         </motion.div>
 
-        {/* Social links */}
+        {/* Social links — 独立动画元素（不在 variants 父级作用域内），自带 initial/animate */}
         <motion.div
-          variants={item}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut' }}

@@ -61,7 +61,7 @@ function DemoWindow({
         <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
         <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
         <span className="ml-2 flex-1 min-w-0 truncate text-[10px] text-slate-400 bg-white rounded px-2 py-0.5 border border-slate-200">
-          {demo.url.replace('https://', '')}
+          {demo.url.replace(/^https?:\/\//, '')}
         </span>
         <button
           onClick={() => setFrameKey((k) => k + 1)}

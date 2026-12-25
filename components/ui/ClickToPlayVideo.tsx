@@ -17,6 +17,7 @@ export default function ClickToPlayVideo({ media }: { media: ShowcaseMedia }) {
   const [playing, setPlaying] = useState(false)
   const ref = useRef<HTMLVideoElement | null>(null)
   const caption = pick(media.caption, media.captionZh, lang)
+  // video 无 alt 属性，用 aria-label 提供可访问名称
   const alt = pick(media.alt, media.altZh, lang) || caption || ''
 
   const start = () => {
@@ -36,6 +37,7 @@ export default function ClickToPlayVideo({ media }: { media: ShowcaseMedia }) {
           ref={ref}
           src={media.src}
           poster={media.poster}
+          aria-label={alt || undefined}
           controls={playing}
           playsInline
           preload="metadata"

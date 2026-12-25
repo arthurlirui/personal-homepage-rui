@@ -14,7 +14,6 @@ type Block =
   | { type: 'quote'; inline: Inline[] }
   | { type: 'hr' }
   | { type: 'table'; header: Inline[][]; rows: Inline[][][] }
-  | { type: 'blank' }
 
 type Inline =
   | { kind: 'text'; value: string }
@@ -279,6 +278,7 @@ function renderInline(nodes: Inline[]): ReactNode[] {
       case 'image': {
         const imgEl = (
           <img
+            key={idx}
             src={n.src}
             alt={n.alt}
             className="my-2 max-w-full rounded-lg border border-slate-200"
@@ -301,6 +301,7 @@ function renderInline(nodes: Inline[]): ReactNode[] {
       case 'badge': {
         const imgEl = (
           <img
+            key={idx}
             src={n.imgSrc}
             alt={n.alt}
             className="inline-block h-5 mx-0.5 align-middle"
@@ -422,7 +423,6 @@ function renderBlocks(blocks: Block[]): ReactNode[] {
             </table>
           </div>
         )
-      case 'blank':
       default:
         return null
     }

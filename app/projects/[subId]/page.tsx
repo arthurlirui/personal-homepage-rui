@@ -4,18 +4,21 @@ import { notFound } from 'next/navigation'
 import { startups } from '@/data/startups'
 import SubProjectReadmeClient from '@/components/pages/SubProjectReadmeClient'
 
-// 预渲染所有带 README 的子项目；其余按需动态生成。
+// 预渲染所有子项目（带 parentId 的条目）；其余按需动态生成。
 export function generateStaticParams() {
   return startups
     .filter((s) => s.parentId)
     .map((s) => ({ subId: s.id }))
 }
 
-// 为每个子项目生成标题。
+// 为每个子项目生成标题与简介。
 export function generateMetadata({ params }: { params: Promise<{ subId: string }> }) {
   return params.then((p) => {
     const sub = startups.find((s) => s.id === p.subId && s.parentId)
-    return { title: sub ? `${sub.name} · Rui Li` : 'Sub-project · Rui Li' }
+    return {
+      title: sub ? `${sub.name} · Rui Li` : 'Sub-project · Rui Li',
+      description: sub?.tagline,
+    }
   })
 }
 

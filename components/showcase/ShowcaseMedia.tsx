@@ -18,8 +18,11 @@ export function ShowcaseImage({ media }: { media: ShowcaseMedia }) {
   const { lang } = useLang()
   const [lightbox, setLightbox] = useState<LightboxState>('closed')
 
-  const alt = pick(media.alt ?? '', media.altZh ?? '', lang)
+  // altZh 缺失时回退英文 alt；均缺失时按钮回退到图注或通用标签，
+  // 保证放大按钮始终有可访问名称
+  const alt = pick(media.alt ?? '', media.altZh ?? media.alt ?? '', lang)
   const caption = pick(media.caption ?? '', media.captionZh ?? '', lang)
+  const zoomLabel = alt || caption || (lang === 'zh' ? '放大图片' : 'Zoom image')
   const close = useCallback(() => {
     setLightbox((s) => (s === 'open' || s === 'entering' ? 'closing' : s))
   }, [])
@@ -43,7 +46,7 @@ export function ShowcaseImage({ media }: { media: ShowcaseMedia }) {
         type="button"
         onClick={() => setLightbox('entering')}
         className="block w-full overflow-hidden rounded-xl border border-slate-100 shadow-sm cursor-zoom-in"
-        aria-label={alt}
+        aria-label={zoomLabel}
       >
         <img
           src={media.src}
@@ -278,8 +281,8 @@ export function ShowcaseVideoMatrix({
           {columns && columns.length > 0 && (
             <div className="grid gap-2 mb-2" style={gridCols}>
               <div />
-              {columns.map((c) => (
-                <div key={c} className="text-center text-xs font-semibold text-slate-600 tracking-wide">
+              {columns.map((c, i) => (
+                <div key={`${i}-${c}`} className="text-center text-xs font-semibold text-slate-600 tracking-wide">
                   {c}
                 </div>
               ))}
@@ -287,8 +290,8 @@ export function ShowcaseVideoMatrix({
           )}
           {/* 数据行 */}
           <div className="space-y-2">
-            {rows.map((row) => (
-              <div key={row.label} className="grid gap-2 items-center" style={gridCols}>
+            {rows.map((row, ri) => (
+              <div key={`${ri}-${row.label}`} className="grid gap-2 items-center" style={gridCols}>
                 <div className="text-[11px] leading-tight text-slate-500 text-center">{row.label}</div>
                 {row.videos.map((v, i) => (
                   <MatrixVideoCell key={i} media={v} />

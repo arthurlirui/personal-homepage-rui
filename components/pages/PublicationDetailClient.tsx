@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
@@ -23,6 +23,13 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
   const t = ui(lang)
   const levels = pubLevels(pub)
   const [copied, setCopied] = useState(false)
+  // 复制按钮的复位计时器：页面卸载时清理，避免对已卸载组件 setState
+  const copyTimerRef = useRef<number | null>(null)
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const abstract = pick(pub.abstract ?? '', pub.abstractZh ?? pub.abstract ?? '', lang)
   const hasZhAbstract = Boolean(pub.abstractZh)
@@ -33,7 +40,8 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
     try {
       await navigator.clipboard.writeText(pub.bibtex)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
       // 剪贴板不可用时静默失败，用户仍可手动选择文本复制
     }
@@ -168,7 +176,12 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
                 try {
                   html = katex.renderToString(f.latex, { displayMode: true, throwOnError: false })
                 } catch {
-                  html = `<code>${f.latex}</code>`
+                  // 转义后再拼接，防止 latex 内容中的 < > & 意外注入 HTML
+                  const escaped = f.latex
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                  html = `<code>${escaped}</code>`
                 }
                 return (
                   <div key={i} className="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3">

@@ -11,6 +11,9 @@ export default function Footer() {
   const t = ui(lang)
   const name = lang === 'zh' ? profile.nameZh : profile.name
   const affiliation = pick(profile.affiliation, profile.affiliationZh, lang)
+  // 按 icon 字段查找，避免 socials 数组顺序调整后链接静默指错
+  const socialHref = (icon: string) =>
+    profile.socials.find((s) => s.icon === icon)?.href ?? '#'
 
   return (
     <footer className="border-t border-slate-200 bg-surface-muted">
@@ -24,19 +27,20 @@ export default function Footer() {
             <a href={`mailto:${profile.email}`} className="text-slate-400 hover:text-accent transition-colors" aria-label="Email">
               <Mail size={18} />
             </a>
-            <a href={profile.socials[1].href} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="Google Scholar">
+            <a href={socialHref('graduation-cap')} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="Google Scholar">
               <GraduationCap size={18} />
             </a>
-            <a href="https://github.com/arthurlirui" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="GitHub">
+            <a href={socialHref('github')} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="GitHub">
               <Code size={18} />
             </a>
-            <a href="https://www.linkedin.com/in/arthurlirui/" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="LinkedIn">
+            <a href={socialHref('linkedin')} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-accent transition-colors" aria-label="LinkedIn">
               <LinkIcon size={18} />
             </a>
           </div>
         </div>
         <div className="mt-6 flex items-end justify-center gap-3">
-          <p className="text-xs text-slate-400 text-center flex-1">
+          {/* 年份依赖客户端时钟，跨年瞬间与 SSR 输出可能不一致 */}
+          <p className="text-xs text-slate-400 text-center flex-1" suppressHydrationWarning>
             © {new Date().getFullYear()} {profile.name}. {t.footer.builtWith}
           </p>
           {/* INTJ 紫老头彩蛋 —— 低调放在版权旁边 */}

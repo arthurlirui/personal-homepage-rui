@@ -5,19 +5,9 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { Badge, LinkButton } from '@/components/ui'
 import { Markdown } from '@/components/ui/Markdown'
-import { ArrowLeft, ExternalLink, FileText, Cpu, TrendingUp, Palette, FileText as FileTextIcon, BookOpen, Globe, Sparkles, Box } from 'lucide-react'
+import { ArrowLeft, ExternalLink, FileText, Cpu } from 'lucide-react'
 import type { Startup } from '@/data/startups'
-
-const iconMap = {
-  'trending-up': TrendingUp,
-  palette: Palette,
-  box: Box,
-  cpu: Cpu,
-  'file-text': FileTextIcon,
-  'book-open': BookOpen,
-  globe: Globe,
-  sparkles: Sparkles,
-}
+import { startupIconMap } from '@/components/ui/startupIcons'
 
 export default function SubProjectReadmeClient({
   sub,
@@ -31,7 +21,7 @@ export default function SubProjectReadmeClient({
   const { lang } = useLang()
   const t = ui(lang)
   const tagline = pick(sub.tagline, sub.taglineZh, lang)
-  const Icon = iconMap[sub.icon] ?? Cpu
+  const Icon = startupIconMap[sub.icon] ?? Cpu
 
   return (
     <div>

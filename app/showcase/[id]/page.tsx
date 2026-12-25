@@ -10,7 +10,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   return params.then((p) => {
     const s = allShowcases.find((s) => s.id === p.id)
-    return { title: s ? `${s.title} · Rui Li` : 'Showcase · Rui Li' }
+    return {
+      title: s ? `${s.title} · Rui Li` : 'Showcase · Rui Li',
+      description: s?.tagline,
+    }
   })
 }
 

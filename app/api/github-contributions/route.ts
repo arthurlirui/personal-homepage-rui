@@ -48,8 +48,8 @@ export async function GET() {
       })
       if (gql.ok) {
         const json = await gql.json()
-        const weeks =
-          json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks
+        const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar
+        const weeks = calendar?.weeks
         if (Array.isArray(weeks) && weeks.length > 0) {
           const counts: Record<string, number> = {}
           for (const w of weeks) {
@@ -59,7 +59,11 @@ export async function GET() {
           }
           return NextResponse.json({
             counts,
-            total: Object.keys(counts).length,
+            // total = 过去一年贡献总次数（与 GitHub 个人主页数字一致）
+            total:
+              typeof calendar?.totalContributions === 'number'
+                ? calendar.totalContributions
+                : Object.values(counts).reduce((a, b) => a + b, 0),
             source: 'graphql',
           })
         }
@@ -95,7 +99,8 @@ export async function GET() {
       if (Object.keys(counts).length > 0) {
         return NextResponse.json({
           counts,
-          total: Object.keys(counts).length,
+          // total = 贡献总次数（各天 count 之和），非有记录的天数
+          total: Object.values(counts).reduce((a, b) => a + b, 0),
           source: 'svg',
         })
       }
@@ -106,11 +111,13 @@ export async function GET() {
 
   // 3. Fallback: Events API (limited to ~90 days, PushEvent only)
   try {
+    // GitHub Events API 最多返回 300 条（3 页），多请求的页只会返回空数组
     const eventPages = await Promise.all(
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((page) =>
+      [1, 2, 3].map((page) =>
         fetch(
           `https://api.github.com/users/${GITHUB_USER}/events/public?per_page=100&page=${page}`,
-          { headers }
+          // 与前两级一致缓存 1 小时，避免每次调用都打 GitHub API 撞限流
+          { headers, next: { revalidate: 3600 } }
         )
           .then((r) => (r.ok ? r.json() : []))
           .catch(() => [])
@@ -133,7 +140,7 @@ export async function GET() {
     // 补充仓库最后推送日
     const reposRes = await fetch(
       `https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`,
-      { headers }
+      { headers, next: { revalidate: 3600 } }
     )
     if (reposRes.ok) {
       const repos = await reposRes.json()
@@ -147,7 +154,7 @@ export async function GET() {
 
     return NextResponse.json({
       counts,
-      total: Object.keys(counts).length,
+      total: Object.values(counts).reduce((a, b) => a + b, 0),
       source: 'events',
     })
   } catch {

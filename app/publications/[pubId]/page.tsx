@@ -7,11 +7,15 @@ export function generateStaticParams() {
   return publications.map((p) => ({ pubId: p.id }))
 }
 
-// 为每篇论文生成标题。
+// 为每篇论文生成标题与摘要（截断到搜索结果友好长度）。
 export function generateMetadata({ params }: { params: Promise<{ pubId: string }> }) {
   return params.then((p) => {
     const pub = publications.find((pub) => pub.id === p.pubId)
-    return { title: pub ? `${pub.title} · Rui Li` : 'Publication · Rui Li' }
+    const abstract = pub?.abstract?.slice(0, 160)
+    return {
+      title: pub ? `${pub.title} · Rui Li` : 'Publication · Rui Li',
+      description: abstract || `${pub?.title ?? 'Publication'} — ${pub?.venue ?? ''} ${pub?.year ?? ''}`.trim(),
+    }
   })
 }
 
