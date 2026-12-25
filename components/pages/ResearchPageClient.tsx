@@ -15,11 +15,12 @@ export default function ResearchPageClient() {
   const { lang } = useLang()
   const t = ui(lang)
 
+  // 与首页研究方向矩阵一致：放宽到 1152px，卡片更宽、内容展示更充分
   return (
-    <div className="section-container">
+    <div className="section-container max-w-6xl">
       <SectionTitle subtitle={t.researchPage.subtitle}>{t.researchPage.title}</SectionTitle>
 
-      <div className="grid md:grid-cols-2 gap-5">
+      <div className="grid md:grid-cols-2 gap-6">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
           const pubs = publications.filter((p) => area.relatedPubIds.includes(p.id))

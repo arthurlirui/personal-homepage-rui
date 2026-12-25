@@ -86,11 +86,12 @@ export default function ResearchPreview() {
   const { lang } = useLang()
   const t = ui(lang)
 
+  // 研究方向矩阵：放宽到 1152px，卡片更宽、演示小窗更大（覆盖 880px 默认容器）
   return (
-    <section className="section-container section-compact">
+    <section className="section-container section-compact max-w-6xl">
       <SectionTitle compact>{t.researchPreview.title}</SectionTitle>
       {/* 2x2 研究方向矩阵 */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid sm:grid-cols-2 gap-6">
         {researchAreas.map((area, i) => {
           const Icon = iconMap[area.icon] ?? Box
           const title = pick(area.title, area.titleZh, lang)
