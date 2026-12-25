@@ -548,10 +548,10 @@ export const researchTopics: ResearchTopic[] = [
         captionZh: '机器人仿真',
       },
       {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-uav-frame4.jpg',
-        caption: 'Onboard View',
-        captionZh: '机载视角',
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-research-simulation.mp4',
+        caption: 'Research Simulation',
+        captionZh: '研究仿真',
       },
     ],
     paperIntros: [
