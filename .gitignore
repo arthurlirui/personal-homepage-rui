@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 .zcode/
 public/uploads/resume-bak.pdf
+
+# 视频原始素材（仅本地留档，不入库；入库版本为 public/uploads 下的压缩产物）
+/video-sources/
