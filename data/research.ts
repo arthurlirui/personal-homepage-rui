@@ -549,7 +549,7 @@ export const researchTopics: ResearchTopic[] = [
       },
       {
         type: 'video',
-        src: '/uploads/showcase/research-tiles/tile-research-simulation.mp4',
+        src: '/uploads/showcase/research-tiles/tile-research-simulation2.mp4',
         caption: 'Research Simulation',
         captionZh: '研究仿真',
       },
