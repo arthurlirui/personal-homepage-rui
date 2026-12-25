@@ -7,6 +7,7 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
+import { DemoStrip } from '@/components/research/DemoStrip'
 import { Box, Camera, Waves, Scan, Bot, ArrowRight, Globe } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
@@ -45,6 +46,9 @@ export default function ResearchPageClient() {
                 </div>
 
                 <p className="mt-3 text-sm text-slate-600 leading-relaxed">{summary}</p>
+
+                {/* 与首页 Research Directions 卡片一致的演示小窗 */}
+                <DemoStrip demos={area.demos} lang={lang} />
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {area.keywords.slice(0, 4).map((k) => (
