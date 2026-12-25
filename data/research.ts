@@ -294,12 +294,6 @@ export const researchTopics: ResearchTopic[] = [
         caption: 'Multi-Robot Fleet',
         captionZh: '多机器人集群',
       },
-      {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-shenzhen-roads.jpg',
-        caption: 'Road Network Twin',
-        captionZh: '路网数字孪生',
-      },
     ],
     liveDemo: {
       url: 'https://citysim.arthurlirui.com',
