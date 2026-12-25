@@ -285,8 +285,8 @@ export const researchTopics: ResearchTopic[] = [
       {
         type: 'video',
         src: '/uploads/showcase/research-tiles/tile-prothreetree.mp4',
-        caption: '3D Trees',
-        captionZh: '三维树木',
+        caption: 'Plant Reconstruction',
+        captionZh: '植物重建',
       },
       {
         type: 'image',
