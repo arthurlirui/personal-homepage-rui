@@ -308,43 +308,165 @@ export const researchTopics: ResearchTopic[] = [
   },
   {
     id: 'computational-imaging',
-    title: 'Computational Imaging & Depth',
-    titleZh: '计算成像与深度感知',
+    title: 'Computational Imaging',
+    titleZh: '计算成像',
     icon: 'camera',
-    summary: 'Polarization, light fields, and superpixels for reflection separation, segmentation, and depth beyond a single RGB photo.',
-    summaryZh: '偏振、光场与超像素方法，实现反射分离、分割与超越单张 RGB 的深度感知。',
+    summary:
+      'Polarization, light fields, and tomography for solving imaging inverse problems, from reflection separation and segmentation to sparse-view CT and continuous-time 3D reconstruction.',
+    summaryZh: '以偏振、光场与层析成像求解反问题，涵盖反射分离、分割、稀疏视角 CT 与连续时间三维重建。',
     description:
-      'Going beyond what a single RGB photo can capture by co-designing optics, sensors, and algorithms. This includes polarization-guided reflection separation via multi-bounce polarization state tracing, light field segmentation that jointly respects texture, depth consistency and occlusion on 4D ray graphs, and efficient cluster-sensing superpixels for microscopy. These computational imaging techniques recover latent scene properties — transmission/reflection layers, depth-consistent segments — that ordinary imaging pipelines discard.',
+      'Going beyond what a single RGB photo can capture by co-designing optics, sensors, and algorithms across polarization, light fields, and tomography. Polarization-guided reflection separation traces multi-bounce polarization states to recover transmission and reflection layers; light field segmentation maximizes entropy rate on 4D ray graphs to respect texture, depth consistency, and occlusion; cluster-sensing superpixels accelerate low-level vision for microscopy. The same inverse-problem toolkit extends to computed tomography: IntraTomo and NeAT reconstruct volumes from limited-angle, sparse-view, or unconventional X-ray projections with self-supervised and differentiable rendering priors, adaptive differentiable grids jointly denoise cryo-electron tomography, geometry-adaptive convex polyhedra sharpen hard boundaries, and MAT-Gaussian follows continuous-time dynamic CT with material-aware temporal Gaussians. Beyond reconstruction, Point Ladder Tuning (ECCV 2026) adapts large point-cloud models to 3D understanding with a small fraction of trainable parameters.',
     descriptionZh:
-      '通过光学、传感器与算法的联合设计，突破单张 RGB 照片的信息极限。包括基于多次弹射偏振态追踪的偏振引导反射分离、在 4D 光线图上同时兼顾纹理、深度一致性与遮挡的光场分割，以及面向显微图像的高效簇感知超像素方法。这些计算成像技术恢复了普通成像管线所丢弃的潜在场景属性——透射/反射分层、深度一致的分割等。',
-    keywords: ['Polarization', 'Light Field', 'Reflection Separation', 'Superpixel', 'Depth Estimation'],
+      '通过偏振、光场与层析成像，联合设计光学、传感器与算法，突破单张 RGB 照片的信息极限。偏振引导反射分离追踪多次弹射偏振态，恢复透射与反射层；光场分割在 4D 光线图上最大化熵率，同时兼顾纹理、深度一致性与遮挡；簇感知超像素为显微成像等底层视觉任务加速。这套求解反问题的工具同样延伸到计算机断层扫描：IntraTomo 与 NeAT 以自监督与可微渲染先验，从有限角、稀疏视角或非常规 X 射线投影重建体积；可微自适应网格为冷冻电子层析联合去噪；几何自适应凸多面体刻画锐利边界；MAT-Gaussian 以材质感知时间高斯场追踪连续时间动态 CT。在重建之外，Point Ladder Tuning（ECCV 2026）以少量可训练参数完成大型点云模型的高效三维理解适配。',
+    keywords: [
+      'Polarization',
+      'Light Field',
+      'Tomography',
+      'Reflection Separation',
+      'CT Reconstruction',
+      'Superpixel',
+      'Depth Estimation',
+    ],
     relatedPubIds: [
+      'mat-gaussian',
+      'point-ladder-tuning',
+      'geometry-adaptive-polyhedron',
+      'adaptive-diff-grids-cryo-et',
+      'neat',
+      'intratomo',
       'reflection-separation',
       'light-field-segmentation',
       'cluster-sensing-superpixel',
     ],
-    relatedProjectIds: ['reflection-separation', 'light-field-segmentation'],
+    relatedProjectIds: ['ct-tomography', 'reflection-separation', 'light-field-segmentation', 'cluster-sensing-superpixel'],
     demos: [
       {
         type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-reflection.jpg',
-        caption: 'Reflection Separation',
-        captionZh: '偏振反射分离',
+        src: '/uploads/showcase/research-tiles/tile-helios-rgbd.jpg',
+        caption: 'Helios RGBD Camera',
+        captionZh: 'Helios RGBD 相机',
       },
       {
         type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-lightfield.jpg',
-        caption: 'Light Field Segmentation',
-        captionZh: '光场分割',
+        src: '/uploads/showcase/research-tiles/tile-itof.jpg',
+        caption: 'iToF Camera',
+        captionZh: 'iToF 相机',
       },
       {
         type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-superpixel.jpg',
-        caption: 'Cluster Superpixel',
-        captionZh: '簇感知超像素',
+        src: '/uploads/showcase/research-tiles/tile-lf-camera.jpg',
+        caption: 'Light Field Camera',
+        captionZh: '光场相机',
+      },
+      {
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-lidar.jpg',
+        caption: 'LiDAR',
+        captionZh: '激光雷达',
       },
     ],
     paperIntros: [
+      {
+        pubId: 'mat-gaussian',
+        theme: 'Dynamic CT Reconstruction',
+        themeZh: '动态 CT 重建',
+        problem:
+          'Conventional tomography assumes the object stays still while projections are acquired. When a specimen dissolves, flows, or deforms during the scan, frame-by-frame reconstruction ignores temporal continuity and produces inconsistent volumes.',
+        problemZh:
+          '传统层析假设扫描期间物体保持静止。当样品在采集过程中溶解、流动或形变时，逐帧重建忽略时间连续性，产生不一致的体积。',
+        method:
+          'Represents the object as a material-aware temporal Gaussian field: a shared canonical field and a deformation network predict time-dependent position, rotation, scale, and density, while temporal material interface densification allocates Gaussians to evolving boundaries. Training uses projection-domain losses only, without ground-truth dynamic volumes.',
+        methodZh:
+          '将物体表示为材质感知的时间高斯场：共享规范场与形变网络预测随时间变化的位置、旋转、尺度与密度，时序材料界面致密化把高斯分配到不断演化的边界上；训练仅用投影域损失，无需动态体真值。',
+        finding:
+          'Achieves 39.81 dB average PSNR and 0.9657 SSIM on five real aperiodic scenes, 2.01 dB above the strongest competitor with less training time and storage.',
+        findingZh:
+          '在五个真实非周期场景上取得平均 39.81 dB PSNR 与 0.9657 SSIM，超越最强对比方法 2.01 dB，且训练时间与存储开销更低。',
+      },
+      {
+        pubId: 'point-ladder-tuning',
+        theme: 'Efficient 3D Understanding',
+        themeZh: '高效三维理解',
+        problem:
+          'Aggressive tokenization in pretrained point-cloud backbones discards fine-grained local geometry, and full fine-tuning is expensive for downstream 3D tasks.',
+        problemZh:
+          '预训练点云主干的激进 token 化丢掉了细粒度局部几何，而对下游三维任务做全量微调代价高昂。',
+        method:
+          'Wraps a frozen backbone in a construct-fuse-feedback loop: a hierarchical ladder network builds multi-resolution features from raw points, local-global fusion aligns them with intermediate backbone features, and dynamic prompts modulate every transformer layer.',
+        methodZh:
+          '在冻结主干外套一层“构建-融合-反馈”闭环：层次阶梯网络直接从原始点构建多分辨率特征，局部-全局融合将其与主干中间特征对齐，动态提示再调制每一层 transformer。',
+        finding:
+          'Reaches state of the art with 2.71% trainable parameters for classification and 7.69% for dense prediction, dropping to 0.36% on PointGPT-L.',
+        findingZh:
+          '分类仅需 2.71%、稠密预测仅需 7.69% 可训练参数即达 SOTA，在 PointGPT-L 上更降至 0.36%。',
+      },
+      {
+        pubId: 'geometry-adaptive-polyhedron',
+        theme: 'Structured Tomographic Primitives',
+        themeZh: '结构化层析基元',
+        problem:
+          'Gaussian-based representations struggle to capture the complex density fields and hard boundaries required by computed tomography, especially sharp interfaces and spiky shapes.',
+        problemZh:
+          '基于高斯的表征难以刻画 CT 所需的复杂密度场与硬边界，尤其是锐利界面和尖刺形状。',
+        method:
+          'Uses deformable 3D convex polyhedral primitives parameterized by bounding planes and density fields, plus a fast CUDA differentiable rasterizer that simulates X-ray projections through unordered convex density accumulation rather than alpha blending.',
+        methodZh:
+          '采用由包围平面与密度场参数化的可形变三维凸多面体基元，并设计快速 CUDA 可微光栅器，以无序凸密度累积而非 alpha 混合模拟 X 射线投影。',
+        finding:
+          'Improves novel-view synthesis by 3.66 dB PSNR and 1.40% SSIM over prior methods, and its synthesized views boost classical sparse-view CT solvers by up to 14.07 dB.',
+        findingZh:
+          '新视角合成较既有方法提升 3.66 dB PSNR 与 1.40% SSIM，合成视图注入经典稀疏视角 CT 求解器后最高带来 14.07 dB 提升。',
+      },
+      {
+        pubId: 'adaptive-diff-grids-cryo-et',
+        theme: 'Cryo-electron Tomography',
+        themeZh: '冷冻电子层析',
+        problem:
+          'Cryo-electron tomography is limited by missing-wedge acquisition, sample motion, huge data volumes, and especially a very low signal-to-noise ratio.',
+        problemZh: '冷冻电子层析受缺失楔形采集、样品运动、海量数据以及极低信噪比所限。',
+        method:
+          'Represents the sample density field as an adaptive octree of differentiable 3D grids optimized from captured projections with a differentiable image formation model plus total variation, boundary consistency, and cross-node non-local regularization.',
+        methodZh:
+          '将样品密度场表示为自适应八叉树上的可微三维网格，结合可微成像模型与全变分、边界一致性、跨节点非局部正则，直接从采集投影优化。',
+        finding:
+          'Handles missing wedges and improves tomogram SNR over state-of-the-art methods while using the lowest computing time footprint among compared methods.',
+        findingZh:
+          '能很好地应对缺失楔形，断层图信噪比优于 SOTA，且对比方法中计算时间开销最低。',
+      },
+      {
+        pubId: 'neat',
+        theme: 'Neural Adaptive Tomography',
+        themeZh: '神经自适应层析',
+        problem:
+          'Unconventional tomographic setups such as cone-beam, propagation-based, or heavily sparse acquisition normally each require a bespoke reconstruction pipeline.',
+        problemZh:
+          '锥束、传播式或极度稀疏采集等非常规层析设置，通常各自需要定制的重建管线。',
+        method:
+          'Casts tomographic reconstruction as differentiable volume rendering, combining an adaptive sparse octree with neural feature grids in each leaf, a tiny shared decoder, and a differentiable X-ray image formation model.',
+        methodZh:
+          '将层析重建建模为可微体渲染，以自适应稀疏八叉树在每个叶节点嵌入神经特征网格与共享微型解码器，并结合可微 X 射线成像模型。',
+        finding:
+          'Reconstructs a full 3D cone-beam volume in about 45 minutes on an A100 where NeRF takes about 24 hours, and outperforms optimization-based tomography solvers in quality.',
+        findingZh:
+          '在 A100 上约 45 分钟完成整块三维锥束重建（NeRF 约需 24 小时），质量优于基于优化的层析求解器。',
+      },
+      {
+        pubId: 'intratomo',
+        theme: 'Self-supervised Tomography',
+        themeZh: '自监督层析重建',
+        problem:
+          'Ill-posed CT such as limited-angle or sparse-view reconstruction lacks ground-truth training pairs: model-based methods rely on handcrafted priors, and supervised networks fail to generalize.',
+        problemZh:
+          '有限角、稀疏视角等病态 CT 缺少真值训练对：模型方法依赖手工先验，监督网络又难以泛化。',
+        method:
+          'Represents the density field as a continuous differentiable network trained self-supervised from the incomplete sinogram, iterated with a geometry-refinement module using local and non-local priors.',
+        methodZh:
+          '将密度场表示为连续可微网络，直接从不完整正弦图自监督训练，并与利用局部与非局部先验的几何精修模块交替迭代。',
+        finding:
+          'Outperforms prior art on 45-degree limited-angle, as few as 8 views, and 8x super-resolution tomography, on both simulated and real CT data.',
+        findingZh:
+          '在 45° 有限角、少至 8 视图与 8× 超分辨层析上显著超越此前方法，覆盖模拟与真实 CT 数据。',
+      },
       {
         pubId: 'reflection-separation',
         theme: 'Polarization-guided Imaging',
@@ -367,7 +489,7 @@ export const researchTopics: ResearchTopic[] = [
         theme: 'Light Field Scene Understanding',
         themeZh: '光场场景理解',
         problem:
-          'Light field segmentation must respect texture appearance, depth consistency, and occlusion at once — and the resulting segments should stay stable across viewpoints.',
+          'Light field segmentation must respect texture appearance, depth consistency, and occlusion at once, and the resulting segments should stay stable across viewpoints.',
         problemZh:
           '光场分割需同时兼顾纹理外观、深度一致性与遮挡，且分割结果应在视角间保持稳定。',
         method:
@@ -388,7 +510,7 @@ export const researchTopics: ResearchTopic[] = [
         problemZh:
           '超像素算法在速度与形状质量之间权衡：快的不规则，规则的不快。',
         method:
-          'Identifies cluster centers via pixel density — representative (local density maxima) yet isolated — then integrates superpixel cues into a bipartite graph segmentation framework.',
+          'Identifies cluster centers via pixel density (representative as local density maxima yet isolated), then integrates superpixel cues into a bipartite graph segmentation framework.',
         methodZh:
           '通过像素密度识别兼具代表性与隔离性的簇心（局部密度极大点），再将超像素线索整合进二部图分割框架。',
         finding:
@@ -400,8 +522,8 @@ export const researchTopics: ResearchTopic[] = [
   },
   {
     id: 'robotics',
-    title: 'Robotics & Real-time Systems',
-    titleZh: '机器人与实时系统',
+    title: 'Robotics',
+    titleZh: '机器人',
     icon: 'bot',
     summary: 'UAV vision, haptic twins, and telecooperation for the Internet of Robotic Things.',
     summaryZh: '无人机视觉、触觉孪生与面向机器人物联网的远程协作。',
@@ -420,10 +542,10 @@ export const researchTopics: ResearchTopic[] = [
         captionZh: '无人机长期跟踪',
       },
       {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-uav-frame1.jpg',
-        caption: 'Aerial Capture',
-        captionZh: '航拍实飞画面',
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-open-robots.mp4',
+        caption: 'Robotics Simulation',
+        captionZh: '机器人仿真',
       },
       {
         type: 'image',
