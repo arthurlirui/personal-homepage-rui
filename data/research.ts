@@ -277,10 +277,10 @@ export const researchTopics: ResearchTopic[] = [
     relatedProjectIds: ['dynamic-gs'],
     demos: [
       {
-        type: 'image',
-        src: '/uploads/showcase/research-tiles/tile-city-digital-twin.jpg',
-        caption: 'Dynamic City Twin',
-        captionZh: '城市数字孪生',
+        type: 'video',
+        src: '/uploads/showcase/research-tiles/tile-3d-building.mp4',
+        caption: '3D Building',
+        captionZh: '三维建筑',
       },
       {
         type: 'image',
