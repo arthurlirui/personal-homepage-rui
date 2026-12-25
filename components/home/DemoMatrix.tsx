@@ -19,12 +19,13 @@ export default function DemoMatrix() {
   const { lang } = useLang()
   const t = ui(lang)
 
+  // 与首页研究方向矩阵一致：放宽到 1152px，卡片更宽、演示小窗更大（覆盖 880px 默认容器）
   return (
-    <section className="section-container section-compact">
+    <section className="section-container section-compact max-w-6xl">
       <SectionTitle compact>{t.demoMatrix.title}</SectionTitle>
 
       {/* 2x2 演示矩阵 */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid sm:grid-cols-2 gap-6">
         {startupDemos.map((demo, i) => (
           <ScrollReveal key={demo.id} delay={i * 0.1}>
             <DemoWindow demo={demo} lang={lang} visitLabel={t.demoMatrix.visit} reloadLabel={t.demoMatrix.reload} />
