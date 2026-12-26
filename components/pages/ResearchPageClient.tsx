@@ -29,45 +29,65 @@ export default function ResearchPageClient() {
           const summary = pick(area.summary, area.summaryZh, lang)
           return (
             <ScrollReveal key={area.id} delay={i * 0.08}>
-              <Link href={`/research/${area.id}`} className="card p-6 flex flex-col h-full group">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
-                    <Icon size={24} />
+              <div className="card p-6 flex flex-col h-full group">
+                <Link href={`/research/${area.id}`} className="flex flex-col flex-1">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
+                      <Icon size={24} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-serif text-xl font-bold text-slate-900 group-hover:text-accent transition-colors">
+                        {title}
+                      </h3>
+                      {/* 中文模式下显示英文原题作为副标题；英文模式不显示中文 */}
+                      {lang === 'zh' && (
+                        <p className="text-sm text-accent font-medium mt-0.5">{area.title}</p>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-serif text-xl font-bold text-slate-900 group-hover:text-accent transition-colors">
-                      {title}
-                    </h3>
-                    {/* 中文模式下显示英文原题作为副标题；英文模式不显示中文 */}
-                    {lang === 'zh' && (
-                      <p className="text-sm text-accent font-medium mt-0.5">{area.title}</p>
-                    )}
+
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">{summary}</p>
+
+                  {/* 与首页 Research Directions 卡片一致的演示小窗 */}
+                  <DemoStrip demos={area.demos} lang={lang} />
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {area.keywords.slice(0, 4).map((k) => (
+                      <Badge key={k} variant="accent">
+                        {k}
+                      </Badge>
+                    ))}
                   </div>
-                </div>
+                </Link>
 
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed">{summary}</p>
-
-                {/* 与首页 Research Directions 卡片一致的演示小窗 */}
-                <DemoStrip demos={area.demos} lang={lang} />
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {area.keywords.slice(0, 4).map((k) => (
-                    <Badge key={k} variant="accent">
-                      {k}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  {/* 专题延伸页面入口（如 World Simulation 的方向愿景） */}
+                  {area.subPages && area.subPages.length > 0 && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {area.subPages.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-accent transition-colors"
+                        >
+                          {pick(sub.shortLabel, sub.shortLabelZh, lang)}
+                          <ArrowRight size={13} />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                   {/* 论文计数模块（暂时隐藏，需要时取消注释即可恢复）
                   <span className="text-sm text-slate-500">{t.researchTopic.papersLabel(pubs.length)}</span>
                   */}
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-accent ml-auto">
+                  <Link
+                    href={`/research/${area.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-accent ml-auto"
+                  >
                     {t.researchPage.exploreTopic}
                     <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
             </ScrollReveal>
           )
         })}

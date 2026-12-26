@@ -10,7 +10,7 @@ import { publications, pubLevels } from '@/data/publications'
 import { projects } from '@/data/projects'
 import type { ResearchTopic } from '@/data/research'
 import { researchTopics } from '@/data/research'
-import { ArrowLeft, ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw, Sparkles } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
 
@@ -78,6 +78,34 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
 
       {/* 在线演示：专题内嵌的实时 demo（浏览器小窗口），无论文的专题以此为主体内容 */}
       <section className="section-container">
+        {/* 专题延伸页面（如 World Simulation 的方向愿景） */}
+        {topic.subPages && topic.subPages.length > 0 && (
+          <div className="space-y-4 mb-12">
+            {topic.subPages.map((sub) => (
+              <Link
+                key={sub.href}
+                href={sub.href}
+                className="card p-5 flex items-start gap-4 group bg-accent-subtle/50 border-accent/15"
+              >
+                <span className="w-10 h-10 shrink-0 rounded-lg bg-white text-accent ring-1 ring-accent/10 flex items-center justify-center">
+                  <Sparkles size={18} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-serif text-base md:text-lg font-semibold text-slate-900 group-hover:text-accent transition-colors leading-snug">
+                    {pick(sub.label, sub.labelZh, lang)}
+                  </span>
+                  <span className="mt-1.5 block text-sm text-slate-600 leading-relaxed">
+                    {pick(sub.description, sub.descriptionZh, lang)}
+                  </span>
+                </span>
+                <span className="shrink-0 self-center text-accent">
+                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+
         {topic.liveDemo && (
           <div className="mb-12">
             <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">

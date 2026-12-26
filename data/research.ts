@@ -32,6 +32,18 @@ export interface ResearchLiveDemo {
   taglineZh: string
 }
 
+// 专题下的延伸页面（如 World Simulation 的方向愿景页）：专题页顶部横幅与
+// /research 索引卡片上的副链接都会指向它。
+export interface ResearchSubPage {
+  href: string
+  label: string
+  labelZh: string
+  shortLabel: string
+  shortLabelZh: string
+  description: string
+  descriptionZh: string
+}
+
 export interface ResearchTopic {
   id: string
   title: string
@@ -47,6 +59,7 @@ export interface ResearchTopic {
   paperIntros: PaperIntro[]
   demos: ShowcaseMedia[]
   liveDemo?: ResearchLiveDemo
+  subPages?: ResearchSubPage[]
 }
 
 export const researchTopics: ResearchTopic[] = [
@@ -304,6 +317,19 @@ export const researchTopics: ResearchTopic[] = [
       taglineZh:
         '基于 3D Gaussian Splatting 空间底座的城市级数字孪生与多机器人集群仿真平台，内置真实 URDF 机器人与物理级传感器、通信模型。',
     },
+    subPages: [
+      {
+        href: '/research/world-simulation/vision',
+        label: 'Project Vision: Simulating a City Society',
+        labelZh: '方向愿景：模拟城市社会',
+        shortLabel: 'Vision',
+        shortLabelZh: '愿景',
+        description:
+          'Model the 3D structure of a simulated world, simulate how a city society operates, and deploy an AI-based social management system. Covers urban buildings, residential communities, plants and animals, and the 3D structure of the human body.',
+        descriptionZh:
+          '搭建模拟世界的三维结构，模拟城市社会的运转，并部署基于 AI 的社会管理体系，涵盖城市建筑模拟、住宅社区模拟、植物动物模拟与人体的三维结构模拟四个子方向。',
+      },
+    ],
     paperIntros: [],
   },
   {

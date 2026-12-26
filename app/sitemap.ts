@@ -42,10 +42,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }))
 
-  const researchRoutes: MetadataRoute.Sitemap = researchTopics.map((t) => ({
-    url: `${base}/research/${t.id}`,
-    lastModified: new Date(),
-  }))
+  const researchRoutes: MetadataRoute.Sitemap = [
+    ...researchTopics.map((t) => ({
+      url: `${base}/research/${t.id}`,
+      lastModified: new Date(),
+    })),
+    // 专题延伸页面（如 World Simulation 方向愿景）
+    ...researchTopics.flatMap((t) =>
+      (t.subPages ?? []).map((sub) => ({
+        url: `${base}${sub.href}`,
+        lastModified: new Date(),
+      }))
+    ),
+  ]
 
   const subProjectRoutes: MetadataRoute.Sitemap = startups
     .filter((s) => s.parentId)
