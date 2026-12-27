@@ -1,4 +1,4 @@
-// World Simulation 方向愿景页数据 — /research/world-simulation/vision。
+// World Simulation 方向愿景数据 — 直接内嵌在 /research/world-simulation 专题页。
 // 页面由「方向愿景」与四个子方向的详细介绍板块组成：
 // 城市建筑模拟、住宅社区模拟、植物动物模拟、人体的三维结构模拟，
 // 末尾是以 AI 社会管理体系为核心的治理层介绍。
@@ -287,13 +287,7 @@ export const worldSimulationVision: WorldSimulationVision = {
         caption: 'Plant Reconstruction',
         captionZh: '植物重建',
       },
-      links: [
-        {
-          label: 'World Simulation demos',
-          labelZh: '世界模拟演示',
-          href: '/research/world-simulation',
-        },
-      ],
+      links: [],
     },
     {
       id: 'human-body',

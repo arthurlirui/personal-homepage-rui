@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
         destination: "/research/inside-out-reconstruction",
         permanent: true,
       },
+      // World Simulation 方向愿景内容已直接并入专题页，旧的独立子页永久重定向。
+      {
+        source: "/research/world-simulation/vision",
+        destination: "/research/world-simulation",
+        permanent: true,
+      },
     ];
   },
 };

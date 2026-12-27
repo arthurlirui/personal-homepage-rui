@@ -71,14 +71,11 @@ export interface UIStrings {
     liveDemo: string
   }
   researchVision: {
-    backToTopic: string
-    badge: string
     visionTitle: string
     subDirectionsTitle: string
     subDirectionsSubtitle: string
     focusLabel: string
     relatedLabel: string
-    openLink: string
     detailsLink: string
   }
   demoMatrix: {
@@ -291,15 +288,12 @@ const en: UIStrings = {
     liveDemo: 'Live Demo',
   },
   researchVision: {
-    backToTopic: 'Back to World Simulation',
-    badge: 'Research Vision',
     visionTitle: 'Project Vision',
     subDirectionsTitle: 'Four Sub-directions',
     subDirectionsSubtitle:
       'Each sub-direction builds one layer of the simulated world, together forming a spectrum from city to individual.',
     focusLabel: 'Research focus',
     relatedLabel: 'Related',
-    openLink: 'Open',
     detailsLink: 'View detailed introduction',
   },
   demoMatrix: {
@@ -529,14 +523,11 @@ const zh: UIStrings = {
     liveDemo: '在线演示',
   },
   researchVision: {
-    backToTopic: '返回世界模拟',
-    badge: '研究方向愿景',
     visionTitle: '方向愿景',
     subDirectionsTitle: '四个子方向',
     subDirectionsSubtitle: '每个子方向构建模拟世界的一层结构，从城市到个体共同组成完整谱系。',
     focusLabel: '研究重点',
     relatedLabel: '相关',
-    openLink: '打开',
     detailsLink: '查看详细介绍',
   },
   demoMatrix: {

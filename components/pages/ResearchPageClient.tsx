@@ -61,21 +61,6 @@ export default function ResearchPageClient() {
                 </Link>
 
                 <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  {/* 专题延伸页面入口（如 World Simulation 的方向愿景） */}
-                  {area.subPages && area.subPages.length > 0 && (
-                    <div className="flex flex-wrap gap-x-4 gap-y-1">
-                      {area.subPages.map((sub) => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-accent transition-colors"
-                        >
-                          {pick(sub.shortLabel, sub.shortLabelZh, lang)}
-                          <ArrowRight size={13} />
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                   {/* 论文计数模块（暂时隐藏，需要时取消注释即可恢复）
                   <span className="text-sm text-slate-500">{t.researchTopic.papersLabel(pubs.length)}</span>
                   */}

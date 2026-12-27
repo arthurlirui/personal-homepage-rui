@@ -1,4 +1,4 @@
-import type { Showcase, ShowcaseLink, ShowcaseMedia, ShowcaseSection } from './types'
+import type { Showcase, ShowcaseBlock, ShowcaseLink, ShowcaseMedia, ShowcaseSection } from './types'
 import { publications } from '../publications'
 import type { Publication } from '../publications/types'
 import { blogPosts } from '../blog'
@@ -15,6 +15,8 @@ interface PaperProjectConfig {
   coverCaption?: string
   coverCaptionZh?: string
   abstractZh?: string
+  // 项目页中不展示的图片路径（封面、博文配图与 Key Results 图库均会过滤）
+  excludeImages?: string[]
 }
 
 const PAPER_PROJECT_CONFIG: Record<string, PaperProjectConfig> = {
@@ -64,7 +66,8 @@ const PAPER_PROJECT_CONFIG: Record<string, PaperProjectConfig> = {
       'Temporal Representation',
     ],
     researchDirections: ['inside-out-reconstruction'],
-    cover: '/uploads/figures/neural-adaptive-scene-tracing/fig1.png',
+    cover: '/uploads/figures/neural-adaptive-scene-tracing/fig2.png',
+    excludeImages: ['/uploads/figures/neural-adaptive-scene-tracing/fig1.png'],
   },
   'shape-reflectance-diff-rendering': {
     keywords: [
@@ -142,12 +145,26 @@ function buildPaperShowcase(pubId: string): Showcase {
   }
   const blog = blogPosts.find((b) => b.id === pub.blogId)
 
+  const excludeImages = new Set(cfg.excludeImages ?? [])
   const sections: ShowcaseSection[] = []
   if (blog?.sections && blog.sections.length > 0) {
-    sections.push(...blog.sections)
+    for (const section of blog.sections) {
+      const blocks = section.blocks.flatMap((block): ShowcaseBlock[] => {
+        if (block.type === 'image') {
+          return excludeImages.has(block.media.src) ? [] : [block]
+        }
+        if (block.type === 'gallery') {
+          const images = block.images.filter((img) => !excludeImages.has(img.src))
+          return images.length > 0 ? [{ ...block, images }] : []
+        }
+        return [block]
+      })
+      if (blocks.length > 0) sections.push({ ...section, blocks })
+    }
   }
 
-  if (pub.figures && pub.figures.length > 0) {
+  const figures = (pub.figures ?? []).filter((f) => !excludeImages.has(f.src))
+  if (figures.length > 0) {
     sections.push({
       title: 'Key Results',
       titleZh: '主要结果',
@@ -155,7 +172,7 @@ function buildPaperShowcase(pubId: string): Showcase {
         {
           type: 'gallery',
           cols: 2,
-          images: pub.figures.map((f) => ({
+          images: figures.map((f) => ({
             type: 'image',
             src: f.src,
             alt: f.caption ?? pub.title,

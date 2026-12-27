@@ -6,12 +6,15 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
+import OriginBackLink from '@/components/layout/OriginBackLink'
 import { publications, pubLevels } from '@/data/publications'
 import { showcasesByTopic } from '@/data/showcase'
 import type { ResearchTopic } from '@/data/research'
 import { researchTopics } from '@/data/research'
-import ProjectShowcaseCard from '@/components/research/ProjectShowcaseCard'
-import { ArrowLeft, ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw, Sparkles } from 'lucide-react'
+import ProjectShowcaseGrid from '@/components/research/ProjectShowcaseGrid'
+import WorldSimulationVisionContent from '@/components/research/WorldSimulationVisionContent'
+import { worldSimulationVision } from '@/data/worldSimulationVision'
+import { ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
 
@@ -38,13 +41,11 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-50 rounded-full blur-3xl" />
         </div>
         <div className="max-w-[880px] mx-auto px-6">
-          <Link
-            href="/research"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
-          >
-            <ArrowLeft size={15} />
-            {t.researchTopic.backToResearch}
-          </Link>
+          <OriginBackLink
+            fallbackHref="/research"
+            fallbackLabel={t.researchTopic.backToResearch}
+            homeLabel={t.researchTopic.backToResearch}
+          />
 
           <div className="mt-6 flex items-start gap-4">
             <div className="w-14 h-14 shrink-0 rounded-xl bg-accent-subtle text-accent flex items-center justify-center">
@@ -78,37 +79,22 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
       </section>
 
       {/* 在线演示：专题内嵌的实时 demo（浏览器小窗口），无论文的专题以此为主体内容 */}
-      <section className="section-container">
-        {/* 专题延伸页面（如 World Simulation 的方向愿景） */}
-        {topic.subPages && topic.subPages.length > 0 && (
-          <div className="space-y-4 mb-12">
-            {topic.subPages.map((sub) => (
-              <Link
-                key={sub.href}
-                href={sub.href}
-                className="card p-5 flex items-start gap-4 group bg-accent-subtle/50 border-accent/15"
-              >
-                <span className="w-10 h-10 shrink-0 rounded-lg bg-white text-accent ring-1 ring-accent/10 flex items-center justify-center">
-                  <Sparkles size={18} />
-                </span>
-                <span className="flex-1 min-w-0">
-                  <span className="block font-serif text-base md:text-lg font-semibold text-slate-900 group-hover:text-accent transition-colors leading-snug">
-                    {pick(sub.label, sub.labelZh, lang)}
-                  </span>
-                  <span className="mt-1.5 block text-sm text-slate-600 leading-relaxed">
-                    {pick(sub.description, sub.descriptionZh, lang)}
-                  </span>
-                </span>
-                <span className="shrink-0 self-center text-accent">
-                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
+      <section className="section-container max-w-6xl">
+        {/* World Simulation 方向愿景直接内嵌在专题页中 */}
+        {topic.id === 'world-simulation' && (
+          <div className="max-w-[880px] mx-auto">
+            <WorldSimulationVisionContent vision={worldSimulationVision} />
           </div>
         )}
 
         {topic.liveDemo && (
-          <div className="mb-12">
+          <div
+            className={
+              topic.id === 'world-simulation'
+                ? 'mx-auto max-w-[880px] mt-14 pt-12 border-t border-slate-100 mb-12'
+                : 'mx-auto max-w-[880px] mb-12'
+            }
+          >
             <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
               {t.researchTopic.liveDemo}
             </h2>
@@ -126,24 +112,18 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
 
         {/* 统一项目区：论文、技术报告、初创项目与研究项目均可点击进入项目主页 */}
         {relatedProjects.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-12 max-w-6xl mx-auto">
             <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
               {t.researchTopic.relatedProjects}
             </h2>
             <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
-            <div className="mt-6 grid md:grid-cols-2 gap-5">
-              {relatedProjects.map((item, i) => (
-                <ScrollReveal key={item.id} delay={i * 0.04}>
-                  <ProjectShowcaseCard showcase={item} />
-                </ScrollReveal>
-              ))}
-            </div>
+            <ProjectShowcaseGrid items={relatedProjects} className="mt-6" />
           </div>
         )}
 
         {/* 主题研究内容：逐篇介绍每篇论文 */}
         {pubs.length > 0 && (
-          <div className="mb-8">
+          <div className="mb-8 max-w-[880px] mx-auto">
             <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
               {t.researchTopic.contentTitle}
             </h2>
@@ -152,7 +132,7 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
           </div>
         )}
 
-        <div className="space-y-6">
+        <div className="max-w-[880px] mx-auto space-y-6">
           {pubs.map((pub, i) => {
             const levels = pubLevels(pub)
             const intro = topic.paperIntros.find((it) => it.pubId === pub.id)
@@ -262,7 +242,7 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
         </div>
 
         {/* Other topics */}
-        <div className="mt-12 pt-8 border-t border-slate-100">
+        <div className="max-w-[880px] mx-auto mt-12 pt-8 border-t border-slate-100">
           <h2 className="font-serif text-lg font-semibold text-slate-900 mb-4">
             {t.researchTopic.otherTopics}
           </h2>

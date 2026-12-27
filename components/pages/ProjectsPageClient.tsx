@@ -37,7 +37,17 @@ export default function ProjectsPageClient() {
                     <h3 className="font-serif text-lg font-bold text-slate-900">{p.title}</h3>
                     <span className="text-xs text-slate-400">{p.date}</span>
                   </div>
-                  <p className="mt-1 text-sm text-accent font-medium">{p.summary}</p>
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-sm text-accent font-medium">{p.summary}</p>
+                    {p.detailUrl && (
+                      <Link
+                        href={p.detailUrl}
+                        className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+                      >
+                        {t.projectsPage.viewProjectPage} <ArrowRight size={14} />
+                      </Link>
+                    )}
+                  </div>
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed">{p.description}</p>
 
                   {p.highlights && p.highlights.length > 0 && (
@@ -77,17 +87,6 @@ export default function ProjectsPageClient() {
                       >
                         {t.projectsPage.visitProject} <ExternalLink size={14} />
                       </a>
-                    </div>
-                  )}
-
-                  {p.detailUrl && (
-                    <div className="mt-4">
-                      <Link
-                        href={p.detailUrl}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
-                      >
-                        {t.projectsPage.viewProjectPage} <ArrowRight size={14} />
-                      </Link>
                     </div>
                   )}
                 </div>

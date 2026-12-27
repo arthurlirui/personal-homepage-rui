@@ -46,8 +46,9 @@ export default function ResearchPreview() {
           )
         })}
       </div>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         <LinkButton href="/research">{t.researchPreview.viewAll}</LinkButton>
+        <LinkButton href="/showcase">{t.showcase.indexTitle}</LinkButton>
       </div>
     </section>
   )

@@ -7,10 +7,11 @@ import { showcaseThemes } from '@/data/showcase'
 import type { Showcase, ShowcaseBlock, ShowcaseCategory, ShowcaseLink } from '@/data/showcase'
 import { researchTopics } from '@/data/research'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { Badge, LinkButton } from '@/components/ui'
+import OriginBackLink from '@/components/layout/OriginBackLink'
+import { Badge } from '@/components/ui'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
 import { ShowcaseImage, ShowcaseVideo, ShowcaseVideoMatrix } from '@/components/showcase/ShowcaseMedia'
-import { ArrowLeft, Cog, Code2, BookOpen, Globe, FileText, ExternalLink } from 'lucide-react'
+import { Cog, Code2, BookOpen, Globe, FileText, ExternalLink } from 'lucide-react'
 
 //
 // 项目演示页模版 — 三类工作（工程 / 开源 / 论文）共用同一版式，
@@ -135,13 +136,7 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
           <div className={`absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl ${theme.blobB}`} />
         </div>
         <div className="max-w-[880px] mx-auto px-6">
-          <Link
-            href="/showcase"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
-          >
-            <ArrowLeft size={15} />
-            {t.showcase.back}
-          </Link>
+          <OriginBackLink fallbackHref="/showcase" fallbackLabel={t.showcase.back} />
 
           <div className="mt-5 flex items-start gap-4">
             <div
@@ -266,7 +261,7 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
 
         {/* Footer back link */}
         <div className="mt-4 pt-6 border-t border-slate-100">
-          <LinkButton href="/showcase">{t.showcase.back}</LinkButton>
+          <OriginBackLink variant="footer" fallbackHref="/showcase" fallbackLabel={t.showcase.back} />
         </div>
       </section>
     </div>
