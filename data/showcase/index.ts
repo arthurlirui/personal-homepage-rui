@@ -18,6 +18,7 @@ export type {
 } from './types'
 export { showcaseThemes } from './types'
 
+import cameraSystems from './camera-systems'
 import highSpeedVision from './high-speed-vision'
 import rtgaussianPc from './rtgaussian-pc'
 import submodularViewPlanning from './submodular-view-planning'
@@ -36,6 +37,7 @@ import type { Showcase } from './types'
 
 // 按日期降序排列
 export const allShowcases: Showcase[] = [
+  cameraSystems,
   highSpeedVision,
   rtgaussianPc,
   submodularViewPlanning,

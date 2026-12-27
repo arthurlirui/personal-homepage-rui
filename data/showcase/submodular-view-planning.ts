@@ -20,6 +20,11 @@ const showcase: Showcase = {
   },
   links: [
     {
+      label: 'Paper PDF',
+      href: '/uploads/papers/camera-trajectory-optimization.pdf',
+      icon: 'pdf',
+    },
+    {
       label: 'GitHub',
       href: 'https://github.com/arthurlirui/camera-trajectory-optimization',
       icon: 'github',

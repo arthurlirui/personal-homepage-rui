@@ -78,6 +78,24 @@ export const projects: Project[] = [
     detailUrl: '/showcase/ct-tomography',
   },
   {
+    id: 'camera-systems',
+    title: 'Camera Systems for 3D Reconstruction',
+    summary:
+      'Three technical reports on the capture, layout, and planning stages of camera systems: photon filling for high-speed global-shutter cameras, camera array design, and camera trajectory optimization.',
+    description:
+      'This project collects three technical reports that cover the capture-to-planning stack of camera systems for 3D reconstruction. The first report treats the photon deficit of global-shutter high-speed CMOS sensors as a calibration problem, inverting position-dependent loss and recovering the remaining architectural deficit through radiometric temporal fusion. The second formulates fixed multi-camera array layout as entropy-rate submodular maximization on a quality-aware viewpoint graph. The third plans active camera trajectories with a receding-horizon submodular coverage-and-confidence objective that carries a 1 - 1/e approximation guarantee. Full PDFs and open-source code are linked from the project page.',
+    tags: [
+      'Technical Reports',
+      'Computational Imaging',
+      'High-Speed Camera',
+      'Camera Array',
+      'Trajectory Optimization',
+    ],
+    date: '2026-12',
+    featured: true,
+    detailUrl: '/showcase/camera-systems',
+  },
+  {
     id: 'neural-3d-reconstruction',
     title: 'Neural 3D Reconstruction and Rendering',
     summary: 'Neural / differentiable rendering toolkit for high-quality photorealistic 3D reconstruction and novel viewpoint synthesis.',
