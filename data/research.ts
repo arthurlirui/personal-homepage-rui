@@ -76,13 +76,14 @@ export const researchTopics: ResearchTopic[] = [
     descriptionZh:
       '这条线上的每个问题都是反问题：给定从物体表面反射或穿透物体的光线，恢复测量背后的三维真实。由外，我构建神经与可微渲染系统，从随手拍摄的多视角照片重建外观与几何，涵盖非受控环境下的形状与反射率联合恢复、无需掩码与分割的动态场景重建，以及基于小波变换与可学习码本的紧凑动态 NeRF。由内，同一套可微渲染引擎驱动光线变为 X 射线的层析重建：IntraTomo（ICCV 2021）以自监督密度场恢复 45° 有限角、8 视图稀疏与 8× 超分辨 CT；NeAT（SIGGRAPH 2022）将这一思路推广为神经自适应层析；可微自适应网格为冷冻电子层析带来重建与去噪的联合求解；从几何自适应多面体到材质感知时间高斯场的新表示，则把能力推进到稀疏视图与连续时间动态 CT。在重建之外，阶梯式参数高效适配让大型点云模型以远低于全量微调的代价获得三维理解能力。',
     keywords: [
-      'Neural Rendering',
-      'Gaussian Splatting',
-      'Volumetric Reconstruction',
-      'CT Reconstruction',
       'Differentiable Rendering',
+      'Neural Radiance Fields',
+      '3D Gaussian Splatting',
+      'Tomographic Reconstruction',
       'Novel View Synthesis',
-      'Cryo-ET',
+      'Inverse Rendering',
+      'Cryo-Electron Tomography',
+      'Parameter-Efficient Fine-Tuning',
     ],
     relatedPubIds: [
       'mat-gaussian',
@@ -285,7 +286,15 @@ export const researchTopics: ResearchTopic[] = [
       'The step beyond reconstructing a world is making it interactive. This direction turns the 3D Gaussian Splatting substrate from the reconstruction line into a live simulated world for embodied AI. The AIRobotSim platform hosts a city-scale digital twin where multi-robot swarms drive through the Shenzhen road network, service robots carry out community missions, and day-night cycles stress-test perception, all backed by real URDF robot models and physics-grade sensor and communication simulation. It is where the reconstruction and robotics lines meet: the reconstructed city provides the stage, and the robots play on it.',
     descriptionZh:
       '重建世界只是上半场，让世界可交互才是下半场。这条方向把重建方向的三维高斯溅射底座，变成具身智能可以在其中行动的模拟世界。AIRobotSim 平台承载了一个城市级数字孪生：多机器人集群在深圳路网数字孪生中穿行，服务机器人在社区执行任务，昼夜循环持续考验感知系统，底层由真实 URDF 机器人模型与物理级传感器、通信仿真支撑。它也是重建与机器人两条研究线的交汇点：重建出的城市提供舞台，机器人在其上行动。',
-    keywords: ['World Simulation', 'Digital Twin', 'Gaussian Splatting', 'Robot Swarm', 'Embodied AI'],
+    keywords: [
+      'Digital Twin',
+      '3D Gaussian Splatting',
+      'Embodied AI',
+      'Multi-Robot Systems',
+      'Physics-Based Simulation',
+      'City-Scale Reconstruction',
+      'Interactive World Models',
+    ],
     relatedPubIds: [],
     relatedProjectIds: ['dynamic-gs'],
     demos: [
@@ -345,13 +354,18 @@ export const researchTopics: ResearchTopic[] = [
     descriptionZh:
       '通过偏振、光场与层析成像，联合设计光学、传感器与算法，突破单张 RGB 照片的信息极限。偏振引导反射分离追踪多次弹射偏振态，恢复透射与反射层；光场分割在 4D 光线图上最大化熵率，同时兼顾纹理、深度一致性与遮挡；簇感知超像素为显微成像等底层视觉任务加速。这套求解反问题的工具同样延伸到计算机断层扫描：IntraTomo 与 NeAT 以自监督与可微渲染先验，从有限角、稀疏视角或非常规 X 射线投影重建体积；可微自适应网格为冷冻电子层析联合去噪；几何自适应凸多面体刻画锐利边界；MAT-Gaussian 以材质感知时间高斯场追踪连续时间动态 CT。在重建之外，Point Ladder Tuning（ECCV 2026）以少量可训练参数完成大型点云模型的高效三维理解适配。',
     keywords: [
-      'Polarization',
-      'Light Field',
-      'Tomography',
+      'Event-Based Vision',
+      'High-Speed Global-Shutter Imaging',
+      'Stereo Vision',
+      'LiDAR',
+      'Multimodal Sensor Fusion',
+      'Light Field Imaging',
+      'Multi-Camera Arrays',
+      'Polarization Imaging',
       'Reflection Separation',
-      'CT Reconstruction',
-      'Superpixel',
-      'Depth Estimation',
+      'Tomographic Reconstruction',
+      'Sparse-View CT',
+      'Inverse Problems',
     ],
     relatedPubIds: [
       'mat-gaussian',
@@ -364,7 +378,13 @@ export const researchTopics: ResearchTopic[] = [
       'light-field-segmentation',
       'cluster-sensing-superpixel',
     ],
-    relatedProjectIds: ['ct-tomography', 'reflection-separation', 'light-field-segmentation', 'cluster-sensing-superpixel'],
+    relatedProjectIds: [
+      'camera-systems',
+      'ct-tomography',
+      'reflection-separation',
+      'light-field-segmentation',
+      'cluster-sensing-superpixel',
+    ],
     demos: [
       {
         type: 'image',
@@ -557,7 +577,15 @@ export const researchTopics: ResearchTopic[] = [
       'Bringing real-time vision and communication to robotic systems. Early work on monocular long-term target following on UAVs combined frequency-domain tracking with spatial redetection for real-time, robust following on embedded quadrotor platforms. More recent work on haptic twins for the Internet of Robotic Things studies the implementation and open challenges of immersive telecooperation — synchronizing visual, spatial, and haptic feedback for remote robotic manipulation.',
     descriptionZh:
       '将实时视觉与通信能力带入机器人系统。早期的无人机单目长期目标跟踪工作，将频域跟踪器与空间重检测相结合，在嵌入式四旋翼平台上实现实时鲁棒跟随。近期面向机器人物联网的触觉孪生工作，研究了沉浸式远程协作的实现与开放挑战——为远程机器人操控同步视觉、空间与触觉反馈。',
-    keywords: ['UAV Tracking', 'Haptic Twin', 'Telecooperation', 'IoRT', 'Real-time Vision'],
+    keywords: [
+      'Aerial Robotics',
+      'Visual Object Tracking',
+      'Haptic Teleoperation',
+      'Internet of Robotic Things',
+      'Long-Term Target Following',
+      'Embedded Real-Time Vision',
+      'Immersive Telecooperation',
+    ],
     relatedPubIds: ['haptic-twin-telecooperation', 'uav-tracking'],
     relatedProjectIds: ['uav-tracking'],
     demos: [
