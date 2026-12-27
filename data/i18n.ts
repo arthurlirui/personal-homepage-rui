@@ -119,6 +119,7 @@ export interface UIStrings {
     subtitle: (n: number) => string
     visitProject: string
     viewResearch: string
+    viewProjectPage: string
   }
   subProjectReadme: {
     backToProjects: string
@@ -127,6 +128,7 @@ export interface UIStrings {
     readmeSubtitle: string
     viewSource: string
     notAvailable: string
+    viewProjectPage: string
   }
   publicationDetail: {
     backToPubs: string
@@ -205,6 +207,15 @@ export interface UIStrings {
     back: string
     videoNote: string
     categories: { engineering: string; opensource: string; paper: string }
+    kinds: {
+      paper: string
+      'technical-report': string
+      startup: string
+      'research-project': string
+    }
+    abstract: string
+    keywords: string
+    researchDirections: string
   }
   social: {
     email: string
@@ -331,6 +342,7 @@ const en: UIStrings = {
       `${n} research projects spanning neural rendering, computational photography, visual tracking and machine learning`,
     visitProject: 'Visit project',
     viewResearch: 'View research directions',
+    viewProjectPage: 'View project page',
   },
   subProjectReadme: {
     backToProjects: 'Back to projects',
@@ -339,6 +351,7 @@ const en: UIStrings = {
     readmeSubtitle: 'Rendered from the project repository',
     viewSource: 'View source',
     notAvailable: 'README not available for this sub-project.',
+    viewProjectPage: 'View project page',
   },
   publicationDetail: {
     backToPubs: 'Back to publications',
@@ -432,6 +445,15 @@ const en: UIStrings = {
     back: 'Back to showcase',
     videoNote: 'Demo video',
     categories: { engineering: 'Engineering', opensource: 'Open Source', paper: 'Paper' },
+    kinds: {
+      paper: 'Paper',
+      'technical-report': 'Technical Report',
+      startup: 'Startup Project',
+      'research-project': 'Research Project',
+    },
+    abstract: 'Abstract',
+    keywords: 'Keywords',
+    researchDirections: 'Research Directions',
   },
   social: {
     email: 'Email',
@@ -556,6 +578,7 @@ const zh: UIStrings = {
     subtitle: (n) => `共 ${n} 个科研项目，涵盖神经渲染、计算摄影、视觉追踪与机器学习`,
     visitProject: '访问项目',
     viewResearch: '查看研究方向',
+    viewProjectPage: '查看项目主页',
   },
   subProjectReadme: {
     backToProjects: '返回项目列表',
@@ -564,6 +587,7 @@ const zh: UIStrings = {
     readmeSubtitle: '源自项目仓库 README',
     viewSource: '查看源码',
     notAvailable: '该子项目暂无 README。',
+    viewProjectPage: '查看项目主页',
   },
   publicationDetail: {
     backToPubs: '返回论文列表',
@@ -655,6 +679,15 @@ const zh: UIStrings = {
     back: '返回演示列表',
     videoNote: '演示视频',
     categories: { engineering: '工程项目', opensource: '开源项目', paper: '论文介绍' },
+    kinds: {
+      paper: '论文',
+      'technical-report': '技术报告',
+      startup: '初创项目',
+      'research-project': '研究项目',
+    },
+    abstract: '摘要',
+    keywords: '关键词',
+    researchDirections: '研究方向',
   },
   social: {
     email: '邮箱',

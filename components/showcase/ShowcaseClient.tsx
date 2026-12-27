@@ -5,6 +5,7 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { showcaseThemes } from '@/data/showcase'
 import type { Showcase, ShowcaseBlock, ShowcaseCategory, ShowcaseLink } from '@/data/showcase'
+import { researchTopics } from '@/data/research'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { Badge, LinkButton } from '@/components/ui'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
@@ -43,6 +44,11 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
   const t = ui(lang)
   const theme = showcaseThemes[showcase.category]
   const CategoryIcon = categoryIcons[showcase.category]
+  const keywords = showcase.keywords && showcase.keywords.length > 0 ? showcase.keywords : showcase.tags ?? []
+  const abstract = pick(showcase.abstract ?? '', showcase.abstractZh ?? showcase.abstract ?? '', lang)
+  const directionTopics = (showcase.researchDirections ?? [])
+    .map((id) => researchTopics.find((topic) => topic.id === id))
+    .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
 
   // 按类型渲染章节内容块
   const renderBlock = (block: ShowcaseBlock, key: number) => {
@@ -150,6 +156,12 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
                 <CategoryIcon size={12} />
                 {t.showcase.categories[showcase.category]}
               </span>
+              {showcase.kind &&
+                t.showcase.categories[showcase.category] !== t.showcase.kinds[showcase.kind] && (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 ring-1 ring-slate-200">
+                    {t.showcase.kinds[showcase.kind]}
+                  </span>
+                )}
               <span className="text-xs text-slate-500">{showcase.date}</span>
             </div>
           </div>
@@ -161,12 +173,32 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
             {pick(showcase.tagline, showcase.taglineZh, lang)}
           </p>
 
-          {showcase.tags && showcase.tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {showcase.tags.map((tag) => (
-                <Badge key={tag} variant="outline">
-                  {tag}
+          {keywords.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                {t.showcase.keywords}
+              </span>
+              {keywords.map((keyword) => (
+                <Badge key={keyword} variant="outline">
+                  {keyword}
                 </Badge>
+              ))}
+            </div>
+          )}
+
+          {directionTopics.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                {t.showcase.researchDirections}
+              </span>
+              {directionTopics.map((topic) => (
+                <Link
+                  key={topic.id}
+                  href={`/research/${topic.id}`}
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium transition-colors ${theme.softBorder} ${theme.softBg} ${theme.text} ${theme.hover}`}
+                >
+                  {pick(topic.title, topic.titleZh, lang)}
+                </Link>
               ))}
             </div>
           )}
@@ -201,14 +233,24 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
       <section className="section-container">
         {showcase.cover &&
           (showcase.cover.type === 'image' ? (
-            <div className="mb-12">
+            <div className="mb-10">
               <ShowcaseImage media={showcase.cover} />
             </div>
           ) : (
-            <div className="mb-12">
+            <div className="mb-10">
               <ShowcaseVideo media={showcase.cover} />
             </div>
           ))}
+
+        {abstract && (
+          <div className="mb-12">
+            <h2 className="font-serif text-xl md:text-2xl font-semibold text-slate-900">
+              {t.showcase.abstract}
+            </h2>
+            <div className={`mt-2 h-0.5 w-10 rounded-full ${theme.bar}`} />
+            <p className="mt-5 text-slate-700 leading-relaxed">{abstract}</p>
+          </div>
+        )}
 
         {showcase.sections.map((section, i) => (
           <ScrollReveal key={i} delay={i * 0.05} className="mb-12">

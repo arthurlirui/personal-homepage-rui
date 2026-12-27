@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { publications } from '@/data/publications'
+import { showcaseById } from '@/data/showcase'
 import PublicationDetailClient from '@/components/pages/PublicationDetailClient'
 
 // 预渲染所有论文详情页。
@@ -30,5 +31,16 @@ export default async function PublicationDetailPage({
     notFound()
   }
 
-  return <PublicationDetailClient pub={pub} />
+  const linked = pub.showcaseSlug ? showcaseById(pub.showcaseSlug) : undefined
+  const showcaseMeta = linked
+    ? {
+        id: linked.id,
+        title: linked.title,
+        titleZh: linked.titleZh,
+        keywords: linked.keywords,
+        researchDirections: linked.researchDirections,
+      }
+    : null
+
+  return <PublicationDetailClient pub={pub} showcaseMeta={showcaseMeta} />
 }

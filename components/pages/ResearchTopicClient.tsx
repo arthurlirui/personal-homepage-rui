@@ -7,9 +7,10 @@ import { ui } from '@/data/i18n'
 import { Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { publications, pubLevels } from '@/data/publications'
-import { projects } from '@/data/projects'
+import { showcasesByTopic } from '@/data/showcase'
 import type { ResearchTopic } from '@/data/research'
 import { researchTopics } from '@/data/research'
+import ProjectShowcaseCard from '@/components/research/ProjectShowcaseCard'
 import { ArrowLeft, ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw, Sparkles } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
@@ -25,7 +26,7 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
   const pubs = topic.relatedPubIds
     .map((id) => publications.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
-  const projs = projects.filter((p) => topic.relatedProjectIds.includes(p.id))
+  const relatedProjects = showcasesByTopic(topic.id)
   const otherTopics = researchTopics.filter((a) => a.id !== topic.id)
 
   return (
@@ -119,6 +120,23 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                 visitLabel={t.demoMatrix.visit}
                 reloadLabel={t.demoMatrix.reload}
               />
+            </div>
+          </div>
+        )}
+
+        {/* 统一项目区：论文、技术报告、初创项目与研究项目均可点击进入项目主页 */}
+        {relatedProjects.length > 0 && (
+          <div className="mb-12">
+            <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-900">
+              {t.researchTopic.relatedProjects}
+            </h2>
+            <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
+            <div className="mt-6 grid md:grid-cols-2 gap-5">
+              {relatedProjects.map((item, i) => (
+                <ScrollReveal key={item.id} delay={i * 0.04}>
+                  <ProjectShowcaseCard showcase={item} />
+                </ScrollReveal>
+              ))}
             </div>
           </div>
         )}
@@ -242,23 +260,6 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
             )
           })}
         </div>
-
-        {/* Related projects */}
-        {projs.length > 0 && (
-          <div className="mt-12">
-            <h2 className="font-serif text-lg font-semibold text-slate-900 mb-4">
-              {t.researchTopic.relatedProjects}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {projs.map((proj) => (
-                <div key={proj.id} className="card p-5">
-                  <h3 className="font-serif font-semibold text-slate-900">{proj.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{proj.summary}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Other topics */}
         <div className="mt-12 pt-8 border-t border-slate-100">

@@ -22,12 +22,13 @@ const categoryIcons: Record<ShowcaseCategory, typeof Cog> = {
 function CoverThumb({ showcase }: { showcase: Showcase }) {
   const theme = showcaseThemes[showcase.category]
   if (showcase.cover?.type === 'image') {
+    const isSvg = showcase.cover.src.endsWith('.svg')
     return (
       <div className="h-40 rounded-lg overflow-hidden border border-slate-100 bg-surface-muted">
         <img
           src={showcase.cover.src}
           alt={showcase.title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className={`w-full h-full ${isSvg ? 'object-contain bg-white' : 'object-cover'} transition-transform duration-300 group-hover:scale-[1.03]`}
           loading="lazy"
         />
       </div>
@@ -100,6 +101,7 @@ export default function ShowcaseIndexClient() {
         {items.map((s, i) => {
           const theme = showcaseThemes[s.category]
           const Icon = categoryIcons[s.category]
+          const keywords = s.keywords && s.keywords.length > 0 ? s.keywords : s.tags ?? []
           return (
             <ScrollReveal key={s.id} delay={i * 0.06}>
               <Link href={`/showcase/${s.id}`} className="card p-6 block group">
@@ -111,6 +113,11 @@ export default function ShowcaseIndexClient() {
                     <Icon size={12} />
                     {categoryLabel(s.category)}
                   </span>
+                  {s.kind && categoryLabel(s.category) !== t.showcase.kinds[s.kind] && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 ring-1 ring-slate-200">
+                      {t.showcase.kinds[s.kind]}
+                    </span>
+                  )}
                   <span className="text-xs text-slate-500">{s.date}</span>
                 </div>
                 <h3 className="mt-2.5 font-serif text-lg font-bold text-slate-900 group-hover:text-accent transition-colors">
@@ -119,14 +126,14 @@ export default function ShowcaseIndexClient() {
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-3">
                   {pick(s.tagline, s.taglineZh, lang)}
                 </p>
-                {s.tags && s.tags.length > 0 && (
+                {keywords.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {s.tags.slice(0, 4).map((tag) => (
+                    {keywords.slice(0, 4).map((keyword) => (
                       <span
-                        key={tag}
+                        key={keyword}
                         className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-surface-muted text-slate-600"
                       >
-                        {tag}
+                        {keyword}
                       </span>
                     ))}
                   </div>

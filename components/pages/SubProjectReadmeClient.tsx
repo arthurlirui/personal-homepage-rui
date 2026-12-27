@@ -5,7 +5,7 @@ import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { Badge, LinkButton } from '@/components/ui'
 import { Markdown } from '@/components/ui/Markdown'
-import { ArrowLeft, ExternalLink, FileText, Cpu } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, FileText, Cpu } from 'lucide-react'
 import type { Startup } from '@/data/startups'
 import { startupIconMap } from '@/components/ui/startupIcons'
 
@@ -74,6 +74,16 @@ export default function SubProjectReadmeClient({
               ))}
             </div>
           )}
+
+          <div className="mt-5">
+            <Link
+              href={`/showcase/${sub.id}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium bg-accent-subtle text-accent border-accent/15 hover:bg-accent/15 transition-colors"
+            >
+              {t.subProjectReadme.viewProjectPage}
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -89,6 +99,13 @@ export default function SubProjectReadmeClient({
 
         <div className="mt-12 pt-6 border-t border-slate-100 flex gap-6 flex-wrap">
           <LinkButton href="/projects">{t.subProjectReadme.backToProjects}</LinkButton>
+          <Link
+            href={`/showcase/${sub.id}`}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+          >
+            {t.subProjectReadme.viewProjectPage}
+            <ArrowRight size={14} />
+          </Link>
           {sub.website && (
             <a
               href={sub.website}

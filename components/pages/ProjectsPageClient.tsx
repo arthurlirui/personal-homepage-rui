@@ -86,7 +86,7 @@ export default function ProjectsPageClient() {
                         href={p.detailUrl}
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
                       >
-                        {t.dynamicDemo.viewDemo} <ArrowRight size={14} />
+                        {t.projectsPage.viewProjectPage} <ArrowRight size={14} />
                       </Link>
                     </div>
                   )}
@@ -131,8 +131,14 @@ export default function ProjectsPageClient() {
                         </Badge>
                       ))}
                     </div>
-                    {s.website && (
-                      <div className="mt-5">
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/showcase/${s.id}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+                      >
+                        {t.projectsPage.viewProjectPage} <ArrowRight size={14} />
+                      </Link>
+                      {s.website && (
                         <a
                           href={s.website}
                           target="_blank"
@@ -141,8 +147,8 @@ export default function ProjectsPageClient() {
                         >
                           {t.startupHighlight.website} <ExternalLink size={14} />
                         </a>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
 
                   {/* Sub-studio cards */}
@@ -161,16 +167,24 @@ export default function ProjectsPageClient() {
                               <h4 className="font-serif font-semibold text-slate-900 text-sm">{c.name}</h4>
                             </div>
                             <p className="mt-2 text-xs text-slate-600 leading-relaxed flex-1">{childTagline}</p>
-                            {c.readmePath && (
+                            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                               <Link
-                                href={`/projects/${c.id}`}
-                                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-light transition-colors"
+                                href={`/showcase/${c.id}`}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-light transition-colors"
                               >
-                                <FileText size={12} />
-                                {t.subProjectReadme.readmeTitle}
+                                {t.projectsPage.viewProjectPage}
                                 <ArrowRight size={12} />
                               </Link>
-                            )}
+                              {c.readmePath && (
+                                <Link
+                                  href={`/projects/${c.id}`}
+                                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-accent transition-colors"
+                                >
+                                  <FileText size={12} />
+                                  {t.subProjectReadme.readmeTitle}
+                                </Link>
+                              )}
+                            </div>
                           </div>
                         )
                       })}

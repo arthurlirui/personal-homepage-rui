@@ -8,6 +8,7 @@ import { Badge, LevelBadge, LinkButton, VenueMonogram, PdfBadge } from '@/compon
 import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, ExternalLink, PenLine } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
+import { researchTopics } from '@/data/research'
 import { ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
@@ -18,10 +19,28 @@ const typeLabelKey: Record<Publication['type'], 'typeJournal' | 'typeConference'
   preprint: 'typePreprint',
 }
 
-export default function PublicationDetailClient({ pub }: { pub: Publication }) {
+export interface PublicationShowcaseMeta {
+  id: string
+  title: string
+  titleZh: string
+  keywords?: string[]
+  researchDirections?: string[]
+}
+
+export default function PublicationDetailClient({
+  pub,
+  showcaseMeta,
+}: {
+  pub: Publication
+  showcaseMeta?: PublicationShowcaseMeta | null
+}) {
   const { lang } = useLang()
   const t = ui(lang)
   const levels = pubLevels(pub)
+  const keywords = showcaseMeta?.keywords ?? []
+  const directionTopics = (showcaseMeta?.researchDirections ?? [])
+    .map((id) => researchTopics.find((topic) => topic.id === id))
+    .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
   const [copied, setCopied] = useState(false)
   // 复制按钮的复位计时器：页面卸载时清理，避免对已卸载组件 setState
   const copyTimerRef = useRef<number | null>(null)
@@ -93,6 +112,36 @@ export default function PublicationDetailClient({ pub }: { pub: Publication }) {
             ))}
             {pub.featured && <Badge variant="outline">{t.publicationsPage.featured}</Badge>}
           </div>
+
+          {keywords.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                {t.showcase.keywords}
+              </span>
+              {keywords.map((keyword) => (
+                <Badge key={keyword} variant="outline">
+                  {keyword}
+                </Badge>
+              ))}
+            </div>
+          )}
+
+          {directionTopics.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                {t.showcase.researchDirections}
+              </span>
+              {directionTopics.map((topic) => (
+                <Link
+                  key={topic.id}
+                  href={`/research/${topic.id}`}
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-accent-subtle text-accent hover:bg-accent/15 transition-colors"
+                >
+                  {pick(topic.title, topic.titleZh, lang)}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
