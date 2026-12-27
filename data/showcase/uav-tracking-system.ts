@@ -8,6 +8,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'uav-tracking-system',
   category: 'engineering',
+  kind: "research-project",
+  abstract: "UAVRec is a self-collected aerial dataset infrastructure for UAV vision research: four DJI sorties, more than eleven thousand geotagged aerial images with 4K flight footage, and an OpenSfM plus OpenDroneMap reconstruction pipeline for target following, novel-view reconstruction, and geolocation studies.",
+  abstractZh: "UAVRec 是面向无人机视觉研究的自采集航拍数据基座：4 个 DJI 航拍架次、一万一千余张带地理标记的航拍影像与 4K 飞行录像，并配套 OpenSfM 与 OpenDroneMap 重建管线，支撑目标跟随、新视角重建与地理定位研究。",
+  keywords: ["UAV Photogrammetry","Aerial Dataset","3D Reconstruction","OpenSfM","OpenDroneMap"],
+  researchDirections: ["robotics","inside-out-reconstruction"],
   date: '2025-10',
   title: 'UAVRec: Aerial Acquisition & 3D Reconstruction Dataset',
   titleZh: 'UAVRec · 无人机航拍采集与三维重建数据集',

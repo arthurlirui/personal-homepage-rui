@@ -5,6 +5,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'uav-tracking',
   category: 'paper',
+  kind: "paper",
+  abstract: "Monocular long-term target following on a quadrotor: a frequency-domain tracker covers temporal variance while a spatial detector covers temporal invariance, and coarse-to-fine redetection (FAST) enables real-time, smooth long-term target following on embedded hardware.",
+  abstractZh: "四旋翼上的单目长期目标跟随：频域跟踪器覆盖时变线索，空间检测器覆盖时不变线索，由粗到细重检测（FAST 算法）在嵌入式硬件上实现室内外实时、平滑的长期目标跟随。",
+  keywords: ["UAV Vision","Long-Term Target Following","Frequency-Domain Tracking","Visual Object Tracking","Embedded Vision"],
+  researchDirections: ["robotics"],
   date: '2016-06',
   title: 'Monocular Long-term Target Following on UAVs',
   titleZh: '无人机单目长期目标跟踪',

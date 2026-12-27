@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="1080" cy="100" r="150" fill="#dbeafe" opacity="0.8"/>
+  <text x="60" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#0f172a">Quant Trading System</text>
+  <text x="60" y="98" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Multi-strategy, multi-core, LLM-augmented Binance trading engine</text>
+
+  <rect x="50" y="160" width="180" height="86" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="140" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">Market Data</text>
+  <text x="140" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Binance WebSocket</text>
+  <line x1="234" y1="203" x2="280" y2="203" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="284" y="160" width="220" height="86" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="394" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">SharedRingBuffer</text>
+  <text x="394" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">seqlock / zero-copy</text>
+  <line x1="508" y1="203" x2="554" y2="203" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="558" y="160" width="230" height="86" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="673" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">8 Parallel Strategies</text>
+  <text x="673" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">CPU affinity per strategy</text>
+  <line x1="792" y1="203" x2="838" y2="203" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="842" y="160" width="300" height="86" rx="14" fill="#0ea5e9"/>
+  <text x="992" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Three-Factor Signal Fusion</text>
+  <text x="992" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#e0f2fe">base + LLM regime + news sentiment</text>
+
+  <rect x="60" y="300" width="250" height="140" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="84" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">BACKTEST</text>
+  <text x="84" y="366" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">Event-driven replay</text>
+  <text x="84" y="394" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Sharpe, drawdown, win rate</text>
+  <text x="84" y="418" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Profit factor and trade logs</text>
+
+  <rect x="340" y="300" width="250" height="140" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="364" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">OPTIMIZER</text>
+  <text x="364" y="366" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">Walk-forward search</text>
+  <text x="364" y="394" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Grid search and stability CV</text>
+  <text x="364" y="418" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Out-of-sample overfit ratio</text>
+
+  <rect x="620" y="300" width="250" height="140" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="644" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">NEWS SENTIMENT</text>
+  <text x="644" y="366" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">Multi-source feed</text>
+  <text x="644" y="394" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">RSS, announcements, social APIs</text>
+  <text x="644" y="418" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Fear-greed and funding signals</text>
+
+  <rect x="900" y="300" width="240" height="140" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="924" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">INTERFACE</text>
+  <text x="924" y="366" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">CLI and terminal</text>
+  <text x="924" y="394" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Typer CLI automation</text>
+  <text x="924" y="418" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">React TradingView terminal</text>
+
+  <text x="60" y="558" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Default testnet-first and fully scriptable via typer CLI. Sub-project of SigTrading.</text>
+</svg>

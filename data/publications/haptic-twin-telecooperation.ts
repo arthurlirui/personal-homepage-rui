@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'IEEE Internet of Things Journal',
   venueShort: 'IOTJ 2024',
   year: 2024,
+  showcaseSlug: 'haptic-twin-telecooperation',
   type: 'journal',
   featured: true,
   ccf: 'C',

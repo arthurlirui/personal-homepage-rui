@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'Bioinformatics Advances',
   venueShort: 'Bioinform. Adv. 2023',
   year: 2023,
+  showcaseSlug: 'adaptive-diff-grids-cryo-et',
   type: 'journal',
   featured: true,
   ccf: 'C',

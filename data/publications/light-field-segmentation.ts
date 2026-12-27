@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'ACM Transactions on Graphics (SIGGRAPH Asia)',
   venueShort: 'SIGGRAPH Asia 2019',
   year: 2019,
+  showcaseSlug: 'light-field-segmentation',
   type: 'journal',
   featured: true,
   ccf: 'A',

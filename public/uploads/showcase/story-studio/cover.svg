@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="1080" cy="110" r="150" fill="#ede9fe" opacity="0.8"/>
+  <text x="60" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#0f172a">Story Studio</text>
+  <text x="60" y="98" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">AI-assisted narrative and storytelling creation platform</text>
+
+  <rect x="56" y="190" width="220" height="100" rx="16" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="166" y="230" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6d28d9">Research Input</text>
+  <text x="166" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Paper, notes, idea</text>
+  <line x1="280" y1="240" x2="328" y2="240" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="334" y="190" width="220" height="100" rx="16" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="444" y="230" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6d28d9">LLM Storyline</text>
+  <text x="444" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Structured narrative arc</text>
+  <line x1="558" y1="240" x2="606" y2="240" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="612" y="190" width="220" height="100" rx="16" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="722" y="230" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6d28d9">Visual Storyboard</text>
+  <text x="722" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Scene and script layout</text>
+  <line x1="836" y1="240" x2="884" y2="240" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="890" y="190" width="250" height="100" rx="16" fill="#8b5cf6"/>
+  <text x="1015" y="230" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Branching Narrative</text>
+  <text x="1015" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ede9fe">Interactive reader paths</text>
+
+  <rect x="150" y="350" width="270" height="140" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="176" y="386" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6d28d9" letter-spacing="1.2">CAPABILITY</text>
+  <text x="176" y="418" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">AI storyline generation</text>
+  <text x="176" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Turn research material into a story arc</text>
+  <text x="176" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Consistent tone and audience fit</text>
+
+  <rect x="450" y="350" width="270" height="140" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="476" y="386" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6d28d9" letter-spacing="1.2">CAPABILITY</text>
+  <text x="476" y="418" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">Visual scripts</text>
+  <text x="476" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Storyboards with AI-suggested scenes</text>
+  <text x="476" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Reusable shot and scene descriptions</text>
+
+  <rect x="750" y="350" width="270" height="140" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="776" y="386" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6d28d9" letter-spacing="1.2">CAPABILITY</text>
+  <text x="776" y="418" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0f172a">Interactive stories</text>
+  <text x="776" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Reader-driven branching paths</text>
+  <text x="776" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">End-to-end narrative experience</text>
+
+  <text x="60" y="558" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Sub-studio of AIGC Studio. Uses GLM and DeepSeek for narrative generation.</text>
+</svg>

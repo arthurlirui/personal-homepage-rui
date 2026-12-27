@@ -8,6 +8,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'mat-gaussian',
   category: 'paper',
+  kind: "paper",
+  abstract: "MAT-Gaussian represents the scanned object as a material-aware temporal Gaussian field. A shared canonical field and a deformation network predict time-dependent position, rotation, scale, and density, recovering continuous-time dynamic CT volumes from streaming projections with projection-domain losses only.",
+  abstractZh: "MAT-Gaussian 将扫描对象表示为材质感知的时序高斯场：共享规范场与形变网络预测随时间变化的位置、旋转、尺度与密度，仅用投影域损失即可从连续投影流中恢复任意时刻的动态 CT 体数据。",
+  keywords: ["Dynamic CT","Material-Aware Reconstruction","Temporal Gaussian Field","Continuous-Time Reconstruction","X-Ray Rendering"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2026-12',
   title: 'MAT-Gaussian: Continuous-Time Dynamic CT Reconstruction',
   titleZh: 'MAT-Gaussian：连续时间动态 CT 重建',

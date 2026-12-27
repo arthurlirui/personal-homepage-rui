@@ -4,6 +4,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'high-speed-vision',
   category: 'engineering',
+  kind: "research-project",
+  abstract: "An integrated platform for high-frame-rate and event-camera streams: synchronized multi-camera reading, 2D tracking, calibration, 3D localization, event vision, color restoration, iToF unwrapping, 4D Gaussian splatting, and THz joint communication and sensing.",
+  abstractZh: "面向高速相机与事件相机数据流的一体化研究平台：多相机同步读取、二维目标跟踪、标定与三维定位，并覆盖事件视觉、短曝光色彩增强、iToF 解包裹、4D 高斯泼溅与太赫兹通感验证。",
+  keywords: ["High-Speed Vision","Event-Based Vision","Multi-Camera Tracking","3D Localization","High-Speed Imaging"],
+  researchDirections: ["computational-imaging"],
   date: '2026-11',
   title: 'High-Speed Vision Platform',
   titleZh: '高速视觉感知与计算摄像平台',

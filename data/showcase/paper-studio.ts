@@ -7,6 +7,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'paper-studio',
   category: 'engineering',
+  kind: "startup",
+  abstract: "A multi-agent swarm that walks a research idea through systematic survey, literature collection, innovation refinement, style profiling, and a 7-gate writing pipeline to a submission-ready manuscript, backed by a web system with daily top-venue briefings and a searchable paper wiki.",
+  abstractZh: "多智能体集群把一个研究想法推进成可投稿的完整论文：系统性调研、论文收集、综述、创新凝练、风格画像到 7-Gate 写作流水线，并配套顶会论文每日简报与可检索论文知识库的 Web 系统。",
+  keywords: ["LLM Agents","Academic Writing","Retrieval-Augmented Generation","Multi-Agent Systems","Paper Knowledge Base"],
+  researchDirections: [],
   date: '2026-08',
   title: 'Paper Studio: Multi-Agent Paper Writing System',
   titleZh: 'Paper Studio · 论文编写智能体集群',
@@ -15,7 +20,17 @@ const showcase: Showcase = {
   taglineZh:
     '多智能体集群把一个研究想法推进成可投稿的完整论文：写作前系统性调研 → 论文收集 → 综述 → 创新凝练 → 风格画像 → 7-Gate 写作流水线。配套 Web 系统：顶会论文每日简报 + 可检索的论文知识库。',
   tags: ['LLM Agents', 'Academic Writing', 'RAG', 'FastAPI', 'Python'],
-  links: [],
+  cover: {
+    type: 'image',
+    src: '/uploads/showcase/paper-studio/cover.svg',
+    alt: 'Paper Studio seven-gate writing pipeline overview',
+    altZh: 'Paper Studio 七级写作流水线概览',
+    caption: 'Paper Studio: survey, collect, synthesize, innovate, style, and a gated writing pipeline.',
+    captionZh: 'Paper Studio：调研、收集、综述、创新凝练、风格画像与逐级写作流水线。',
+  },
+  links: [
+    { label: 'README', href: '/projects/paper-studio', icon: 'paper' },
+  ],
   sections: [
     {
       title: 'From Idea to Submission',

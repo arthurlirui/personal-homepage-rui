@@ -4,6 +4,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'point-ladder-tuning',
   category: 'paper',
+  kind: "paper",
+  abstract: "A parameter-efficient hierarchical adaptation framework for 3D point-cloud understanding: a construct-fuse-feedback ladder network builds multi-resolution features from raw points, local-global fusion aligns them with frozen backbone features, and dynamic prompts modulate every transformer layer.",
+  abstractZh: "面向三维点云理解的高效参数分层适配框架：构建-融合-反馈阶梯网络从原始点云构建多分辨率特征，局部-全局融合将其与冻结主干中间特征对齐，动态提示再调制每一层 transformer。",
+  keywords: ["Parameter-Efficient Fine-Tuning","3D Point Clouds","Hierarchical Adaptation","Dynamic Prompts","3D Understanding"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2026-12',
   title: 'Point Ladder Tuning',
   titleZh: 'Point Ladder Tuning（PLT）',

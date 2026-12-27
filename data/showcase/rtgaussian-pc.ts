@@ -4,6 +4,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'rtgaussian-pc',
   category: 'engineering',
+  kind: "research-project",
+  abstract: "A camera-array 3D reconstruction research platform built on 3D Gaussian Splatting, covering calibration, feed-forward reconstruction, an extensive point-cloud toolchain, and event-driven dynamic splatting.",
+  abstractZh: "基于 3D Gaussian Splatting 的相机阵列三维重建研究平台，覆盖相机阵列标定、前馈式重建、点云工具链以及事件相机驱动的动态高斯泼溅。",
+  keywords: ["3D Gaussian Splatting","Camera Array","Event-Driven Reconstruction","Point Cloud Processing","Real-Time Rendering"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2026-11',
   title: 'RTGaussianPC: Real-Time Gaussian Point Cloud',
   titleZh: 'RTGaussianPC · 实时高斯点云重建',

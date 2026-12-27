@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'IEEE International Conference on Image Processing (ICIP)',
   venueShort: 'ICIP 2025',
   year: 2025,
+  showcaseSlug: 'cwc-dnerf',
   type: 'conference',
   featured: true,
   ccf: 'C',

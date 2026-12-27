@@ -6,6 +6,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'neat-paper',
   category: 'paper',
+  kind: "paper",
+  abstract: "NeAT (Neural Adaptive Tomography) is the first adaptive, hierarchical neural rendering pipeline for tomographic reconstruction. It combines neural features with an adaptive sparse octree and a differentiable X-ray image formation model, reconstructing a full 3D cone-beam volume in about 45 minutes while outperforming optimization-based tomography solvers.",
+  abstractZh: "NeAT（神经自适应层析）是面向层析重建的首个自适应、层次化神经渲染管线。它将神经特征与自适应稀疏八叉树及可微 X 射线成像模型相结合，在约 45 分钟内完成整块三维锥束重建，重建质量优于基于优化的层析求解器。",
+  keywords: ["Neural Adaptive Tomography","Differentiable Volume Rendering","Sparse Octree","Self-Calibration","CT Reconstruction"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2022-07',
   title: 'NeAT: Neural Adaptive Tomography',
   titleZh: 'NeAT：神经自适应层析成像',

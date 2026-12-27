@@ -6,6 +6,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'camera-systems',
   category: 'paper',
+  kind: "research-project",
+  abstract: "Three technical reports spanning the capture, layout, and planning stages of camera systems for 3D reconstruction: calibration-driven photon filling for global-shutter high-speed cameras, quality-aware camera array design, and submodular camera trajectory optimization.",
+  abstractZh: "围绕面向三维重建的相机系统，汇总采集、布局与规划三个阶段的三篇技术报告：全局快门高速相机的标定驱动光子补全、质量感知相机阵列设计，以及次模相机轨迹优化。",
+  keywords: ["Computational Imaging","High-Speed Imaging","Camera Array Design","View Planning","3D Reconstruction"],
+  researchDirections: ["computational-imaging","inside-out-reconstruction"],
   date: '2026-12',
   title: 'Camera Systems for 3D Reconstruction',
   titleZh: '面向三维重建的相机系统',
@@ -29,16 +34,12 @@ const showcase: Showcase = {
     captionZh: '相机阵列设计：初始采集布局、视角规划与最终重建。',
   },
   links: [
-    { label: 'Photon Filling Report · PDF', href: '/uploads/papers/photon-filling.pdf', icon: 'pdf' },
-    { label: 'Camera Array Report · PDF', href: '/uploads/papers/camera-array-design.pdf', icon: 'pdf' },
-    { label: 'Trajectory Planning Report · PDF', href: '/uploads/papers/camera-trajectory-optimization.pdf', icon: 'pdf' },
-    { label: 'GitHub: high-speed-vision', href: 'https://github.com/arthurlirui/high-speed-vision', icon: 'github' },
-    { label: 'GitHub: camera-array-design', href: 'https://github.com/arthurlirui/camera-array-design', icon: 'github' },
-    {
-      label: 'GitHub: camera-trajectory-optimization',
-      href: 'https://github.com/arthurlirui/camera-trajectory-optimization',
-      icon: 'github',
-    },
+    { label: 'Report 1: High-Speed Camera', href: '/showcase/photon-filling', icon: 'paper' },
+    { label: 'Report 2: Camera Array Design', href: '/showcase/camera-array-design', icon: 'paper' },
+    { label: 'Report 3: Trajectory Planning', href: '/showcase/submodular-view-planning', icon: 'paper' },
+    { label: 'Photon Filling · PDF', href: '/uploads/papers/photon-filling.pdf', icon: 'pdf' },
+    { label: 'Camera Array · PDF', href: '/uploads/papers/camera-array-design.pdf', icon: 'pdf' },
+    { label: 'Trajectory Planning · PDF', href: '/uploads/papers/camera-trajectory-optimization.pdf', icon: 'pdf' },
   ],
   sections: [
     {

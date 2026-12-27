@@ -10,6 +10,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'geometry-adaptive-polyhedron',
   category: 'paper',
+  kind: "paper",
+  abstract: "Uses deformable 3D convex polyhedral primitives parameterized by bounding planes and density fields, with a fast CUDA differentiable rasterizer that simulates X-ray projections through unordered convex density accumulation rather than alpha blending. The representation improves sparse-view and degraded-measurement tomographic reconstruction.",
+  abstractZh: "采用由包围平面与密度场参数化的可形变三维凸多面体基元，并设计快速 CUDA 可微光栅器，以无序凸密度累积而非 alpha 混合模拟 X 射线投影，在稀疏与退化测量下提升 CT 重建质量与结构保真度。",
+  keywords: ["Sparse-View CT","Convex Polyhedral Primitives","Differentiable Rasterization","X-Ray Rendering","3D Reconstruction"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2026-07',
   title: 'Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction',
   titleZh: '几何自适应三维凸多面体断层重建',
@@ -18,6 +23,14 @@ const showcase: Showcase = {
   taglineZh:
     '以可形变的辐射凸多面体重建 CT 体数据：形状随物体结构自适应，刻画高斯难以表达的锐利边界与尖刺结构；配套贴合 X-ray 物理成像的快速可微分光栅器。ICME 2026。',
   tags: ['Sparse-View CT', 'Convex Polyhedra', 'Differentiable Rendering', 'X-ray Rendering', 'ICME 2026'],
+  cover: {
+    type: 'image',
+    src: '/uploads/teasers/geometry-adaptive-polyhedron.gif',
+    alt: 'Geometry-adaptive convex polyhedra for sparse-view CT reconstruction',
+    altZh: '几何自适应凸多面体稀疏视角 CT 重建',
+    caption: 'Geometry-adaptive convex polyhedra reconstruct sharp boundaries in sparse-view CT.',
+    captionZh: '几何自适应凸多面体在稀疏视角 CT 中重建锐利边界。',
+  },
   links: [
     { label: 'Paper', href: '/publications/geometry-adaptive-polyhedron', icon: 'paper' },
     { label: 'PDF', href: '/uploads/papers/geometry-adaptive-polyhedron.pdf', icon: 'pdf' },

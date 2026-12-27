@@ -6,6 +6,9 @@
 
 export type ShowcaseCategory = 'engineering' | 'opensource' | 'paper'
 
+// 项目实体类型：全站统一项目页用 kind 区分论文、技术报告、初创项目与研究项目。
+export type ShowcaseKind = 'paper' | 'technical-report' | 'startup' | 'research-project'
+
 // 媒体素材：图片或视频，均为可选的双语 alt / caption。
 //   图片:  src 为站内路径，如 '/uploads/showcase/foo.png'
 //   视频:  由 provider 决定渲染方式（默认 'local'）
@@ -80,11 +83,16 @@ export interface ShowcaseLink {
 export interface Showcase {
   id: string
   category: ShowcaseCategory
+  kind?: ShowcaseKind // 项目实体类型，用于统一项目卡片与研究专题展示
   date: string // 'YYYY-MM'，用于排序与展示
   title: string
   titleZh: string
   tagline: string
   taglineZh: string
+  abstract?: string // 项目摘要（详情页与卡片展示）
+  abstractZh?: string
+  keywords?: string[] // 项目关键词（学术/技术标签）
+  researchDirections?: string[] // 所属研究方向（ResearchTopic.id，可多个）
   tags?: string[]
   cover?: ShowcaseMedia // Hero 下方的封面大图或视频
   links?: ShowcaseLink[]

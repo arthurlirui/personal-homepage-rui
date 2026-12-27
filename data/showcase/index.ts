@@ -8,6 +8,7 @@
 export type {
   Showcase,
   ShowcaseCategory,
+  ShowcaseKind,
   ShowcaseMedia,
   ShowcaseMetric,
   ShowcaseBlock,
@@ -19,6 +20,8 @@ export type {
 export { showcaseThemes } from './types'
 
 import cameraSystems from './camera-systems'
+import photonFilling from './photon-filling'
+import cameraArrayDesign from './camera-array-design'
 import highSpeedVision from './high-speed-vision'
 import rtgaussianPc from './rtgaussian-pc'
 import submodularViewPlanning from './submodular-view-planning'
@@ -32,12 +35,17 @@ import polyhedronCt from './geometry-adaptive-polyhedron'
 import pointLadderTuning from './point-ladder-tuning'
 import uavTracking from './uav-tracking'
 import dynamicGs from './dynamic-gs'
+import { derivedPaperShowcases } from './derived-papers'
+import { derivedStartupShowcases } from './derived-startups'
+import { derivedResearchProjectShowcases } from './derived-projects'
 
 import type { Showcase } from './types'
 
 // 按日期降序排列
 export const allShowcases: Showcase[] = [
   cameraSystems,
+  photonFilling,
+  cameraArrayDesign,
   highSpeedVision,
   rtgaussianPc,
   submodularViewPlanning,
@@ -51,4 +59,13 @@ export const allShowcases: Showcase[] = [
   pointLadderTuning,
   uavTracking,
   dynamicGs,
+  ...derivedPaperShowcases,
+  ...derivedStartupShowcases,
+  ...derivedResearchProjectShowcases,
 ].sort((a, b) => b.date.localeCompare(a.date))
+
+export const showcaseById = (id: string): Showcase | undefined =>
+  allShowcases.find((s) => s.id === id)
+
+export const showcasesByTopic = (topicId: string): Showcase[] =>
+  allShowcases.filter((s) => s.researchDirections?.includes(topicId))

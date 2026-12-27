@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'Symposium on Vision, Modeling, and Visualization (VMV)',
   venueShort: 'VMV 2022',
   year: 2022,
+  showcaseSlug: 'neural-adaptive-scene-tracing',
   type: 'conference',
   featured: true,
   ccf: 'C',

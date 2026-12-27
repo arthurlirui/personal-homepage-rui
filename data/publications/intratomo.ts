@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'International Conference on Computer Vision (ICCV)',
   venueShort: 'ICCV 2021',
   year: 2021,
+  showcaseSlug: 'intratomo',
   type: 'conference',
   featured: true,
   ccf: 'A',

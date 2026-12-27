@@ -110,6 +110,7 @@ export const projects: Project[] = [
       'Adaptive sampling: uniform, importance, random, selective (loss/density-guided)',
       'Supports COLMAP, 7-Scenes, ScanNet, FalconViz UAV datasets',
     ],
+    detailUrl: '/showcase/neural-3d-reconstruction',
   },
   {
     id: 'reflection-separation',
@@ -121,6 +122,7 @@ export const projects: Project[] = [
     // ECCV 2020（2020-08）发表；此前误用 2016-04 占位日期
     date: '2020-08',
     featured: true,
+    detailUrl: '/showcase/reflection-separation',
   },
   {
     id: 'light-field-segmentation',
@@ -132,6 +134,7 @@ export const projects: Project[] = [
     // SIGGRAPH Asia 2019（2019-11）发表；此前误用 2016-04 占位日期
     date: '2019-11',
     featured: true,
+    detailUrl: '/showcase/light-field-segmentation',
   },
   {
     id: 'uav-tracking',
@@ -143,6 +146,7 @@ export const projects: Project[] = [
     date: '2016-04',
     featured: true,
     externalUrl: 'https://youtu.be/akBddFrw6Nk',
+    detailUrl: '/showcase/uav-tracking',
   },
   {
     id: 'cluster-sensing-superpixel',
@@ -153,6 +157,7 @@ export const projects: Project[] = [
     tags: ['Computer Vision', 'Segmentation', 'Grouping'],
     date: '2016-04',
     featured: true,
+    detailUrl: '/showcase/cluster-sensing-superpixel',
   },
   {
     id: 'xgboost-geo',
@@ -164,5 +169,6 @@ export const projects: Project[] = [
     date: '2021-09',
     featured: true,
     externalUrl: 'https://github.com/arthurlirui/KAUST-Nvidia-Geo',
+    detailUrl: '/showcase/xgboost-geo',
   },
 ]

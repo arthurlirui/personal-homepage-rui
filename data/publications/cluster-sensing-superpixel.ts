@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'CVPR Workshop',
   venueShort: 'CVPRW 2016',
   year: 2016,
+  showcaseSlug: 'cluster-sensing-superpixel',
   type: 'conference',
   featured: true,
   abstract:

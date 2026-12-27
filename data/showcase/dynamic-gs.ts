@@ -23,6 +23,11 @@ export const dynamicGsDemos: ShowcaseMedia[] = [
 const showcase: Showcase = {
   id: 'dynamic-gs',
   category: 'engineering',
+  kind: "research-project",
+  abstract: "Real-time dynamic 3D reconstruction from real multi-camera captures, built on 3D Gaussian Splatting. The Gaussian representation updates on the fly so the reconstructed scene follows motion as it happens, without per-frame optimization from scratch.",
+  abstractZh: "基于 3D Gaussian Splatting 的真实多相机采集实时动态三维重建：高斯表示在线更新，使重建场景实时跟随运动，无需逐帧从零优化。",
+  keywords: ["Dynamic Scene Reconstruction","3D Gaussian Splatting","Real-Time Rendering","Multi-Camera Capture","CUDA"],
+  researchDirections: ["inside-out-reconstruction","world-simulation"],
   date: '2026-12',
   title: 'Real-Time Dynamic 3D Reconstruction',
   titleZh: '实时动态三维重建',

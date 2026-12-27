@@ -4,9 +4,14 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'submodular-view-planning',
   category: 'paper',
+  kind: "technical-report",
+  abstract: "Active 3D reconstruction requires a moving camera to select trajectories that jointly maximize scene coverage and reconstruction fidelity while minimizing travel distance. This report presents a submodular trajectory planning framework: sample kinematically feasible motion primitives, assemble them into a library of executable 3D roaming trajectories, and greedily maximize a submodular coverage-and-confidence objective with a 1 - 1/e approximation guarantee.",
+  abstractZh: "主动三维重建要求移动相机在最小化行进距离的同时，联合最大化场景覆盖与重建保真度。本报告提出次模轨迹规划框架：采样运动学可行的运动基元，组装为可执行的三维漫游轨迹库，并通过贪心最大化次模覆盖与置信度目标选出近似最优轨迹，具有 1 - 1/e 近似保证。",
+  keywords: ["Camera Trajectory Optimization","Submodular Maximization","Active View Planning","Reconstruction Confidence","Multi-UAV Planning"],
+  researchDirections: ["computational-imaging","inside-out-reconstruction","robotics"],
   date: '2026-11',
-  title: 'Submodular View Planning for Camera Trajectory Optimization',
-  titleZh: '次模视角规划：相机轨迹优化',
+  title: 'Submodular View Planning for Active Camera Trajectory Optimization',
+  titleZh: '主动相机轨迹优化的次模视角规划',
   tagline: 'Planning camera trajectories that maximize coverage and reconstruction quality under movement or energy budgets, with (1−1/e) greedy guarantees.',
   taglineZh: '在运动或能量预算下最大化覆盖与重建质量的相机轨迹规划，具备 (1−1/e) 贪心近似保证。',
   tags: ['CVPR 2027', 'IROS 2027', 'Submodular', '3DGS', 'View Planning'],
@@ -28,6 +33,11 @@ const showcase: Showcase = {
       label: 'GitHub',
       href: 'https://github.com/arthurlirui/camera-trajectory-optimization',
       icon: 'github',
+    },
+    {
+      label: 'Camera Systems Collection',
+      href: '/showcase/camera-systems',
+      icon: 'paper',
     },
   ],
   sections: [

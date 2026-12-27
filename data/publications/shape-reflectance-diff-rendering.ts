@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'arXiv:2110.12975',
   venueShort: 'Preprint 2022',
   year: 2022,
+  showcaseSlug: 'shape-reflectance-diff-rendering',
   type: 'preprint',
   featured: true,
   doi: 'https://arxiv.org/abs/2110.12975',

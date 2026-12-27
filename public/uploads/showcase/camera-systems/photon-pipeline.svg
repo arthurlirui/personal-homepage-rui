@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="100%" stop-color="#fffbeb"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="1100" cy="90" r="160" fill="#fef3c7" opacity="0.7"/>
+  <circle cx="90" cy="540" r="140" fill="#e0f2fe" opacity="0.7"/>
+  <text x="60" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#78350f">Calibration-Driven Photon Filling for Global-Shutter High-Speed Cameras</text>
+  <text x="60" y="94" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Position-dependent calibration inversion, radiometric temporal fusion, and prior refinement</text>
+
+  <rect x="48" y="150" width="324" height="270" rx="18" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="72" y="190" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309" letter-spacing="1.2">LAYER 1</text>
+  <text x="72" y="222" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#78350f">Physical Inversion</text>
+  <text x="72" y="258" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Flat-field response</text>
+  <text x="72" y="286" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Dark-frame non-uniformity</text>
+  <text x="72" y="314" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Color correction matrix</text>
+  <text x="72" y="342" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Camera response function</text>
+  <rect x="72" y="366" width="228" height="32" rx="16" fill="#fef3c7"/>
+  <text x="88" y="387" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#92400e">deterministic per-pixel inverse</text>
+
+  <line x1="378" y1="285" x2="432" y2="285" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="438" y="150" width="324" height="270" rx="18" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="462" y="190" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">LAYER 2</text>
+  <text x="462" y="222" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#0c4a6e">Temporal Recovery</text>
+  <text x="462" y="258" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Optical-flow trajectory alignment</text>
+  <text x="462" y="286" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Linear radiance domain fusion</text>
+  <text x="462" y="314" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Multi-frame photon accumulation</text>
+  <text x="462" y="342" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Motion mask for moving regions</text>
+  <rect x="462" y="366" width="228" height="32" rx="16" fill="#e0f2fe"/>
+  <text x="478" y="387" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#075985">recover time-dispersed photons</text>
+
+  <line x1="768" y1="285" x2="822" y2="285" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="828" y="150" width="324" height="270" rx="18" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="852" y="190" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6d28d9" letter-spacing="1.2">LAYER 3</text>
+  <text x="852" y="222" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#4c1d95">Prior Refinement</text>
+  <text x="852" y="258" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Lightweight Retinex prior</text>
+  <text x="852" y="286" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Residual architectural deficit</text>
+  <text x="852" y="314" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Dark-region stabilization</text>
+  <rect x="852" y="366" width="228" height="32" rx="16" fill="#ede9fe"/>
+  <text x="868" y="387" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b21b6">refine uncalibratable residual</text>
+
+  <text x="60" y="476" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#64748b">Input: short-exposure raw frame  ->  calibrated radiance  ->  fused photon stream  ->  refined output</text>
+  <text x="60" y="558" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Technical report figure. Evaluated on BVI-Lowlight, LOL, and SID.</text>
+</svg>

@@ -4,6 +4,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'ai-for-education',
   category: 'opensource',
+  kind: "startup",
+  abstract: "AI for Education is a research-driven initiative building process-oriented AI coaching systems for skill education. It analyzes the learner process (hand dynamics, gesture, rhythm) and closes a feedback loop from expert technique representation to learner deviation diagnosis and actionable corrective feedback, with GestureCoach for painting as its first application.",
+  abstractZh: "AI for Education 是一个面向技能教育、以研究为导向的过程式 AI 教练系统计划。它分析学习者创作过程中的手部动力学、手势与节奏，并闭环完成从专家技法表征到学习者偏差诊断与可执行纠错反馈，首个落地项目为面向绘画的 GestureCoach。",
+  keywords: ["AI for Education","Process-Oriented Assessment","Gesture Recognition","Multimodal Learning","EdTech"],
+  researchDirections: [],
   date: '2026-11',
   title: 'AIforEducation',
   titleZh: 'AIforEducation · 教育 AI 生成工具集',

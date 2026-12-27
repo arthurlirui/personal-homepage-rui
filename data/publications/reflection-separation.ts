@@ -9,6 +9,7 @@ const pub: Publication = {
   venue: 'European Conference on Computer Vision (ECCV)',
   venueShort: 'ECCV 2020',
   year: 2020,
+  showcaseSlug: 'reflection-separation',
   type: 'conference',
   featured: true,
   ccf: 'B',

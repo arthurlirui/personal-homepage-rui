@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="1070" cy="110" r="160" fill="#dbeafe" opacity="0.7"/>
+  <text x="60" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#0f172a">Neural 3D Reconstruction and Rendering</text>
+  <text x="60" y="98" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Differentiable rendering toolkit for photorealistic reconstruction and novel view synthesis</text>
+
+  <g fill="#0284c7">
+    <polygon points="90,260 140,230 190,260 140,290"/>
+    <polygon points="90,360 140,330 190,360 140,390"/>
+    <polygon points="190,310 240,280 290,310 240,340"/>
+  </g>
+  <text x="90" y="438" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#0369a1">Multi-view capture</text>
+  <line x1="300" y1="310" x2="390" y2="310" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="408" y="178" width="330" height="264" rx="18" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="432" y="218" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">DIFFERENTIABLE ENGINE</text>
+  <text x="432" y="252" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#0f172a">Scene representation</text>
+  <text x="432" y="288" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">High-resolution depth rendering</text>
+  <text x="432" y="316" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Adaptive importance sampling</text>
+  <text x="432" y="344" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Multi-GPU training and rendering</text>
+  <text x="432" y="372" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Photorealistic scene optimization</text>
+  <rect x="432" y="392" width="230" height="30" rx="15" fill="#e0f2fe"/>
+  <text x="448" y="412" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#075985">neural + differentiable priors</text>
+
+  <line x1="752" y1="310" x2="842" y2="310" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="858" y="198" width="282" height="224" rx="18" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="882" y="236" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.2">OUTPUTS</text>
+  <text x="882" y="270" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#0f172a">Scene understanding</text>
+  <text x="882" y="306" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Novel view synthesis</text>
+  <text x="882" y="334" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Urban-scale reconstruction</text>
+  <text x="882" y="362" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">3D intrinsic decomposition</text>
+  <text x="882" y="390" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569">Scene editing</text>
+
+  <text x="60" y="530" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#64748b">Datasets: COLMAP, 7-Scenes, ScanNet, FalconViz UAV scenes.</text>
+  <text x="60" y="558" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Conceptual overview of the neural and differentiable rendering toolkit.</text>
+</svg>

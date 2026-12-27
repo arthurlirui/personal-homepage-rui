@@ -7,6 +7,11 @@ import type { Showcase } from './types'
 const showcase: Showcase = {
   id: 'ct-tomography',
   category: 'paper',
+  kind: "research-project",
+  abstract: "A research collection on ill-posed computed tomography: material-aware temporal Gaussians for continuous-time dynamic CT (AAAI 2027) and geometry-adaptive convex polyhedra for sparse-view CT (ICME 2026), with a broader line covering IntraTomo, NeAT, and cryo-electron tomography.",
+  abstractZh: "面向病态计算机断层扫描的研究合集：材质感知时序高斯场攻克连续时间动态 CT（AAAI 2027），几何自适应凸多面体攻克稀疏视角 CT（ICME 2026），并串联 IntraTomo、NeAT 与冷冻电子层析等系列工作。",
+  keywords: ["Tomographic Reconstruction","Dynamic CT","Sparse-View CT","Gaussian Splatting","Differentiable Rendering"],
+  researchDirections: ["inside-out-reconstruction","computational-imaging"],
   date: '2026-12',
   title: 'CT Tomography Reconstruction',
   titleZh: 'CT 断层扫描重建',
