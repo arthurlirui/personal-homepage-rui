@@ -117,7 +117,7 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
               {t.researchTopic.relatedProjects}
             </h2>
             <div className="mt-2.5 h-0.5 w-12 bg-accent rounded-full" />
-            <ProjectShowcaseGrid items={relatedProjects} className="mt-6" />
+            <ProjectShowcaseGrid items={relatedProjects} columns={4} className="mt-6" />
           </div>
         )}
 

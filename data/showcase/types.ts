@@ -84,6 +84,7 @@ export interface Showcase {
   id: string
   category: ShowcaseCategory
   kind?: ShowcaseKind // 项目实体类型，用于统一项目卡片与研究专题展示
+  hidden?: boolean // 暂时隐藏：不进入列表/专题/sitemap，详情页返回 404，站内指向它的链接按钮自动隐藏
   date: string // 'YYYY-MM'，用于排序与展示
   title: string
   titleZh: string

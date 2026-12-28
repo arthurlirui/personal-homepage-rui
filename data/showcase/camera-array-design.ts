@@ -3,6 +3,7 @@ import type { Showcase } from './types'
 // 【技术报告】Quality-Aware Camera Array Design via Entropy-Rate Submodular Maximization
 const showcase: Showcase = {
   id: 'camera-array-design',
+  hidden: true, // 暂时不可见；恢复可见时删除此行
   category: 'paper',
   kind: 'technical-report',
   date: '2026-12',

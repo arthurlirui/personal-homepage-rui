@@ -14,13 +14,14 @@ import { getStartupIcon } from '@/components/ui/startupIcons'
 export default function ProjectsPageClient() {
   const { lang } = useLang()
   const t = ui(lang)
-  const sorted = [...projects].sort((a, b) => b.date.localeCompare(a.date))
+  const visibleProjects = projects.filter((p) => !p.hidden)
+  const sorted = [...visibleProjects].sort((a, b) => b.date.localeCompare(a.date))
   const topLevel = startups.filter((s) => !s.parentId)
 
   return (
     <div className="section-container">
       {/* Research Projects */}
-      <SectionTitle subtitle={t.projectsPage.subtitle(projects.length)}>
+      <SectionTitle subtitle={t.projectsPage.subtitle(visibleProjects.length)}>
         {t.projectsPage.title}
       </SectionTitle>
 

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
-import { showcaseThemes } from '@/data/showcase'
+import { showcaseThemes, isHiddenShowcaseHref } from '@/data/showcase'
 import type { Showcase, ShowcaseBlock, ShowcaseCategory, ShowcaseLink } from '@/data/showcase'
 import { researchTopics } from '@/data/research'
 import ScrollReveal from '@/components/layout/ScrollReveal'
@@ -50,6 +50,7 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
   const directionTopics = (showcase.researchDirections ?? [])
     .map((id) => researchTopics.find((topic) => topic.id === id))
     .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
+  const visibleLinks = (showcase.links ?? []).filter((l) => !isHiddenShowcaseHref(l.href))
 
   // 按类型渲染章节内容块
   const renderBlock = (block: ShowcaseBlock, key: number) => {
@@ -198,9 +199,9 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
             </div>
           )}
 
-          {showcase.links && showcase.links.length > 0 && (
+          {visibleLinks.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-3">
-              {showcase.links.map((l) => {
+              {visibleLinks.map((l) => {
                 const external = l.href.startsWith('http')
                 const content = (
                   <>

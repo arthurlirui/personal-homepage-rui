@@ -5,6 +5,7 @@ import type { Showcase } from './types'
 // PDF 原文存于 public/uploads/papers/，配图存于 public/uploads/showcase/camera-systems/。
 const showcase: Showcase = {
   id: 'camera-systems',
+  hidden: true, // 暂时不可见；恢复可见时删除此行
   category: 'paper',
   kind: "research-project",
   abstract: "Three technical reports spanning the capture, layout, and planning stages of camera systems for 3D reconstruction: calibration-driven photon filling for global-shutter high-speed cameras, quality-aware camera array design, and submodular camera trajectory optimization.",

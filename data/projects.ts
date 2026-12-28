@@ -11,6 +11,7 @@ export interface Project {
   tags: string[]
   date: string
   featured: boolean
+  hidden?: boolean // 暂时隐藏项目卡片（与 Showcase hidden 同步）
   externalUrl?: string
   image?: string
   highlights?: string[]
@@ -93,6 +94,7 @@ export const projects: Project[] = [
     ],
     date: '2026-12',
     featured: true,
+    hidden: true, // 暂时不可见；恢复可见时删除此行
     detailUrl: '/showcase/camera-systems',
   },
   {

@@ -41,8 +41,8 @@ import { derivedResearchProjectShowcases } from './derived-projects'
 
 import type { Showcase } from './types'
 
-// 按日期降序排列
-export const allShowcases: Showcase[] = [
+// 按日期降序排列（包含 hidden 条目，供隐藏链接识别使用）
+const showcaseEntries: Showcase[] = [
   cameraSystems,
   photonFilling,
   cameraArrayDesign,
@@ -64,8 +64,18 @@ export const allShowcases: Showcase[] = [
   ...derivedResearchProjectShowcases,
 ].sort((a, b) => b.date.localeCompare(a.date))
 
+// 对外可见集合：列表、专题 Related Projects、sitemap、详情页路由均只使用这一份
+export const allShowcases: Showcase[] = showcaseEntries.filter((s) => !s.hidden)
+
 export const showcaseById = (id: string): Showcase | undefined =>
   allShowcases.find((s) => s.id === id)
 
 export const showcasesByTopic = (topicId: string): Showcase[] =>
   allShowcases.filter((s) => s.researchDirections?.includes(topicId))
+
+// 判断 href 是否指向当前被隐藏的 Showcase 详情页（隐藏其站内的跳转按钮）
+export const isHiddenShowcaseHref = (href: string): boolean => {
+  const match = href.match(/^\/showcase\/([^/?#]+)/)
+  if (!match) return false
+  return showcaseEntries.some((s) => s.id === match[1] && s.hidden)
+}
