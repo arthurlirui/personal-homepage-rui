@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useLang, pick, type Lang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import ScrollReveal from '@/components/layout/ScrollReveal'
+import PlantModelMatrix from '@/components/research/PlantModelMatrix'
 import type { ShowcaseMedia } from '@/data/showcase/types'
 import type { WorldSimulationVision, VisionIconKey } from '@/data/worldSimulationVision'
 import {
@@ -259,6 +260,8 @@ export default function WorldSimulationVisionContent({
 
                 <VisionMediaCard media={sd.media} lang={lang} />
               </div>
+
+              {sd.id === 'plants-animals' && <PlantModelMatrix />}
             </ScrollReveal>
           </article>
         )
