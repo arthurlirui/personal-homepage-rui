@@ -11,16 +11,22 @@ import TiltCard from '@/components/ui/TiltCard'
 import { ArrowRight, ExternalLink, Globe } from 'lucide-react'
 
 // Flagship venues featured in the "Selected Papers" section, ordered newest-first.
-// 展示数量 7 篇：恰好覆盖全部主会议论文（再往后是 CVPRW 2016 workshop 论文）。
 const FLAGSHIP_VENUES = ['AAAI', 'ECCV', 'ICME', 'SIGGRAPH', 'SIGGRAPH Asia', 'ICCV']
+// 额外指定展示的精选论文（非主会议白名单）。
+const EXTRA_SELECTED_IDS = ['uav-tracking']
 
 export default function PaperHighlights() {
   const { lang } = useLang()
   const t = ui(lang)
+  // 展示数量 8 篇：7 篇主会议论文 + uav-tracking，宽桌面四列正好两行。
   const featured = publications
-    .filter((p) => FLAGSHIP_VENUES.some((v) => p.venueShort.includes(v)))
+    .filter(
+      (p) =>
+        FLAGSHIP_VENUES.some((v) => p.venueShort.includes(v)) ||
+        EXTRA_SELECTED_IDS.includes(p.id)
+    )
     .sort((a, b) => b.year - a.year)
-    .slice(0, 7)
+    .slice(0, 8)
 
   return (
     <section className="section-container section-compact max-w-6xl bg-surface-muted/50">
