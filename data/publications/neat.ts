@@ -31,7 +31,8 @@ const pub: Publication = {
   ],
   doi: '10.1145/3528223.3530121',
   pdf: '/uploads/papers/neat.pdf',
-  teaser: '/uploads/teasers/neat2.png',
+  // 动态 teaser：截自 ACM DL 论文 presentation 视频（0:00-0:04 旋转甜椒三维重建，ping-pong 循环）。
+  teaser: '/uploads/teasers/neat.gif',
   code: 'https://github.com/darglein/NeAT',
   showcaseSlug: 'neat-paper',
   blogId: 'neat-neural-adaptive-tomography', // 博文：/blog/neat-neural-adaptive-tomography

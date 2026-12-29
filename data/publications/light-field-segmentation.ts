@@ -75,7 +75,8 @@ const pub: Publication = {
   ],
   pdf: '/uploads/papers/light-field-segmentation.pdf',
   blogId: 'light-field-entropy-rate-segmentation', // 博文：/blog/light-field-entropy-rate-segmentation
-  teaser: '/uploads/teasers/ER-SA2019.png',
+  // 动态 teaser：截自 ACM DL 论文 presentation 视频（Light Field Sway 片段，ping-pong 循环）。
+  teaser: '/uploads/teasers/light-field-segmentation.gif',
   bibtex: `@article{Li2019LightFieldSegmentation,
   author    = {Li, Rui and Heidrich, Wolfgang},
   title     = {Hierarchical and View-invariant Light Field Segmentation by Maximizing Entropy Rate on {4D} Ray Graphs},
