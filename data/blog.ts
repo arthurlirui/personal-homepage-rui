@@ -7,6 +7,7 @@
 
 import type { ShowcaseSection } from './showcase'
 import { quantTradingPosts } from './blogQuantTrading'
+import { jepaPosts } from './blogJepa'
 
 export interface BlogLink {
   href: string
@@ -19,6 +20,7 @@ export type BlogCategoryId =
   | 'physical-simulation'
   | 'digital-twin'
   | 'imaging'
+  | 'jepa'
   | 'game'
   | 'ai-for-art'
   | 'ai-tools'
@@ -32,7 +34,7 @@ export interface BlogCategory {
   descriptionZh: string
 }
 
-export type BlogSeriesIcon = 'globe' | 'book' | 'wrench' | 'sparkles' | 'scan' | 'trading'
+export type BlogSeriesIcon = 'globe' | 'book' | 'wrench' | 'sparkles' | 'scan' | 'trading' | 'brain'
 
 export interface BlogSeries {
   id: string
@@ -77,6 +79,13 @@ export const blogCategories: BlogCategory[] = [
     descriptionZh: '计算成像、层析重建与神经渲染逆问题。',
   },
   {
+    id: 'jepa',
+    label: 'JEPA',
+    labelZh: 'JEPA',
+    description: 'Joint-Embedding Predictive Architectures, latent world models and the open-source ecosystem around them.',
+    descriptionZh: '联合嵌入预测架构、隐空间世界模型，以及围绕它们的开源生态。',
+  },
+  {
     id: 'game',
     label: 'Game',
     labelZh: '游戏',
@@ -108,6 +117,18 @@ export const blogCategories: BlogCategory[] = [
 
 // 专题系列 — 把多篇博文串成长期连载的主线，列表页以大卡片栏目呈现。
 export const blogSeries: BlogSeries[] = [
+  {
+    id: 'jepa-notes',
+    title: 'JEPA Research Notes',
+    titleZh: 'JEPA 研究手记',
+    tagline:
+      'From masked latent prediction to open-source world models: a running field guide to the JEPA family and the repositories worth running today.',
+    taglineZh: '从掩码隐空间预测到开源世界模型：持续梳理 JEPA 家族与当下值得跑起来的开源仓库。',
+    cover: '/uploads/blog/jepa/ebjepa-architecture.jpg',
+    icon: 'brain',
+    postIds: ['jepa-introduction-landscape'],
+    status: 'active',
+  },
   {
     id: 'quant-trading-system',
     title: 'Inside the Trading Machine',
@@ -234,6 +255,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...jepaPosts,
   ...quantTradingPosts,
   {
     id: 'anydoc-converter',

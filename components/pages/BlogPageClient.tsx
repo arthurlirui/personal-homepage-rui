@@ -18,6 +18,7 @@ import {
   ArrowRight,
   Bot,
   BookOpen,
+  BrainCircuit,
   Boxes,
   Camera,
   CandlestickChart,
@@ -40,6 +41,7 @@ const categoryIcons: Record<BlogCategoryId, LucideIcon> = {
   'physical-simulation': Waves,
   'digital-twin': Boxes,
   imaging: Camera,
+  jepa: BrainCircuit,
   game: Gamepad2,
   'ai-for-art': Palette,
   'ai-tools': Wrench,
@@ -52,6 +54,7 @@ const categoryStyles: Record<BlogCategoryId, { dot: string; icon: string; chip: 
   'physical-simulation': { dot: 'bg-cyan-500', icon: 'text-cyan-600', chip: 'bg-cyan-50 text-cyan-700' },
   'digital-twin': { dot: 'bg-violet-500', icon: 'text-violet-600', chip: 'bg-violet-50 text-violet-700' },
   imaging: { dot: 'bg-amber-500', icon: 'text-amber-600', chip: 'bg-amber-50 text-amber-700' },
+  jepa: { dot: 'bg-purple-500', icon: 'text-purple-600', chip: 'bg-purple-50 text-purple-700' },
   game: { dot: 'bg-rose-500', icon: 'text-rose-600', chip: 'bg-rose-50 text-rose-700' },
   'ai-for-art': { dot: 'bg-fuchsia-500', icon: 'text-fuchsia-600', chip: 'bg-fuchsia-50 text-fuchsia-700' },
   'ai-tools': { dot: 'bg-emerald-500', icon: 'text-emerald-600', chip: 'bg-emerald-50 text-emerald-700' },
@@ -65,6 +68,7 @@ const seriesIcons: Record<BlogSeriesIcon, LucideIcon> = {
   sparkles: Sparkles,
   scan: Scan,
   trading: CandlestickChart,
+  brain: BrainCircuit,
 }
 
 export default function BlogPageClient() {
@@ -132,6 +136,7 @@ export default function BlogPageClient() {
       'physical-simulation': 0,
       'digital-twin': 0,
       imaging: 0,
+      jepa: 0,
       game: 0,
       'ai-for-art': 0,
       'ai-tools': 0,

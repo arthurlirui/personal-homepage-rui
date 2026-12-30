@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="dotgrid-jepa-recipes" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#2563eb" opacity="0.07"/>
+    </pattern>
+    <marker id="arrow-r-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-r-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-r-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#f8fafc"/>
+  <rect width="1200" height="620" fill="url(#dotgrid-jepa-recipes)"/>
+  <circle cx="1115" cy="15" r="170" fill="#7c3aed" opacity="0.04"/>
+  <circle cx="55" cy="610" r="145" fill="#2563eb" opacity="0.04"/>
+
+  <text x="48" y="40" font-size="12" font-weight="700" fill="#2563eb" letter-spacing="1.8">JEPA · COLLAPSE, AND THREE WAYS AROUND IT</text>
+  <text x="48" y="76" font-size="29" font-weight="700" fill="#0f172a">Same Principle, Three Recipes</text>
+  <text x="48" y="102" font-size="14" fill="#64748b">Predicting the target embedding has a trivial answer: make every embedding the same. Each JEPA family blocks that shortcut differently.</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Column 1 -->
+  <rect x="48" y="146" width="352" height="392" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="68" y="166" width="78" height="24" rx="12" fill="#eff6ff"/>
+  <text x="107" y="182" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">ASYMMETRY</text>
+  <text x="68" y="218" font-size="19" font-weight="700" fill="#0f172a">EMA teacher + stop-grad</text>
+  <text x="68" y="240" font-size="11" fill="#64748b">I-JEPA · V-JEPA · V-JEPA 2 / 2.1</text>
+
+  <!-- mini diagram 1 -->
+  <rect x="68" y="258" width="312" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="82" y="276" width="78" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="121" y="294" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="middle">context</text>
+  <line x1="160" y1="290" x2="184" y2="290" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrow-r-blue)"/>
+  <rect x="184" y="272" width="68" height="36" rx="7" fill="#ffffff" stroke="#2563eb"/>
+  <text x="218" y="294" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">encoder</text>
+  <line x1="252" y1="290" x2="274" y2="290" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrow-r-blue)"/>
+  <rect x="274" y="275" width="90" height="30" rx="6" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="319" y="294" font-size="10" font-weight="600" fill="#6d28d9" text-anchor="middle">predictor</text>
+  <rect x="82" y="316" width="78" height="24" rx="6" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="121" y="332" font-size="10" font-weight="600" fill="#047857" text-anchor="middle">target</text>
+  <line x1="160" y1="328" x2="184" y2="328" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-r-emerald)"/>
+  <rect x="184" y="315" width="68" height="26" rx="7" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="218" y="332" font-size="9.5" font-weight="600" fill="#047857" text-anchor="middle">EMA copy</text>
+  <text x="319" y="342" font-size="9.5" fill="#64748b" text-anchor="middle">loss on features</text>
+
+  <g font-size="11.5" fill="#475569">
+    <circle cx="74" cy="378" r="2.8" fill="#2563eb"/>
+    <text x="86" y="382">Target encoder tracks the context encoder by EMA</text>
+    <circle cx="74" cy="404" r="2.8" fill="#2563eb"/>
+    <text x="86" y="408">Stop-gradient blocks the trivial constant solution</text>
+    <circle cx="74" cy="430" r="2.8" fill="#2563eb"/>
+    <text x="86" y="434">Predictor takes mask, position or action tokens</text>
+    <circle cx="74" cy="456" r="2.8" fill="#2563eb"/>
+    <text x="86" y="460">Proven at scale: 1M+ hours of internet video</text>
+  </g>
+  <rect x="68" y="486" width="312" height="34" rx="8" fill="#eff6ff"/>
+  <text x="82" y="507" font-size="10.5" font-weight="600" fill="#1d4ed8">Used by: I-JEPA, V-JEPA 2, 360-JEPA, EchoJEPA</text>
+
+  <!-- Column 2 -->
+  <rect x="424" y="146" width="352" height="392" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <rect x="444" y="166" width="92" height="24" rx="12" fill="#f5f3ff"/>
+  <text x="490" y="182" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">DISTRIBUTION</text>
+  <text x="444" y="218" font-size="19" font-weight="700" fill="#0f172a">Match an isotropic Gaussian</text>
+  <text x="444" y="240" font-size="11" fill="#64748b">LeJEPA · SIGReg · LeWorldModel</text>
+
+  <!-- mini diagram 2 -->
+  <rect x="444" y="258" width="312" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g fill="#8b5cf6">
+    <circle cx="474" cy="296" r="10" fill="#ede9fe" stroke="#a78bfa"/>
+    <circle cx="492" cy="282" r="3"/><circle cx="504" cy="304" r="3"/><circle cx="486" cy="314" r="3"/><circle cx="512" cy="286" r="3"/>
+  </g>
+  <text x="490" y="338" font-size="9.5" fill="#6d28d9" text-anchor="middle">embeddings</text>
+  <line x1="528" y1="302" x2="558" y2="302" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arrow-r-violet)"/>
+  <rect x="558" y="270" width="84" height="64" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="600" y="292" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">random</text>
+  <text x="600" y="305" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">projections</text>
+  <text x="600" y="321" font-size="9" fill="#64748b" text-anchor="middle">+ Epps-Pulley</text>
+  <line x1="642" y1="302" x2="668" y2="302" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arrow-r-violet)"/>
+  <ellipse cx="710" cy="302" rx="34" ry="28" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <path d="M 686 302 Q 698 282 710 302 T 734 302" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="710" y="338" font-size="9.5" fill="#6d28d9" text-anchor="middle">isotropic Gaussian</text>
+
+  <g font-size="11.5" fill="#475569">
+    <circle cx="450" cy="378" r="2.8" fill="#7c3aed"/>
+    <text x="462" y="382">One regularizer pushes features to a Gaussian</text>
+    <circle cx="450" cy="404" r="2.8" fill="#7c3aed"/>
+    <text x="462" y="408">No EMA, no stop-grad, no teacher-student</text>
+    <circle cx="450" cy="430" r="2.8" fill="#7c3aed"/>
+    <text x="462" y="434">One trade-off weight λ; linear time and memory</text>
+    <circle cx="450" cy="456" r="2.8" fill="#7c3aed"/>
+    <text x="462" y="460">Core implementation fits in about 50 lines</text>
+  </g>
+  <rect x="444" y="486" width="312" height="34" rx="8" fill="#f5f3ff"/>
+  <text x="458" y="507" font-size="10.5" font-weight="600" fill="#6d28d9">Used by: LeJEPA, LeWM, INTACT + SADL, Lightly</text>
+
+  <!-- Column 3 -->
+  <rect x="800" y="146" width="352" height="392" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="820" y="166" width="70" height="24" rx="12" fill="#ecfdf5"/>
+  <text x="855" y="182" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">ENERGY</text>
+  <text x="820" y="218" font-size="19" font-weight="700" fill="#0f172a">Define a cost to minimize</text>
+  <text x="820" y="240" font-size="11" fill="#64748b">EB-JEPA · tutorial library + examples</text>
+
+  <!-- mini diagram 3 -->
+  <rect x="820" y="258" width="312" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="838" y="274" width="76" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="876" y="292" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="middle">context z</text>
+  <rect x="838" y="314" width="76" height="28" rx="7" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="876" y="332" font-size="10" font-weight="600" fill="#047857" text-anchor="middle">target z'</text>
+  <line x1="914" y1="288" x2="952" y2="304" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-r-emerald)"/>
+  <line x1="914" y1="328" x2="952" y2="312" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-r-emerald)"/>
+  <rect x="952" y="282" width="76" height="52" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="990" y="304" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">energy</text>
+  <text x="990" y="322" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">C(z, z')</text>
+  <line x1="1028" y1="308" x2="1052" y2="308" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-r-emerald)"/>
+  <rect x="1052" y="282" width="66" height="52" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="1085" y="303" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">minimize</text>
+  <text x="1085" y="320" font-size="9.5" fill="#475569" text-anchor="middle">+ reg.</text>
+
+  <g font-size="11.5" fill="#475569">
+    <circle cx="826" cy="378" r="2.8" fill="#059669"/>
+    <text x="838" y="382">Low energy for compatible pairs, high for mismatched</text>
+    <circle cx="826" cy="404" r="2.8" fill="#059669"/>
+    <text x="838" y="408">Regularization keeps representations from collapsing</text>
+    <circle cx="826" cy="430" r="2.8" fill="#059669"/>
+    <text x="838" y="434">One library: image, video and action-conditioned planning</text>
+    <circle cx="826" cy="456" r="2.8" fill="#059669"/>
+    <text x="838" y="460">Each example trains on one GPU in a few hours</text>
+  </g>
+  <rect x="820" y="486" width="312" height="34" rx="8" fill="#ecfdf5"/>
+  <text x="834" y="507" font-size="10.5" font-weight="600" fill="#047857">Used by: EB-JEPA library and tutorials</text>
+
+  <line x1="48" y1="572" x2="1152" y2="572" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="596" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1.2">JEPA RESEARCH NOTES · ANTI-COLLAPSE RECIPES</text>
+  <text x="1152" y="596" font-size="10.5" fill="#94a3b8" text-anchor="end">shared goal: keep what predicts, drop the rest</text>
+</svg>

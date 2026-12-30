@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="dotgrid-jepa-oss" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#2563eb" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="780" fill="#f8fafc"/>
+  <rect width="1200" height="780" fill="url(#dotgrid-jepa-oss)"/>
+  <circle cx="1120" cy="15" r="170" fill="#2563eb" opacity="0.04"/>
+  <circle cx="50" cy="770" r="150" fill="#059669" opacity="0.04"/>
+
+  <text x="48" y="40" font-size="12" font-weight="700" fill="#2563eb" letter-spacing="1.8">JEPA · OPEN SOURCE MAP · DECEMBER 2026</text>
+  <text x="48" y="76" font-size="29" font-weight="700" fill="#0f172a">The Open-Source JEPA Stack</text>
+  <text x="48" y="102" font-size="14" fill="#64748b">Reference pretraining, world-model planning, lightweight libraries and domain builds. Star counts come from the GitHub API on 2026-12-30.</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Column 1 -->
+  <rect x="48" y="140" width="267" height="6" rx="3" fill="#2563eb"/>
+  <text x="48" y="168" font-size="13" font-weight="700" fill="#0f172a">Pretraining &amp; reference</text>
+
+  <g>
+    <rect x="48" y="184" width="267" height="58" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1"/>
+    <text x="60" y="205" font-size="11.5" font-weight="700" fill="#0f172a">facebookresearch/vjepa2</text>
+    <rect x="234" y="193" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="268" y="206" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 5.1k</text>
+    <text x="60" y="226" font-size="9.8" fill="#64748b">Video pretraining, dense features, robot AC models</text>
+
+    <rect x="48" y="252" width="267" height="58" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1"/>
+    <text x="60" y="273" font-size="11.5" font-weight="700" fill="#0f172a">facebookresearch/jepa</text>
+    <rect x="234" y="261" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="268" y="274" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 4.4k</text>
+    <text x="60" y="294" font-size="9.8" fill="#64748b">V-JEPA: masked spatiotemporal latent prediction</text>
+
+    <rect x="48" y="320" width="267" height="58" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1"/>
+    <text x="60" y="341" font-size="11.5" font-weight="700" fill="#0f172a">facebookresearch/ijepa</text>
+    <rect x="234" y="329" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="268" y="342" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 3.5k</text>
+    <text x="60" y="362" font-size="9.8" fill="#64748b">Image JEPA reference codebase and weights</text>
+
+    <rect x="48" y="388" width="267" height="58" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1"/>
+    <text x="60" y="409" font-size="11.5" font-weight="700" fill="#0f172a">facebookresearch/eb_jepa</text>
+    <rect x="234" y="397" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="268" y="410" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 845</text>
+    <text x="60" y="430" font-size="9.8" fill="#64748b">Single-GPU library: image, video, planning</text>
+
+    <rect x="48" y="456" width="267" height="58" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1"/>
+    <text x="60" y="477" font-size="11.5" font-weight="700" fill="#0f172a">galilai-group/lejepa</text>
+    <rect x="234" y="465" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="268" y="478" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 1.5k</text>
+    <text x="60" y="498" font-size="9.8" fill="#64748b">LeJEPA and SIGReg, theory-first anti-collapse</text>
+  </g>
+
+  <!-- Column 2 -->
+  <rect x="327" y="140" width="267" height="6" rx="3" fill="#7c3aed"/>
+  <text x="327" y="168" font-size="13" font-weight="700" fill="#0f172a">World models &amp; planning</text>
+
+  <g>
+    <rect x="327" y="184" width="267" height="58" rx="10" fill="#ffffff" stroke="#ede9fe" stroke-width="1"/>
+    <text x="339" y="205" font-size="11.5" font-weight="700" fill="#0f172a">facebookresearch/jepa-wms</text>
+    <rect x="513" y="193" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="547" y="206" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 543</text>
+    <text x="339" y="226" font-size="9.8" fill="#64748b">Pretrained JEPA world models + planning baselines</text>
+
+    <rect x="327" y="252" width="267" height="58" rx="10" fill="#ffffff" stroke="#ede9fe" stroke-width="1"/>
+    <text x="339" y="273" font-size="11.5" font-weight="700" fill="#0f172a">galilai-group/stable-worldmodel</text>
+    <rect x="513" y="261" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="547" y="274" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 2.4k</text>
+    <text x="339" y="294" font-size="9.8" fill="#64748b">Data, training and MPC evaluation stack</text>
+
+    <rect x="327" y="320" width="267" height="58" rx="10" fill="#ffffff" stroke="#ede9fe" stroke-width="1"/>
+    <text x="339" y="341" font-size="11.5" font-weight="700" fill="#0f172a">zju3dv/INTACT-JEPA</text>
+    <rect x="513" y="329" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="547" y="342" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 1.7k</text>
+    <text x="339" y="362" font-size="9.8" fill="#64748b">Search-free intent-to-action JEPA control</text>
+
+    <rect x="327" y="388" width="267" height="58" rx="10" fill="#ffffff" stroke="#ede9fe" stroke-width="1"/>
+    <text x="339" y="409" font-size="11.5" font-weight="700" fill="#0f172a">lucas-maes/le-wm</text>
+    <rect x="513" y="397" width="69" height="18" rx="9" fill="#f1f5f9"/>
+    <text x="547" y="410" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">code</text>
+    <text x="339" y="430" font-size="9.8" fill="#64748b">15M-param end-to-end world model from pixels</text>
+
+    <rect x="327" y="456" width="267" height="58" rx="10" fill="#ffffff" stroke="#ede9fe" stroke-width="1"/>
+    <text x="339" y="477" font-size="11.5" font-weight="700" fill="#0f172a">kevinghst/HWM_PLDM</text>
+    <rect x="513" y="465" width="69" height="18" rx="9" fill="#f1f5f9"/>
+    <text x="547" y="478" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">code</text>
+    <text x="339" y="498" font-size="9.8" fill="#64748b">Hierarchical planning with latent world models</text>
+  </g>
+
+  <!-- Column 3 -->
+  <rect x="606" y="140" width="267" height="6" rx="3" fill="#059669"/>
+  <text x="606" y="168" font-size="13" font-weight="700" fill="#0f172a">Libraries &amp; minimal builds</text>
+
+  <g>
+    <rect x="606" y="184" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="204" font-size="11.5" font-weight="700" fill="#0f172a">lightly-ai/lightly</text>
+    <rect x="792" y="192" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="205" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 3.9k</text>
+    <text x="618" y="224" font-size="9.8" fill="#64748b">SSL framework with LeJEPA and LeWM tutorials</text>
+
+    <rect x="606" y="246" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="266" font-size="11.5" font-weight="700" fill="#0f172a">HappyFox001/CleanJepa</text>
+    <rect x="792" y="254" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="267" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 984</text>
+    <text x="618" y="286" font-size="9.8" fill="#64748b">Minimal pure-PyTorch JEPA and latent world models</text>
+
+    <rect x="606" y="308" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="328" font-size="11.5" font-weight="700" fill="#0f172a">vanwayplus/open_solved_jepa</text>
+    <rect x="792" y="316" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="329" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 984</text>
+    <text x="618" y="348" font-size="9.8" fill="#64748b">Compact open "solved JEPA" implementation</text>
+
+    <rect x="606" y="370" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="390" font-size="11.5" font-weight="700" fill="#0f172a">keon/jepa</text>
+    <rect x="792" y="378" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="391" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 352</text>
+    <text x="618" y="410" font-size="9.8" fill="#64748b">Small I-JEPA reimplementation for learning</text>
+
+    <rect x="606" y="432" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="452" font-size="11.5" font-weight="700" fill="#0f172a">AbdelStark/awesome-jepa</text>
+    <rect x="792" y="440" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="453" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 389</text>
+    <text x="618" y="472" font-size="9.8" fill="#64748b">Curated JEPA papers, code and benchmarks</text>
+
+    <rect x="606" y="494" width="267" height="54" rx="10" fill="#ffffff" stroke="#d1fae5" stroke-width="1"/>
+    <text x="618" y="514" font-size="11.5" font-weight="700" fill="#0f172a">zju3dv/SADL</text>
+    <rect x="792" y="502" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="826" y="515" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 496</text>
+    <text x="618" y="534" font-size="9.8" fill="#64748b">Demand-supply geometry of representation collapse</text>
+  </g>
+
+  <!-- Column 4 -->
+  <rect x="885" y="140" width="267" height="6" rx="3" fill="#d97706"/>
+  <text x="885" y="168" font-size="13" font-weight="700" fill="#0f172a">Domain &amp; multimodal</text>
+
+  <g>
+    <rect x="885" y="184" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="204" font-size="11.5" font-weight="700" fill="#0f172a">DeepCybo-PhysAI/360-JEPA</text>
+    <rect x="1071" y="192" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="205" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 1.3k</text>
+    <text x="897" y="224" font-size="9.8" fill="#64748b">Panoramic representation learning with ray alignment</text>
+
+    <rect x="885" y="246" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="266" font-size="11.5" font-weight="700" fill="#0f172a">ginwind/VLA-JEPA</text>
+    <rect x="1071" y="254" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="267" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 654</text>
+    <text x="897" y="286" font-size="9.8" fill="#64748b">Latent world model inside a VLA policy (ECCV 2026)</text>
+
+    <rect x="885" y="308" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="328" font-size="11.5" font-weight="700" fill="#0f172a">Gen-Verse/JEPA-Anything</text>
+    <rect x="1071" y="316" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="329" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 467</text>
+    <text x="897" y="348" font-size="9.8" fill="#64748b">Orthogonal predictive factorization across domains</text>
+
+    <rect x="885" y="370" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="390" font-size="11.5" font-weight="700" fill="#0f172a">bowang-lab/EchoJEPA</text>
+    <rect x="1071" y="378" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="391" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 365</text>
+    <text x="897" y="410" font-size="9.8" fill="#64748b">Echo foundation model from V-JEPA 2 / 2.1</text>
+
+    <rect x="885" y="432" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="452" font-size="11.5" font-weight="700" fill="#0f172a">galilai-group/llm-jepa</text>
+    <rect x="1071" y="440" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="453" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 385</text>
+    <text x="897" y="472" font-size="9.8" fill="#64748b">JEPA loss for LLM text and code fine-tuning</text>
+
+    <rect x="885" y="494" width="267" height="54" rx="10" fill="#ffffff" stroke="#fef3c7" stroke-width="1"/>
+    <text x="897" y="514" font-size="11.5" font-weight="700" fill="#0f172a">Gen-Verse/RSI-Anything</text>
+    <rect x="1071" y="502" width="69" height="18" rx="9" fill="#fffbeb"/>
+    <text x="1105" y="515" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">★ 1.3k</text>
+    <text x="897" y="534" font-size="9.8" fill="#64748b">Recursive self-improvement built on JEPA-Anything</text>
+  </g>
+
+  <!-- Bottom recommendations -->
+  <line x1="48" y1="572" x2="1152" y2="572" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="600" font-size="12" font-weight="700" fill="#2563eb" letter-spacing="1.2">START HERE, DEPENDING ON WHAT YOU WANT TO DO</text>
+
+  <rect x="48" y="614" width="267" height="84" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.2"/>
+  <text x="62" y="638" font-size="12" font-weight="700" fill="#1e3a8a">Learn the objective</text>
+  <text x="62" y="658" font-size="10.3" fill="#475569">Run eb_jepa image_jepa, then read</text>
+  <text x="62" y="674" font-size="10.3" fill="#475569">the LeJEPA paper and CleanJepa.</text>
+
+  <rect x="327" y="614" width="267" height="84" rx="12" fill="#ffffff" stroke="#d1fae5" stroke-width="1.2"/>
+  <text x="341" y="638" font-size="12" font-weight="700" fill="#065f46">Train features on your data</text>
+  <text x="341" y="658" font-size="10.3" fill="#475569">Use EB-JEPA or Lightly's LeJEPA</text>
+  <text x="341" y="674" font-size="10.3" fill="#475569">example, then linear probe.</text>
+
+  <rect x="606" y="614" width="267" height="84" rx="12" fill="#ffffff" stroke="#ede9fe" stroke-width="1.2"/>
+  <text x="620" y="638" font-size="12" font-weight="700" fill="#5b21b6">Plan a control task</text>
+  <text x="620" y="658" font-size="10.3" fill="#475569">Start from jepa-wms or le-wm and</text>
+  <text x="620" y="674" font-size="10.3" fill="#475569">evaluate with stable-worldmodel.</text>
+
+  <rect x="885" y="614" width="267" height="84" rx="12" fill="#ffffff" stroke="#fef3c7" stroke-width="1.2"/>
+  <text x="899" y="638" font-size="12" font-weight="700" fill="#92400e">Apply in a domain</text>
+  <text x="899" y="658" font-size="10.3" fill="#475569">Panoramas: 360-JEPA. Robots: VLA-JEPA.</text>
+  <text x="899" y="674" font-size="10.3" fill="#475569">Medical video: EchoJEPA.</text>
+
+  <line x1="48" y1="732" x2="1152" y2="732" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="754" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1.2">JEPA RESEARCH NOTES · OPEN-SOURCE MAP</text>
+  <text x="1152" y="754" font-size="10.5" fill="#94a3b8" text-anchor="end">stars move, repos evolve: check the README before cloning</text>
+</svg>

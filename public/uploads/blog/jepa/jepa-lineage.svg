@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="dotgrid-jepa-lineage" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#2563eb" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="690" fill="#f8fafc"/>
+  <rect width="1200" height="690" fill="url(#dotgrid-jepa-lineage)"/>
+  <circle cx="1110" cy="20" r="160" fill="#7c3aed" opacity="0.04"/>
+  <circle cx="60" cy="680" r="150" fill="#2563eb" opacity="0.04"/>
+
+  <text x="48" y="40" font-size="12" font-weight="700" fill="#2563eb" letter-spacing="1.8">JEPA · FIVE YEARS IN ONE LINE</text>
+  <text x="48" y="76" font-size="29" font-weight="700" fill="#0f172a">From a Position Paper to an Open-Source Stack</text>
+  <text x="48" y="102" font-size="14" fill="#64748b">The idea stayed the same: predict in representation space. The models, objectives and tooling around it kept expanding.</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- timeline -->
+  <line x1="72" y1="170" x2="1128" y2="170" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="150" cy="170" r="7" fill="#2563eb"/>
+  <circle cx="378" cy="170" r="7" fill="#0ea5e9"/>
+  <circle cx="606" cy="170" r="7" fill="#7c3aed"/>
+  <circle cx="834" cy="170" r="7" fill="#f59e0b"/>
+  <circle cx="1062" cy="170" r="7" fill="#059669"/>
+  <text x="150" y="152" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">2022</text>
+  <text x="378" y="152" font-size="13" font-weight="700" fill="#0284c7" text-anchor="middle">2023</text>
+  <text x="606" y="152" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle">2024</text>
+  <text x="834" y="152" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">2025</text>
+  <text x="1062" y="152" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">2026</text>
+
+  <!-- 2022 -->
+  <rect x="48" y="196" width="204" height="416" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <rect x="64" y="214" width="74" height="22" rx="11" fill="#eff6ff"/>
+  <text x="101" y="229" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">POSITION</text>
+  <text x="64" y="260" font-size="14" font-weight="700" fill="#0f172a">A Path Towards</text>
+  <text x="64" y="278" font-size="14" font-weight="700" fill="#0f172a">Autonomous Machine</text>
+  <text x="64" y="296" font-size="14" font-weight="700" fill="#0f172a">Intelligence</text>
+  <text x="64" y="322" font-size="11" fill="#64748b">Yann LeCun</text>
+  <text x="64" y="348" font-size="11.5" fill="#475569">Proposes an agent built</text>
+  <text x="64" y="364" font-size="11.5" fill="#475569">around a world model that</text>
+  <text x="64" y="380" font-size="11.5" fill="#475569">predicts and plans in an</text>
+  <text x="64" y="396" font-size="11.5" fill="#475569">abstract representation.</text>
+  <text x="64" y="422" font-size="11.5" fill="#475569">JEPA is the architectural</text>
+  <text x="64" y="438" font-size="11.5" fill="#475569">centerpiece of that blueprint.</text>
+  <rect x="64" y="560" width="172" height="30" rx="8" fill="#f1f5f9"/>
+  <text x="150" y="580" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">predict, don't reconstruct</text>
+
+  <!-- 2023 -->
+  <rect x="276" y="196" width="204" height="416" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4"/>
+  <rect x="292" y="214" width="74" height="22" rx="11" fill="#e0f2fe"/>
+  <text x="329" y="229" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">IMAGE</text>
+  <text x="292" y="260" font-size="18" font-weight="700" fill="#0f172a">I-JEPA</text>
+  <text x="292" y="282" font-size="11" fill="#64748b">Assran et al. · CVPR 2023</text>
+  <text x="292" y="314" font-size="11.5" fill="#475569">Predict target image-block</text>
+  <text x="292" y="330" font-size="11.5" fill="#475569">features from one context</text>
+  <text x="292" y="346" font-size="11.5" fill="#475569">block, with no hand-crafted</text>
+  <text x="292" y="362" font-size="11.5" fill="#475569">augmentations.</text>
+  <text x="292" y="388" font-size="11.5" fill="#475569">EMA target encoder and</text>
+  <text x="292" y="404" font-size="11.5" fill="#475569">stop-gradient break the</text>
+  <text x="292" y="420" font-size="11.5" fill="#475569">constant-feature collapse.</text>
+  <rect x="292" y="538" width="172" height="42" rx="8" fill="#f0f9ff"/>
+  <text x="304" y="556" font-size="10" font-weight="600" fill="#0369a1">CODE</text>
+  <text x="304" y="571" font-size="10.5" fill="#475569">facebookresearch/ijepa · 3.5k</text>
+
+  <!-- 2024 -->
+  <rect x="504" y="196" width="204" height="416" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <rect x="520" y="214" width="84" height="22" rx="11" fill="#f5f3ff"/>
+  <text x="562" y="229" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">VIDEO + WM</text>
+  <text x="520" y="260" font-size="18" font-weight="700" fill="#0f172a">V-JEPA</text>
+  <text x="520" y="282" font-size="11" fill="#64748b">Bardes et al. · ICLR 2025</text>
+  <text x="520" y="314" font-size="11.5" fill="#475569">Masked spatiotemporal</text>
+  <text x="520" y="330" font-size="11.5" fill="#475569">feature prediction on video.</text>
+  <text x="520" y="346" font-size="11.5" fill="#475569">Temporal structure emerges</text>
+  <text x="520" y="362" font-size="11.5" fill="#475569">without pixel reconstruction.</text>
+  <line x1="520" y1="382" x2="692" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="520" y="406" font-size="12" font-weight="700" fill="#0f172a">DINO-WM</text>
+  <text x="520" y="424" font-size="10.5" fill="#64748b">Zhou et al. · arXiv 2411.04983</text>
+  <text x="520" y="448" font-size="11.5" fill="#475569">World model on frozen</text>
+  <text x="520" y="464" font-size="11.5" fill="#475569">pretrained visual features;</text>
+  <text x="520" y="480" font-size="11.5" fill="#475569">zero-shot planning in</text>
+  <text x="520" y="496" font-size="11.5" fill="#475569">several control environments.</text>
+  <rect x="520" y="538" width="172" height="42" rx="8" fill="#f5f3ff"/>
+  <text x="532" y="556" font-size="10" font-weight="600" fill="#6d28d9">CODE</text>
+  <text x="532" y="571" font-size="10.5" fill="#475569">facebookresearch/jepa · 4.4k</text>
+
+  <!-- 2025 -->
+  <rect x="732" y="196" width="204" height="416" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="1.4"/>
+  <rect x="748" y="214" width="78" height="22" rx="11" fill="#fffbeb"/>
+  <text x="787" y="229" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">SCALE</text>
+  <g font-size="11.5" fill="#475569">
+    <text x="748" y="260" font-size="13.5" font-weight="700" fill="#0f172a">V-JEPA 2</text>
+    <text x="748" y="278" font-size="10.5" fill="#64748b">Jun 2025 · 1M+ hours of video</text>
+    <text x="748" y="294" font-size="10.5" fill="#64748b">V-JEPA 2-AC plans robot tasks</text>
+    <line x1="748" y1="308" x2="920" y2="308" stroke="#f1f5f9"/>
+
+    <text x="748" y="330" font-size="13.5" font-weight="700" fill="#0f172a">LeJEPA</text>
+    <text x="748" y="348" font-size="10.5" fill="#64748b">Nov 2025 · SIGReg theory</text>
+    <text x="748" y="364" font-size="10.5" fill="#64748b">no EMA, no stop-grad</text>
+    <line x1="748" y1="378" x2="920" y2="378" stroke="#f1f5f9"/>
+
+    <text x="748" y="400" font-size="13.5" font-weight="700" fill="#0f172a">JEPA-WMs</text>
+    <text x="748" y="418" font-size="10.5" fill="#64748b">Dec 2025 · what drives planning</text>
+    <text x="748" y="434" font-size="10.5" fill="#64748b">pretrained weights + baselines</text>
+    <line x1="748" y1="448" x2="920" y2="448" stroke="#f1f5f9"/>
+
+    <text x="748" y="470" font-size="13.5" font-weight="700" fill="#0f172a">LLM-JEPA</text>
+    <text x="748" y="488" font-size="10.5" fill="#64748b">Sep 2025 · text and code views</text>
+    <text x="748" y="504" font-size="10.5" fill="#64748b">JEPA loss for LLM fine-tuning</text>
+  </g>
+  <rect x="748" y="538" width="172" height="42" rx="8" fill="#fffbeb"/>
+  <text x="760" y="556" font-size="10" font-weight="600" fill="#b45309">CODE</text>
+  <text x="760" y="571" font-size="10.5" fill="#475569">facebookresearch/vjepa2 · 5.1k</text>
+
+  <!-- 2026 -->
+  <rect x="960" y="196" width="204" height="416" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+  <rect x="976" y="214" width="86" height="22" rx="11" fill="#ecfdf5"/>
+  <text x="1019" y="229" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">ECOSYSTEM</text>
+  <g font-size="10.5" fill="#475569">
+    <text x="976" y="258" font-size="12.5" font-weight="700" fill="#0f172a">EB-JEPA <tspan font-size="9.5" font-weight="600" fill="#059669">Feb</tspan></text>
+    <text x="976" y="273">single-GPU library + tutorials</text>
+    <text x="976" y="296" font-size="12.5" font-weight="700" fill="#0f172a">VLA-JEPA <tspan font-size="9.5" font-weight="600" fill="#059669">Feb</tspan></text>
+    <text x="976" y="311">latent world model inside a VLA</text>
+    <text x="976" y="334" font-size="12.5" font-weight="700" fill="#0f172a">V-JEPA 2.1 <tspan font-size="9.5" font-weight="600" fill="#059669">Mar</tspan></text>
+    <text x="976" y="349">dense loss + deep supervision</text>
+    <text x="976" y="372" font-size="12.5" font-weight="700" fill="#0f172a">LeWM <tspan font-size="9.5" font-weight="600" fill="#059669">Mar</tspan></text>
+    <text x="976" y="387">15M params, end-to-end pixels</text>
+    <text x="976" y="410" font-size="12.5" font-weight="700" fill="#0f172a">stable-worldmodel <tspan font-size="9.5" font-weight="600" fill="#059669">May</tspan></text>
+    <text x="976" y="425">reproducible planning stack</text>
+    <text x="976" y="448" font-size="12.5" font-weight="700" fill="#0f172a">INTACT <tspan font-size="9.5" font-weight="600" fill="#059669">Jul</tspan></text>
+    <text x="976" y="463">search-free intent-to-action</text>
+    <text x="976" y="486" font-size="12.5" font-weight="700" fill="#0f172a">JEPA-Anything <tspan font-size="9.5" font-weight="600" fill="#059669">Sep</tspan></text>
+    <text x="976" y="501">factorized cross-domain core</text>
+    <text x="976" y="524" font-size="12.5" font-weight="700" fill="#0f172a">360-JEPA <tspan font-size="9.5" font-weight="600" fill="#059669">Dec</tspan></text>
+    <text x="976" y="539">panoramas, rays and rotation</text>
+  </g>
+
+  <line x1="48" y1="644" x2="1152" y2="644" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="666" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1.2">JEPA RESEARCH NOTES · TIMELINE</text>
+  <text x="1152" y="666" font-size="10.5" fill="#94a3b8" text-anchor="end">dates reflect public release or arXiv posting</text>
+</svg>
