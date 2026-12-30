@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="OilPaintingPlatform: prompt studio, six image models and a teaching site" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>OilPaintingPlatform: prompt studio, six image models and a teaching site</title>
+<rect width="960" height="580" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">OilPaintingPlatform: prompt studio, six image models and a teaching site</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">A Vue 3 + FastAPI site that turns a short idea into a style-aware oil-painting prompt, then routes it through a provider registry.</text>
+<rect x="36" y="104" width="196" height="86" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="130" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">User input</text>
+<text x="50" y="150" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">short prompt + camera/light</text>
+<text x="50" y="167" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">choose one of 12 styles</text>
+<text x="50" y="184" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">optional extra keywords</text>
+<line x1="232" y1="147" x2="262" y2="147" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M262.0,147.0 L255.1,149.9 L255.1,144.1 Z" fill="#9fb0b8"/>
+<rect x="262" y="96" width="252" height="102" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="276" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">PromptBuilder</text>
+<text x="276" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">user prompt</text>
+<text x="276" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">+ style keywords + medium hints</text>
+<text x="276" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">+ reference artists + negatives</text>
+<text x="276" y="193" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">28 reusable prompt templates</text>
+<line x1="514" y1="147" x2="544" y2="147" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M544.0,147.0 L537.1,149.9 L537.1,144.1 Z" fill="#9fb0b8"/>
+<rect x="544" y="96" width="176" height="102" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="558" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">GenerateService</text>
+<text x="558" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">pick provider</text>
+<text x="558" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">call API, save file</text>
+<text x="558" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">write gallery.json (&lt;=200)</text>
+<text x="558" y="193" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">error 400 / 502 mapping</text>
+<line x1="720" y1="147" x2="750" y2="147" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M750.0,147.0 L743.1,149.9 L743.1,144.1 Z" fill="#9fb0b8"/>
+<rect x="750" y="96" width="174" height="102" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="764" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Gallery</text>
+<text x="764" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">/files static serving</text>
+<text x="764" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">prompt + style + model kept</text>
+<text x="764" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">accessible after reload</text>
+<text x="36" y="242" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="700">PROVIDER REGISTRY (missing key falls back to mock; per-request creds stay in localStorage)</text>
+<rect x="36" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="50" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">mock</text>
+<text x="50" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">SVG placeholder</text>
+<rect x="184" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="198" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Pollinations</text>
+<text x="198" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">free, no key</text>
+<rect x="332" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="346" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">OpenAI</text>
+<text x="346" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">DALL-E 3</text>
+<rect x="480" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="494" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">DashScope</text>
+<text x="494" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">Tongyi Wanxiang</text>
+<rect x="628" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="642" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Zhipu</text>
+<text x="642" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">CogView</text>
+<rect x="776" y="260" width="136" height="76" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="790" y="286" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">SD WebUI</text>
+<text x="790" y="306" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">A1111 API</text>
+<rect x="36" y="366" width="430" height="104" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="392" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Teaching content</text>
+<text x="50" y="412" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">6 long-form articles: materials, fat-over-lean,</text>
+<text x="50" y="429" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">impressionism, chiaroscuro, color theory,</text>
+<text x="50" y="446" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">AI prompt writing</text>
+<text x="50" y="463" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">12 styles and 28 templates live in JSON</text>
+<rect x="486" y="366" width="438" height="104" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="500" y="392" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Known limits (documented in repo)</text>
+<text x="500" y="412" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">generate endpoint is synchronous</text>
+<text x="500" y="429" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">gallery JSON appends with a race window</text>
+<text x="500" y="446" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">no user accounts yet; small test suite</text>
+<text x="500" y="463" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">the site is a teaching MWE, not a SaaS</text>
+<rect x="34" y="542" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="560" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">Zero-key demo works out of the box: mock provider returns an SVG placeholder while preserving the full request flow.</text>
+</svg>

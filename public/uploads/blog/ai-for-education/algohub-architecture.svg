@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="AlgoHub: agents that observe host software and take over long-tail algorithms" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>AlgoHub: agents that observe host software and take over long-tail algorithms</title>
+<rect width="960" height="680" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">AlgoHub: agents that observe host software and take over long-tail algorithms</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">A probe SDK feeds host state to an Agent runtime; capabilities grow in three tiers and crystallize successful code into reusable skills.</text>
+<text x="36" y="104" font-size="11.5" fill="#38bdf8" text-anchor="start" font-weight="700">HOSTS</text>
+<rect x="36" y="118" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="144" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">ArtRealm3D backend</text>
+<rect x="36" y="176" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="202" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">HistorySandbox backend</text>
+<rect x="36" y="234" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="260" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">PaintingStudio GUI :8710</text>
+<rect x="36" y="292" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="318" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">DotArtKit tkinter editor</text>
+<rect x="36" y="350" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="376" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">fcp GUI</text>
+<rect x="36" y="408" width="172" height="46" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="434" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="700">OilPaintingPlatform</text>
+<text x="36" y="476" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">Probe SDK / sidecar exposes read-only GET /algohub/probe:</text>
+<text x="36" y="494" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">software, runtime and user actions; secret fields are masked.</text>
+<line x1="208" y1="250" x2="248" y2="250" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M248.0,250.0 L241.1,252.9 L241.1,247.1 Z" fill="#9fb0b8"/>
+<rect x="248" y="118" width="240" height="200" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="262" y="144" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Agent runtime</text>
+<text x="262" y="164" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">intent router -&gt; skill match</text>
+<text x="262" y="181" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PlanSpec: tool / skill / code / cli</text>
+<text x="262" y="198" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">code generation with AST check</text>
+<text x="262" y="215" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">tiered approval (auto vs confirm)</text>
+<text x="262" y="232" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">failure replan + review loop</text>
+<text x="262" y="249" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Pydantic AI planned as runtime</text>
+<line x1="488" y1="218" x2="528" y2="218" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M528.0,218.0 L521.1,220.9 L521.1,215.1 Z" fill="#9fb0b8"/>
+<rect x="528" y="96" width="396" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="542" y="122" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">T1  Plugins</text>
+<text x="542" y="142" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">in-process functions, pydantic schema</text>
+<text x="542" y="159" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">auto approval, deterministic cache</text>
+<text x="542" y="176" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">fast path for core algorithms</text>
+<rect x="528" y="188" width="396" height="108" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="542" y="214" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">T2  Skills</text>
+<text x="542" y="234" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">SKILL.md + params.json + scripts/run.py</text>
+<text x="542" y="251" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">manifest permission: auto or confirm</text>
+<text x="542" y="268" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">sources: builtin / community / crystallized / manual</text>
+<text x="542" y="285" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">import runs AST safety scan</text>
+<rect x="528" y="306" width="396" height="108" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="542" y="332" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">T3  Dynamic takeover</text>
+<text x="542" y="352" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">LLM writes Python against a restricted contract</text>
+<text x="542" y="369" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">AST check + user diff confirmation</text>
+<text x="542" y="386" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">sandbox subprocess, timeout, memory limit</text>
+<text x="542" y="403" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">optional Docker (--network none) profile</text>
+<line x1="726" y1="414" x2="726" y2="446" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M726.0,446.0 L723.1,439.1 L728.9,439.1 Z" fill="#f59e0b"/>
+<rect x="528" y="446" width="396" height="62" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="542" y="472" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Crystallization flywheel</text>
+<text x="542" y="492" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">successful code + parameter schema + triggers -&gt; reviewed skill</text>
+<rect x="36" y="520" width="240" height="88" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="546" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">TaskRunner</text>
+<text x="50" y="566" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">thread pool + GPU semaphore</text>
+<text x="50" y="583" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">cancel, progress SSE</text>
+<text x="50" y="600" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">sha256 artifact lineage</text>
+<rect x="290" y="520" width="240" height="88" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="304" y="546" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Sandbox + CLI whitelist</text>
+<text x="304" y="566" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">ffmpeg / magick / soffice</text>
+<text x="304" y="583" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">argv arrays, no shell</text>
+<text x="304" y="600" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">workspace quota + env scrub</text>
+<rect x="544" y="520" width="380" height="88" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="558" y="546" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Status in repo (2026-11-30)</text>
+<text x="558" y="566" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">backend M1-M3 implemented, 91 pytest tests</text>
+<text x="558" y="583" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">Vue 3 frontend, live Pydantic AI, multi-host deploy pending</text>
+<text x="558" y="600" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">baseline sandbox is not hard isolation without Docker</text>
+<rect x="34" y="642" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="660" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">The lab flywheel: a one-off algorithm request becomes a skill, so the next identical request skips code generation entirely.</text>
+</svg>

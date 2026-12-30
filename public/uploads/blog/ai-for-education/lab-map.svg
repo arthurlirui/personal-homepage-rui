@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-label="AIforEducation: one lab, nine projects and a portal" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>AIforEducation: one lab, nine projects and a portal</title>
+<rect width="960" height="720" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">AIforEducation: one lab, nine projects and a portal</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Four working groups around one question: how do machines generate art, understand its making, and teach it?</text>
+<text x="36" y="100" font-size="12" fill="#f472b6" text-anchor="start" font-weight="700">GENERATE</text>
+<line x1="36" y1="110" x2="96" y2="110" stroke="#f472b6" stroke-width="2"/>
+<rect x="36" y="126" width="190" height="93" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="152" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">DotArtKit</text>
+<text x="50" y="172" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">8 stipple styles (Seurat to Kusama)</text>
+<text x="50" y="187" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">depth-aware dots, 3-layer render</text>
+<text x="50" y="202" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">desktop dot editor + CLI</text>
+<rect x="36" y="231" width="190" height="93" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="257" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">OilPaintingStudio</text>
+<text x="50" y="277" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">screenplay -&gt; I2V clips</text>
+<text x="50" y="292" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Canvas3D: painting -&gt; 3D scene</text>
+<text x="50" y="307" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">GUI workstation + demo</text>
+<rect x="36" y="336" width="190" height="93" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="362" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">OilPaintingPlatform</text>
+<text x="50" y="382" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">12 styles, 28 prompt templates</text>
+<text x="50" y="397" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">6 image providers + mock</text>
+<text x="50" y="412" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">teaching articles + gallery</text>
+<rect x="36" y="441" width="190" height="93" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="467" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">AIforChinesePatterns</text>
+<text x="50" y="487" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">elliptic Fourier descriptors</text>
+<text x="50" y="502" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PatternSpec + motif library</text>
+<text x="50" y="517" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">decompose + symmetry merge</text>
+<text x="270" y="100" font-size="12" fill="#c084fc" text-anchor="start" font-weight="700">EMBODY PROCESS</text>
+<line x1="270" y1="110" x2="330" y2="110" stroke="#c084fc" stroke-width="2"/>
+<rect x="270" y="126" width="190" height="108" rx="10" fill="#18242b" stroke="#c084fc" stroke-width="1.5"/>
+<text x="284" y="152" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">GestureCoach</text>
+<text x="284" y="172" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">MediaPipe hands + FFT rhythm</text>
+<text x="284" y="187" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">improved DTW + Procrustes</text>
+<text x="284" y="202" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">4-axis diagnosis, Krita plugin</text>
+<text x="284" y="217" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">classroom co-creation</text>
+<text x="504" y="100" font-size="12" fill="#2dd4bf" text-anchor="start" font-weight="700">TEACH</text>
+<line x1="504" y1="110" x2="564" y2="110" stroke="#2dd4bf" stroke-width="2"/>
+<rect x="504" y="126" width="190" height="93" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="518" y="152" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">ArtRealm3D</text>
+<text x="518" y="172" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">procedural painting layers</text>
+<text x="518" y="187" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">6-chapter camera tour</text>
+<text x="518" y="202" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">backend-graded quiz</text>
+<rect x="504" y="231" width="190" height="93" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="518" y="257" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">HistorySandbox</text>
+<text x="518" y="277" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">4 scenarios x 6 acts</text>
+<text x="518" y="292" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">AI narrator + Q&amp;A</text>
+<text x="518" y="307" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">interactive world model</text>
+<rect x="504" y="336" width="190" height="93" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="518" y="362" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">TechLearnStudio</text>
+<text x="518" y="382" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">7 content sources</text>
+<text x="518" y="397" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">hyperframe web slides</text>
+<text x="518" y="412" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">SVG/SMIL animations</text>
+<text x="738" y="100" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="700">PLATFORM</text>
+<line x1="738" y1="110" x2="798" y2="110" stroke="#f59e0b" stroke-width="2"/>
+<rect x="738" y="126" width="190" height="93" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="752" y="152" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Artilus Portal</text>
+<text x="752" y="172" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">3D museum, hi-res scan</text>
+<text x="752" y="187" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">remix studio + market</text>
+<text x="752" y="202" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DotArtKit / video labs</text>
+<rect x="738" y="231" width="190" height="93" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="752" y="257" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">AlgoHub</text>
+<text x="752" y="277" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Probe SDK for hosts</text>
+<text x="752" y="292" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">plugins -&gt; skills -&gt; code</text>
+<text x="752" y="307" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">sandbox + artifact library</text>
+<line x1="230" y1="320" x2="262" y2="320" stroke="#9fb0b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M262.0,320.0 L255.1,322.9 L255.1,317.1 Z" fill="#9fb0b8"/>
+<line x1="464" y1="320" x2="496" y2="320" stroke="#9fb0b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M496.0,320.0 L489.1,322.9 L489.1,317.1 Z" fill="#9fb0b8"/>
+<line x1="698" y1="320" x2="730" y2="320" stroke="#9fb0b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M730.0,320.0 L723.1,322.9 L723.1,317.1 Z" fill="#9fb0b8"/>
+<rect x="36" y="540" width="892" height="124" rx="10" fill="#12202a" stroke="#2c3e49" stroke-width="1.5"/>
+<text x="50" y="564" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="700">SHARED ASSETS &amp; RESEARCH OUTPUT</text>
+<text x="50" y="586" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">images/ 18 classical paintings  |  models/ YOLO depth + segmentation weights  |  latex/ IJCAI template  |  docs/ architecture + module reference</text>
+<text x="50" y="608" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">Depth-as-Radius (IJCAI Arts draft)  |  Canvas3D-v2 (IJCAI 2027 draft)  |  InkFlow (IJCAI 2027 draft)  |  GestureCoach (IJCAI 2027, user study pending)</text>
+<text x="50" y="630" font-size="10.8" fill="#f472b6" text-anchor="start" font-weight="400">Shared engineering rule: every heavy dependency (YOLO, ComfyUI, LLM, MediaPipe, GPU) has a deterministic fallback, so the whole lab runs offline.</text>
+<rect x="34" y="680" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="698" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">Each project keeps its own runtime and tests; the portal and AlgoHub tie them together without turning the lab into one monolith.</text>
+</svg>

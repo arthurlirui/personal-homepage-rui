@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img" aria-label="OilPaintingStudio: two pipelines that bring a painting to life" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>OilPaintingStudio: two pipelines that bring a painting to life</title>
+<rect width="960" height="700" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">OilPaintingStudio: two pipelines that bring a painting to life</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Video writes a screenplay and animates shot by shot; Canvas3D turns one painting into an editable 3D scene with controllable views.</text>
+<text x="36" y="106" font-size="12" fill="#fb923c" text-anchor="start" font-weight="700">LANE A  /  screenplay-driven short film</text>
+<rect x="36" y="122" width="196" height="92" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="148" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">LLM screenplay</text>
+<text x="50" y="168" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">structured JSON shots</text>
+<text x="50" y="185" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">4 style presets</text>
+<text x="50" y="202" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">retry on parse error (&lt;=3)</text>
+<line x1="232" y1="168" x2="256" y2="168" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M256.0,168.0 L249.1,170.9 L249.1,165.1 Z" fill="#9fb0b8"/>
+<rect x="256" y="122" width="196" height="92" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="270" y="148" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Oil keyframes</text>
+<text x="270" y="168" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">ComfyUI + ControlNet</text>
+<text x="270" y="185" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">16:9 or 9:16</text>
+<text x="270" y="202" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">per-shot painter style</text>
+<line x1="452" y1="168" x2="476" y2="168" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M476.0,168.0 L469.1,170.9 L469.1,165.1 Z" fill="#9fb0b8"/>
+<rect x="476" y="122" width="196" height="92" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="490" y="148" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Image to video</text>
+<text x="490" y="168" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">LTX-Video (fast)</text>
+<text x="490" y="185" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Wan 2.2 I2V (quality)</text>
+<text x="490" y="202" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">shot-by-shot model choice</text>
+<line x1="672" y1="168" x2="696" y2="168" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M696.0,168.0 L689.1,170.9 L689.1,165.1 Z" fill="#9fb0b8"/>
+<rect x="696" y="122" width="228" height="92" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="710" y="148" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">ffmpeg edit</text>
+<text x="710" y="168" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">concat, BGM mood match</text>
+<text x="710" y="185" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">subtitle burn-in</text>
+<text x="710" y="202" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">TTS is a stub (known)</text>
+<text x="36" y="252" font-size="12" fill="#fb923c" text-anchor="start" font-weight="700">LANE B  /  Canvas3D-v2: painting to 3D, scene graph, controllable video</text>
+<rect x="36" y="268" width="148" height="96" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="294" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Oil painting</text>
+<text x="50" y="314" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">single image</text>
+<text x="50" y="331" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">+ optional line art</text>
+<line x1="184" y1="316" x2="204" y2="316" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M204.0,316.0 L197.1,318.9 L197.1,313.1 Z" fill="#9fb0b8"/>
+<rect x="204" y="268" width="172" height="96" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="218" y="294" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">PaintParse</text>
+<text x="218" y="314" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">YOLO segmentation</text>
+<text x="218" y="331" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Depth Anything V2</text>
+<text x="218" y="348" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">layer ordering</text>
+<line x1="376" y1="316" x2="396" y2="316" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M396.0,316.0 L389.1,318.9 L389.1,313.1 Z" fill="#9fb0b8"/>
+<rect x="396" y="268" width="172" height="96" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="410" y="294" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">MonoSplat</text>
+<text x="410" y="314" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">TripoSplat 3DGS</text>
+<text x="410" y="331" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">metric rescale</text>
+<text x="410" y="348" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">2DGS background</text>
+<line x1="568" y1="316" x2="588" y2="316" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M588.0,316.0 L581.1,318.9 L581.1,313.1 Z" fill="#9fb0b8"/>
+<rect x="580" y="268" width="164" height="96" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="594" y="294" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">SceneGraph3D</text>
+<text x="594" y="314" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">node: label, box, depth</text>
+<text x="594" y="331" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">11 spatial relation types</text>
+<text x="594" y="348" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">salience + support edges</text>
+<line x1="744" y1="316" x2="756" y2="316" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M756.0,316.0 L749.1,318.9 L749.1,313.1 Z" fill="#9fb0b8"/>
+<rect x="760" y="268" width="164" height="96" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="774" y="294" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">ViewCtrl</text>
+<text x="774" y="314" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">orbit / dolly / crane</text>
+<text x="774" y="331" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">multi-view keyframes</text>
+<text x="774" y="348" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">RGB/depth/edge/mask</text>
+<line x1="676" y1="364" x2="676" y2="410" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="676" y1="410" x2="676" y2="436" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M676.0,436.0 L673.1,429.1 L678.9,429.1 Z" fill="#9fb0b8"/>
+<rect x="36" y="414" width="300" height="104" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="50" y="440" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">SketchComp (object placement)</text>
+<text x="50" y="460" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">parse hand-drawn line art</text>
+<text x="50" y="477" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">IoU + Chamfer contour registration</text>
+<text x="50" y="494" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">reposition objects, inpaint fills</text>
+<line x1="336" y1="466" x2="366" y2="466" stroke="#2dd4bf" stroke-width="1.8"/>
+<path d="M366.0,466.0 L359.1,468.9 L359.1,463.1 Z" fill="#2dd4bf"/>
+<rect x="366" y="414" width="284" height="104" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="380" y="440" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">SpatialFlow (relation editing)</text>
+<text x="380" y="460" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">text + scene graph controls</text>
+<text x="380" y="477" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">GNN encoding, 3-way control</text>
+<text x="380" y="494" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">consistency verification loop</text>
+<line x1="650" y1="466" x2="680" y2="466" stroke="#2dd4bf" stroke-width="1.8"/>
+<path d="M680.0,466.0 L673.1,468.9 L673.1,463.1 Z" fill="#2dd4bf"/>
+<rect x="680" y="414" width="244" height="104" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="694" y="440" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">ArtiFlow video synthesis</text>
+<text x="694" y="460" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">dual ControlNet: depth + HED</text>
+<text x="694" y="477" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Wan 2.2 / LTX 2.3</text>
+<text x="694" y="494" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">final animated painting</text>
+<text x="36" y="556" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">GUI workstation: segment review -&gt; 3DGS -&gt; scene assembly -&gt; keyframe line art -&gt; video synthesis. Desktop demo: segmentation, depth, 3D avatar in three steps.</text>
+<rect x="36" y="568" width="430" height="76" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="50" y="594" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">InkFlow (early draft)</text>
+<text x="50" y="614" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">dual-conditioned video diffusion for ink-wash</text>
+<text x="50" y="631" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">five-level ink histogram + blank-space loss</text>
+<rect x="486" y="568" width="438" height="76" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="500" y="594" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Honest boundary</text>
+<text x="500" y="614" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">external dependencies mock-fallback by design</text>
+<text x="500" y="631" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">revive 5-stage mock run gives 120 frames at 24 fps</text>
+<rect x="34" y="662" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="680" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">Canvas3D paper modules: PaintParse, MonoSplat, SketchComp, SceneGraph3D, ViewCtrl, SpatialFlow, ArtiFlow.</text>
+</svg>

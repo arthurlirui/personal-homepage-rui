@@ -26,6 +26,7 @@ import {
   FileText,
   Gamepad2,
   Globe,
+  GraduationCap,
   Layers,
   Palette,
   Scan,
@@ -44,6 +45,7 @@ const categoryIcons: Record<BlogCategoryId, LucideIcon> = {
   jepa: BrainCircuit,
   game: Gamepad2,
   'ai-for-art': Palette,
+  'ai-for-education': GraduationCap,
   'ai-tools': Wrench,
   'quant-trading': CandlestickChart,
 }
@@ -57,6 +59,7 @@ const categoryStyles: Record<BlogCategoryId, { dot: string; icon: string; chip: 
   jepa: { dot: 'bg-purple-500', icon: 'text-purple-600', chip: 'bg-purple-50 text-purple-700' },
   game: { dot: 'bg-rose-500', icon: 'text-rose-600', chip: 'bg-rose-50 text-rose-700' },
   'ai-for-art': { dot: 'bg-fuchsia-500', icon: 'text-fuchsia-600', chip: 'bg-fuchsia-50 text-fuchsia-700' },
+  'ai-for-education': { dot: 'bg-teal-500', icon: 'text-teal-600', chip: 'bg-teal-50 text-teal-700' },
   'ai-tools': { dot: 'bg-emerald-500', icon: 'text-emerald-600', chip: 'bg-emerald-50 text-emerald-700' },
   'quant-trading': { dot: 'bg-indigo-500', icon: 'text-indigo-600', chip: 'bg-indigo-50 text-indigo-700' },
 }
@@ -69,6 +72,7 @@ const seriesIcons: Record<BlogSeriesIcon, LucideIcon> = {
   scan: Scan,
   trading: CandlestickChart,
   brain: BrainCircuit,
+  palette: Palette,
 }
 
 export default function BlogPageClient() {
@@ -139,6 +143,7 @@ export default function BlogPageClient() {
       jepa: 0,
       game: 0,
       'ai-for-art': 0,
+      'ai-for-education': 0,
       'ai-tools': 0,
       'quant-trading': 0,
     }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-label="Artilus: the lab as a walkable museum and a working studio" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>Artilus: the lab as a walkable museum and a working studio</title>
+<rect width="960" height="660" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">Artilus: the lab as a walkable museum and a working studio</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">A Vue 3 single-page portal served by FastAPI: 21 paintings, close-looking scan exhibit, remix studio, market and live labs.</text>
+<text x="36" y="104" font-size="11.5" fill="#f472b6" text-anchor="start" font-weight="700">FRONTEND  /  Vue 3, Vue Router, Pinia, vue-i18n (zh / en / de / ar RTL), light + dark</text>
+<rect x="36" y="122" width="168" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="50" y="148" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Museum</text>
+<text x="50" y="168" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">21 paintings, GLB hall</text>
+<text x="50" y="185" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">6-chapter tour</text>
+<rect x="215" y="122" width="168" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="229" y="148" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Hi-Res Scan</text>
+<text x="229" y="168" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">7 works, 21 hotspots</text>
+<text x="229" y="185" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">3x detail crops</text>
+<rect x="394" y="122" width="168" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="408" y="148" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Remix Studio</text>
+<text x="408" y="168" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">3D relief GLB</text>
+<text x="408" y="185" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">9:16 WebM + merch</text>
+<rect x="573" y="122" width="168" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="587" y="148" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Market</text>
+<text x="587" y="168" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">8 gallery booths</text>
+<text x="587" y="185" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">rent + order flow</text>
+<rect x="752" y="122" width="168" height="82" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="766" y="148" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">Labs</text>
+<text x="766" y="168" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DotArtKit 2D/3D/cloud</text>
+<text x="766" y="185" font-size="10.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Seedance / ComfyUI</text>
+<text x="36" y="236" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="700">BACKEND  /  FastAPI on port 8760, static SPA fallback, local media only</text>
+<rect x="36" y="252" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="278" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">content</text>
+<text x="50" y="298" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">projects, papers, screens, curated.json</text>
+<rect x="336" y="252" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="350" y="278" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">media</text>
+<text x="350" y="298" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">allowlisted local files + Range</text>
+<rect x="636" y="252" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="650" y="278" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">artilus</text>
+<text x="650" y="298" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">scan exhibits, hotspots, education</text>
+<rect x="36" y="344" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="50" y="370" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">market</text>
+<text x="50" y="390" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">SQLite auth, booths, orders, listings</text>
+<rect x="336" y="344" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="350" y="370" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">video</text>
+<text x="350" y="390" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">Seedance Ark or ComfyUI jobs</text>
+<rect x="636" y="344" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="650" y="370" font-size="13" fill="#e8eff2" text-anchor="start" font-weight="700">dotart</text>
+<text x="650" y="390" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">lazy DotArtKit engine + jobs</text>
+<text x="36" y="448" font-size="11.5" fill="#8b5cf6" text-anchor="start" font-weight="700">LOCAL ASSETS AND PERSISTENCE</text>
+<rect x="36" y="462" width="280" height="100" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="50" y="488" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Blender scenes + media</text>
+<text x="50" y="508" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">museum.glb, world.glb, textures</text>
+<text x="50" y="525" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">21 paintings and scan crops</text>
+<text x="50" y="542" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">starry-world.mp4 (8 s) + frames</text>
+<rect x="340" y="462" width="280" height="100" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="354" y="488" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">SQLite state</text>
+<text x="354" y="508" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">market accounts, booths, orders</text>
+<text x="354" y="525" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">publications audit trail</text>
+<text x="354" y="542" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">uploads dir is gitignored</text>
+<rect x="644" y="462" width="280" height="100" rx="10" fill="#18242b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="658" y="488" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Honest boundaries</text>
+<text x="658" y="508" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">payments are sandbox records only</text>
+<text x="658" y="525" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">publish center never auto-posts</text>
+<text x="658" y="542" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">scan crops are 3x enhanced, labeled</text>
+<rect x="34" y="622" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="640" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">The portal is the lab front door: each project has a page and a live demo, and missing media hides its card instead of failing.</text>
+</svg>

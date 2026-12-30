@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="DotArtKit: from a photo to depth-aware polka dots" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>DotArtKit: from a photo to depth-aware polka dots</title>
+<rect width="960" height="620" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">DotArtKit: from a photo to depth-aware polka dots</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">A shared operator layer feeds eight style renderers; the Kusama depth mode is a three-layer pipeline with learned radius control.</text>
+<rect x="36" y="104" width="150" height="74" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="130" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">RGB image</text>
+<text x="50" y="150" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">pumpkin / cat / pepper</text>
+<text x="50" y="167" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">any photo</text>
+<line x1="186" y1="141" x2="226" y2="141" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M226.0,141.0 L219.1,143.9 L219.1,138.1 Z" fill="#9fb0b8"/>
+<rect x="226" y="96" width="190" height="90" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="240" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">YOLO26 depth + semantic</text>
+<text x="240" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">normalize depth (foreground)</text>
+<text x="240" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">power-law radius map</text>
+<text x="240" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">fg / bg dual-color palette</text>
+<line x1="416" y1="141" x2="456" y2="141" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M456.0,141.0 L449.1,143.9 L449.1,138.1 Z" fill="#9fb0b8"/>
+<rect x="456" y="96" width="196" height="90" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="470" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Three-layer stipple</text>
+<text x="470" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">fine stipple (distant specks)</text>
+<text x="470" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">depth emphasis (near dots)</text>
+<text x="470" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">edge + background layer</text>
+<line x1="652" y1="141" x2="692" y2="141" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M692.0,141.0 L685.1,143.9 L685.1,138.1 Z" fill="#9fb0b8"/>
+<rect x="692" y="96" width="232" height="90" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="706" y="122" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Overlap pruning + render</text>
+<text x="706" y="142" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">cross-layer blob merge guard</text>
+<text x="706" y="159" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">dot radius ~0.5 to 15 px</text>
+<text x="706" y="176" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">compose final polka-dot art</text>
+<rect x="36" y="228" width="282" height="146" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="50" y="254" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Shared operators</text>
+<text x="50" y="274" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Voronoi + Lloyd relaxation (optional scipy)</text>
+<text x="50" y="291" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">GridHash O(1) neighbor lookup</text>
+<text x="50" y="308" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">depth, geometry curvature, color palettes</text>
+<text x="50" y="325" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">density rejection sampling</text>
+<rect x="338" y="228" width="282" height="146" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="352" y="254" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Eight style modes</text>
+<text x="352" y="274" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">seurat: complementary dot color mix</text>
+<text x="352" y="291" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">benday: four-color pop halftone</text>
+<text x="352" y="308" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">warp: Vasarely optical bulge</text>
+<text x="352" y="325" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">stipple / vogel / kusama_basic</text>
+<text x="352" y="342" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">kusama_depth / learned</text>
+<rect x="640" y="228" width="284" height="146" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="654" y="254" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Desktop editor (tkinter)</text>
+<text x="654" y="274" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">depth backend and activation choice</text>
+<text x="654" y="291" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">overlap / min_dist / density pruning</text>
+<text x="654" y="308" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">add, move, erase dots and undo</text>
+<text x="654" y="325" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PNG export, region re-mapping</text>
+<line x1="178" y1="174" x2="178" y2="228" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="338" y1="156" x2="338" y2="228" stroke="#9fb0b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<rect x="36" y="388" width="460" height="132" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="414" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Learned Depth-as-Radius (IJCAI draft)</text>
+<text x="50" y="434" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DepthRadiusNet: 4-layer CNN, ~47K parameters</text>
+<text x="50" y="451" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">inputs: depth + luminance + gradient (+ curvature)</text>
+<text x="50" y="468" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">outputs: radius field and density field</text>
+<text x="50" y="485" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">perceptual loss: depth, coverage, histogram, smoothness</text>
+<text x="50" y="502" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">reported against Secord baseline and fixed power-law</text>
+<line x1="496" y1="454" x2="536" y2="454" stroke="#f472b6" stroke-width="1.8"/>
+<path d="M536.0,454.0 L529.1,456.9 L529.1,451.1 Z" fill="#f472b6"/>
+<rect x="536" y="388" width="388" height="132" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="550" y="414" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Evaluation set (reported in repo)</text>
+<text x="550" y="434" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">30 test images across 6 categories</text>
+<text x="550" y="451" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">fixed vs learned radius mapping</text>
+<text x="550" y="468" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">qualitative depth ordering preserved</text>
+<text x="550" y="485" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">dot separation kept (no large merged blobs)</text>
+<rect x="34" y="582" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="600" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">Pure numpy modes need no GPU; depth mode needs ultralytics + YOLO26 weights; torch is only required for the learned radius mapping.</text>
+</svg>

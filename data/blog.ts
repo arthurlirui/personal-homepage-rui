@@ -8,6 +8,7 @@
 import type { ShowcaseSection } from './showcase'
 import { quantTradingPosts } from './blogQuantTrading'
 import { jepaPosts } from './blogJepa'
+import { aiForEducationPosts } from './blogAiForEducation'
 
 export interface BlogLink {
   href: string
@@ -23,6 +24,7 @@ export type BlogCategoryId =
   | 'jepa'
   | 'game'
   | 'ai-for-art'
+  | 'ai-for-education'
   | 'ai-tools'
   | 'quant-trading'
 
@@ -34,7 +36,7 @@ export interface BlogCategory {
   descriptionZh: string
 }
 
-export type BlogSeriesIcon = 'globe' | 'book' | 'wrench' | 'sparkles' | 'scan' | 'trading' | 'brain'
+export type BlogSeriesIcon = 'globe' | 'book' | 'wrench' | 'sparkles' | 'scan' | 'trading' | 'brain' | 'palette'
 
 export interface BlogSeries {
   id: string
@@ -100,6 +102,13 @@ export const blogCategories: BlogCategory[] = [
     descriptionZh: '面向视觉艺术与创意工具的生成式与计算式探索。',
   },
   {
+    id: 'ai-for-education',
+    label: 'AI for Education',
+    labelZh: 'AI 教育',
+    description: 'Immersive art history, history sandboxes and interactive learning tools.',
+    descriptionZh: '沉浸式艺术史、历史沙盘与可交互的学习工具。',
+  },
+  {
     id: 'ai-tools',
     label: 'AI Tools',
     labelZh: 'AI 工具',
@@ -117,6 +126,30 @@ export const blogCategories: BlogCategory[] = [
 
 // 专题系列 — 把多篇博文串成长期连载的主线，列表页以大卡片栏目呈现。
 export const blogSeries: BlogSeries[] = [
+  {
+    id: 'art-code-education',
+    title: 'Art, Code & Education',
+    titleZh: '艺术、代码与教育',
+    tagline:
+      'Nine research projects from one lab: generating art with algorithms, reading the painting process, and teaching with interactive systems.',
+    taglineZh:
+      '一个实验室的九个研究项目：用算法生成艺术、读懂绘画过程，并用可交互系统把方法带进课堂。',
+    cover: '/uploads/blog/ai-for-education/portal-home.jpg',
+    icon: 'palette',
+    postIds: [
+      'art-code-education-overview',
+      'dotartkit-polka-dot-styles',
+      'oilpaintingstudio-canvas3d',
+      'oilpaintingplatform-prompt-studio',
+      'chinese-patterns-fourier',
+      'artrealm3d-immersive-painting',
+      'historysandbox-world-model',
+      'techlearnstudio-hyperframes',
+      'gesturecoach-painting-process',
+      'artilus-algohub-platform',
+    ],
+    status: 'active',
+  },
   {
     id: 'jepa-notes',
     title: 'JEPA Research Notes',
@@ -255,6 +288,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...aiForEducationPosts,
   ...jepaPosts,
   ...quantTradingPosts,
   {

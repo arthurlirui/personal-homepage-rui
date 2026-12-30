@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="TechLearnStudio: documents become interactive hyperframes" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>TechLearnStudio: documents become interactive hyperframes</title>
+<rect width="960" height="640" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">TechLearnStudio: documents become interactive hyperframes</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Three decoupled modules: a producer turns docs and lectures into frames, a repository stores them, a player renders them.</text>
+<rect x="36" y="90" width="888" height="92" rx="10" fill="#12202a" stroke="#2c3e49" stroke-width="1.5"/>
+<text x="50" y="116" font-size="12" fill="#f472b6" text-anchor="start" font-weight="700">WHAT IS A HYPERFRAME?</text>
+<text x="50" y="140" font-size="11.8" fill="#e8eff2" text-anchor="start" font-weight="400">One frame = one interactive web page with a state machine: blocks (text, code, formula, diagram, runnable example), fragments, speaker notes.</text>
+<text x="50" y="162" font-size="11.8" fill="#9fb0b8" text-anchor="start" font-weight="400">Three "hyper" ideas: hyper-link across frames, hyper-media (SVG, SMIL, code, formula), hyper-timeline (narration, animation, execution).</text>
+<text x="36" y="216" font-size="12" fill="#f472b6" text-anchor="start" font-weight="700">STUDIO  /  producer</text>
+<rect x="36" y="232" width="196" height="96" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="50" y="258" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Crawler</text>
+<text x="50" y="278" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">7 sources</text>
+<text x="50" y="295" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Python/Rust/Go/TS docs</text>
+<text x="50" y="312" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">signal/wireless/LLM courses</text>
+<line x1="232" y1="280" x2="260" y2="280" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M260.0,280.0 L253.1,282.9 L253.1,277.1 Z" fill="#9fb0b8"/>
+<rect x="260" y="232" width="196" height="96" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="274" y="258" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Composer</text>
+<text x="274" y="278" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">LLM + rule fallback</text>
+<text x="274" y="295" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">designs frame sequence</text>
+<text x="274" y="312" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">requests animation SVG</text>
+<line x1="456" y1="280" x2="484" y2="280" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M484.0,280.0 L477.1,282.9 L477.1,277.1 Z" fill="#9fb0b8"/>
+<rect x="484" y="232" width="196" height="96" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="498" y="258" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">anim_gen</text>
+<text x="498" y="278" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">4 SVG/SMIL templates</text>
+<text x="498" y="295" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">convolution, ownership</text>
+<text x="498" y="312" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">OFDM, attention</text>
+<line x1="680" y1="280" x2="708" y2="280" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M708.0,280.0 L701.1,282.9 L701.1,277.1 Z" fill="#9fb0b8"/>
+<rect x="708" y="232" width="216" height="96" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="722" y="258" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Scheduler + publish</text>
+<text x="722" y="278" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">APScheduler patrol</text>
+<text x="722" y="295" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">diff triggers re-compose</text>
+<text x="722" y="312" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">versioned course update</text>
+<line x1="816" y1="328" x2="816" y2="370" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M816.0,370.0 L813.1,363.1 L818.9,363.1 Z" fill="#9fb0b8"/>
+<rect x="36" y="386" width="446" height="128" rx="10" fill="#18242b" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="50" y="412" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">BACKEND  /  repository</text>
+<text x="50" y="432" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">FastAPI + SQLModel + SQLite</text>
+<text x="50" y="449" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">courses + frames CRUD, static hosting</text>
+<text x="50" y="466" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">search is in-memory; admin token fail-safe</text>
+<text x="50" y="483" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">sandbox endpoint is a safe stub (echo, no run)</text>
+<text x="50" y="500" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">HTTP decouples both Studio and Frontend</text>
+<rect x="506" y="386" width="418" height="128" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="520" y="412" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">FRONTEND  /  player</text>
+<text x="520" y="432" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Vue 3 + reveal.js + hyperframes plugin</text>
+<text x="520" y="449" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">linear or fragment playback, outline jump</text>
+<text x="520" y="466" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">deep links per frame, speaker notes</text>
+<text x="520" y="483" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">reveal.js, highlight.js and KaTeX load from CDN</text>
+<text x="520" y="500" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">code blocks are read-only in the current build</text>
+<line x1="260" y1="328" x2="260" y2="386" stroke="#2dd4bf" stroke-width="1.8"/>
+<line x1="716" y1="328" x2="716" y2="386" stroke="#8b5cf6" stroke-width="1.8"/>
+<rect x="36" y="536" width="888" height="42" rx="9" fill="#18242b" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="50" y="554" font-size="11.5" fill="#cbd5e1" text-anchor="start" font-weight="700">Honest status (2026-10-29)</text>
+<text x="50" y="570" font-size="10.8" fill="#9fb0b8" text-anchor="start" font-weight="400">M1-M7 implemented with 64 pytest tests; M8 polish pending: real sandbox, local frontend assets, search index, learning paths and progress storage.</text>
+<rect x="34" y="602" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="620" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">A single frame can carry text, code, a formula and a SVG animation; the same course can be updated when a source page changes.</text>
+</svg>
