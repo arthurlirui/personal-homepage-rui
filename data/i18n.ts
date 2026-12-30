@@ -178,6 +178,17 @@ export interface UIStrings {
     readTime: string
     readPost: string
     backToBlog: string
+    categoriesTitle: string
+    seriesTitle: string
+    seriesSubtitle: string
+    sidebarSeriesTitle: string
+    allPosts: string
+    clearFilter: string
+    seriesPosts: (n: number) => string
+    seriesOngoing: string
+    seriesUpcoming: string
+    noPostsTitle: string
+    noPostsBody: string
   }
   coursesPage: {
     title: string
@@ -411,6 +422,17 @@ const en: UIStrings = {
     readTime: 'min read',
     readPost: 'Read post',
     backToBlog: 'Back to blog',
+    categoriesTitle: 'Categories',
+    seriesTitle: 'Featured Series',
+    seriesSubtitle: 'Long-running threads that connect several posts into one story',
+    sidebarSeriesTitle: 'Series',
+    allPosts: 'All posts',
+    clearFilter: 'Clear filter',
+    seriesPosts: (n) => `${n} ${n === 1 ? 'post' : 'posts'}`,
+    seriesOngoing: 'Ongoing',
+    seriesUpcoming: 'Coming soon',
+    noPostsTitle: 'Nothing here yet',
+    noPostsBody: 'Posts in this stream are on the way. Check back soon.',
   },
   coursesPage: {
     title: 'Courses',
@@ -643,6 +665,17 @@ const zh: UIStrings = {
     readTime: '分钟阅读',
     readPost: '阅读全文',
     backToBlog: '返回博客',
+    categoriesTitle: '文章分类',
+    seriesTitle: '专题系列',
+    seriesSubtitle: '把多篇文章串成一条主线的长期连载栏目',
+    sidebarSeriesTitle: '专题系列',
+    allPosts: '全部文章',
+    clearFilter: '清除筛选',
+    seriesPosts: (n) => `${n} 篇`,
+    seriesOngoing: '连载中',
+    seriesUpcoming: '即将开启',
+    noPostsTitle: '暂无文章',
+    noPostsBody: '该栏目正在筹备中，敬请期待。',
   },
   coursesPage: {
     title: '课程',

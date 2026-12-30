@@ -3,12 +3,13 @@
 import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
+import { blogPosts, blogSeries } from '@/data/blog'
 import type { BlogPost } from '@/data/blog'
 import type { ShowcaseBlock } from '@/data/showcase'
 import { Badge, LinkButton } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
 import { ShowcaseImage, ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
-import { ArrowLeft, Clock } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock, ExternalLink, Layers } from 'lucide-react'
 
 //
 // 博客详情页 — 已发布博文的正文渲染。
@@ -19,6 +20,18 @@ import { ArrowLeft, Clock } from 'lucide-react'
 export default function BlogDetailClient({ post }: { post: BlogPost }) {
   const { lang } = useLang()
   const t = ui(lang)
+
+  // 专题系列归属与上一篇 / 下一篇导航（只在文章属于 active 系列时展示）。
+  const series = blogSeries.find((s) => s.status === 'active' && s.postIds.includes(post.id))
+  const seriesPosts = series
+    ? series.postIds
+        .map((id) => blogPosts.find((p) => p.id === id && p.status === 'published'))
+        .filter((p): p is BlogPost => Boolean(p))
+    : []
+  const seriesIndex = seriesPosts.findIndex((p) => p.id === post.id)
+  const prevPost = seriesIndex > 0 ? seriesPosts[seriesIndex - 1] : null
+  const nextPost =
+    seriesIndex >= 0 && seriesIndex < seriesPosts.length - 1 ? seriesPosts[seriesIndex + 1] : null
 
   const renderBlockWithLang = (block: ShowcaseBlock, key: number) => {
     switch (block.type) {
@@ -87,13 +100,29 @@ export default function BlogDetailClient({ post }: { post: BlogPost }) {
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-50 rounded-full blur-3xl" />
         </div>
         <div className="max-w-[880px] mx-auto px-6">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
-          >
-            <ArrowLeft size={15} />
-            {t.blogPage.backToBlog}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-accent transition-colors"
+            >
+              <ArrowLeft size={15} />
+              {t.blogPage.backToBlog}
+            </Link>
+            {series && seriesIndex >= 0 && (
+              <Link
+                href={`/blog?series=${series.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                <Layers size={13} />
+                {pick(series.title, series.titleZh, lang)}
+                <span className="text-slate-400">
+                  {lang === 'zh'
+                    ? `第 ${seriesIndex + 1} 篇，共 ${seriesPosts.length} 篇`
+                    : `Part ${seriesIndex + 1} of ${seriesPosts.length}`}
+                </span>
+              </Link>
+            )}
+          </div>
 
           <h1 className="mt-5 text-2xl md:text-3xl font-serif font-semibold text-slate-900 leading-snug">
             {pick(post.title, post.titleZh, lang)}
@@ -142,6 +171,104 @@ export default function BlogDetailClient({ post }: { post: BlogPost }) {
             </div>
           </ScrollReveal>
         ))}
+
+        {/* Series navigation: previous / next in the same active series */}
+        {series && seriesIndex >= 0 && (
+          <div className="mb-8 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <Link
+                href={`/blog?series=${series.id}`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+              >
+                <Layers size={15} />
+                {pick(series.title, series.titleZh, lang)}
+              </Link>
+              <span className="text-xs text-slate-400">
+                {lang === 'zh'
+                  ? `第 ${seriesIndex + 1} 篇，共 ${seriesPosts.length} 篇`
+                  : `Part ${seriesIndex + 1} of ${seriesPosts.length}`}
+              </span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {prevPost ? (
+                <Link
+                  href={`/blog/${prevPost.id}`}
+                  className="group rounded-xl border border-slate-100 bg-surface-muted/40 p-4 transition-colors hover:border-accent/40 hover:bg-surface-muted/70"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                    <ArrowLeft size={13} />
+                    {lang === 'zh' ? '上一篇' : 'Previous'}
+                  </span>
+                  <p className="mt-1.5 text-sm font-medium text-slate-700 group-hover:text-accent transition-colors">
+                    {pick(prevPost.title, prevPost.titleZh, lang)}
+                  </p>
+                </Link>
+              ) : (
+                <div className="hidden rounded-xl border border-dashed border-slate-100 sm:block" />
+              )}
+              {nextPost ? (
+                <Link
+                  href={`/blog/${nextPost.id}`}
+                  className="group rounded-xl border border-slate-100 bg-surface-muted/40 p-4 text-right transition-colors hover:border-accent/40 hover:bg-surface-muted/70"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                    {lang === 'zh' ? '下一篇' : 'Next'}
+                    <ArrowRight size={13} />
+                  </span>
+                  <p className="mt-1.5 text-sm font-medium text-slate-700 group-hover:text-accent transition-colors">
+                    {pick(nextPost.title, nextPost.titleZh, lang)}
+                  </p>
+                </Link>
+              ) : (
+                <Link
+                  href={`/blog?series=${series.id}`}
+                  className="group rounded-xl border border-dashed border-slate-200 p-4 text-right transition-colors hover:border-accent/40"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                    {lang === 'zh' ? '系列完结' : 'End of series'}
+                    <ArrowRight size={13} />
+                  </span>
+                  <p className="mt-1.5 text-sm font-medium text-slate-600 group-hover:text-accent transition-colors">
+                    {lang === 'zh' ? '回到专题浏览全部文章' : 'Browse the full series'}
+                  </p>
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Related links (internal pages, live demo, code, etc.) */}
+        {post.links && post.links.length > 0 && (
+          <div className="mb-4 rounded-xl border border-slate-100 bg-surface-muted/50 p-5">
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              {lang === 'zh' ? '相关链接' : 'Related links'}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              {post.links.map((link) => {
+                const label = pick(link.label, link.labelZh, lang)
+                const className =
+                  'inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors'
+                return link.href.startsWith('/') ? (
+                  <Link key={link.href} href={link.href} className={className}>
+                    {label}
+                    <ArrowRight size={14} />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {label}
+                    <ExternalLink size={14} />
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Footer back link */}
         <div className="mt-4 pt-6 border-t border-slate-100">

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="The staggered grid and trilinear weights" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>The staggered grid and trilinear weights</title>
+<rect width="960" height="400" rx="14" fill="#10181d"/>
+<text x="50.0" y="44.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Where each quantity lives</text>
+<rect x="50.0" y="80.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<rect x="170.0" y="80.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<rect x="290.0" y="80.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<rect x="50.0" y="200.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<rect x="170.0" y="200.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<rect x="290.0" y="200.0" width="120.0" height="120.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<circle cx="110.0" cy="140.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<circle cx="230.0" cy="140.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<circle cx="350.0" cy="140.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<line x1="35.0" y1="140.0" x2="57.0" y2="140.0" stroke="#338ced" stroke-width="3" />
+<path d="M67.0,140.0L57.0,145.0L57.0,135.0Z" fill="#338ced"/>
+<line x1="155.0" y1="140.0" x2="177.0" y2="140.0" stroke="#338ced" stroke-width="3" />
+<path d="M187.0,140.0L177.0,145.0L177.0,135.0Z" fill="#338ced"/>
+<line x1="275.0" y1="140.0" x2="297.0" y2="140.0" stroke="#338ced" stroke-width="3" />
+<path d="M307.0,140.0L297.0,145.0L297.0,135.0Z" fill="#338ced"/>
+<line x1="395.0" y1="140.0" x2="417.0" y2="140.0" stroke="#338ced" stroke-width="3" />
+<path d="M427.0,140.0L417.0,145.0L417.0,135.0Z" fill="#338ced"/>
+<circle cx="110.0" cy="260.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<circle cx="230.0" cy="260.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<circle cx="350.0" cy="260.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<line x1="35.0" y1="260.0" x2="57.0" y2="260.0" stroke="#338ced" stroke-width="3" />
+<path d="M67.0,260.0L57.0,265.0L57.0,255.0Z" fill="#338ced"/>
+<line x1="155.0" y1="260.0" x2="177.0" y2="260.0" stroke="#338ced" stroke-width="3" />
+<path d="M187.0,260.0L177.0,265.0L177.0,255.0Z" fill="#338ced"/>
+<line x1="275.0" y1="260.0" x2="297.0" y2="260.0" stroke="#338ced" stroke-width="3" />
+<path d="M307.0,260.0L297.0,265.0L297.0,255.0Z" fill="#338ced"/>
+<line x1="395.0" y1="260.0" x2="417.0" y2="260.0" stroke="#338ced" stroke-width="3" />
+<path d="M427.0,260.0L417.0,265.0L417.0,255.0Z" fill="#338ced"/>
+<line x1="110.0" y1="95.0" x2="110.0" y2="73.0" stroke="#e76624" stroke-width="3" />
+<path d="M110.0,63.0L115.0,73.0L105.0,73.0Z" fill="#e76624"/>
+<line x1="230.0" y1="95.0" x2="230.0" y2="73.0" stroke="#e76624" stroke-width="3" />
+<path d="M230.0,63.0L235.0,73.0L225.0,73.0Z" fill="#e76624"/>
+<line x1="350.0" y1="95.0" x2="350.0" y2="73.0" stroke="#e76624" stroke-width="3" />
+<path d="M350.0,63.0L355.0,73.0L345.0,73.0Z" fill="#e76624"/>
+<line x1="110.0" y1="215.0" x2="110.0" y2="193.0" stroke="#e76624" stroke-width="3" />
+<path d="M110.0,183.0L115.0,193.0L105.0,193.0Z" fill="#e76624"/>
+<line x1="230.0" y1="215.0" x2="230.0" y2="193.0" stroke="#e76624" stroke-width="3" />
+<path d="M230.0,183.0L235.0,193.0L225.0,193.0Z" fill="#e76624"/>
+<line x1="350.0" y1="215.0" x2="350.0" y2="193.0" stroke="#e76624" stroke-width="3" />
+<path d="M350.0,183.0L355.0,193.0L345.0,193.0Z" fill="#e76624"/>
+<line x1="110.0" y1="335.0" x2="110.0" y2="313.0" stroke="#e76624" stroke-width="3" />
+<path d="M110.0,303.0L115.0,313.0L105.0,313.0Z" fill="#e76624"/>
+<line x1="230.0" y1="335.0" x2="230.0" y2="313.0" stroke="#e76624" stroke-width="3" />
+<path d="M230.0,303.0L235.0,313.0L225.0,313.0Z" fill="#e76624"/>
+<line x1="350.0" y1="335.0" x2="350.0" y2="313.0" stroke="#e76624" stroke-width="3" />
+<path d="M350.0,303.0L355.0,313.0L345.0,313.0Z" fill="#e76624"/>
+<circle cx="56.0" cy="352.0" r="5.0" fill="#e8eff2" stroke="none" stroke-width="1.5" />
+<text x="70.0" y="357.0" font-size="14" fill="#9fb0b8" text-anchor="start" font-weight="400" >pressure, fill, count</text>
+<line x1="214.0" y1="352.0" x2="234.0" y2="352.0" stroke="#338ced" stroke-width="3" />
+<path d="M244.0,352.0L234.0,357.0L234.0,347.0Z" fill="#338ced"/>
+<text x="252.0" y="357.0" font-size="14" fill="#9fb0b8" text-anchor="start" font-weight="400" >x velocity</text>
+<line x1="344.0" y1="364.0" x2="344.0" y2="346.0" stroke="#e76624" stroke-width="3" />
+<path d="M344.0,336.0L349.0,346.0L339.0,346.0Z" fill="#e76624"/>
+<text x="356.0" y="357.0" font-size="14" fill="#9fb0b8" text-anchor="start" font-weight="400" >vertical velocity</text>
+<text x="540.0" y="44.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Weights of one particle on four x faces</text>
+<rect x="580.0" y="80.0" width="240.0" height="240.0" rx="0" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<line x1="736.0" y1="80.0" x2="736.0" y2="320.0" stroke="#9fb0b8" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="580.0" y1="248.0" x2="820.0" y2="248.0" stroke="#9fb0b8" stroke-width="1" stroke-dasharray="4 5"/>
+<circle cx="580.0" cy="320.0" r="14.8" fill="#338ced" stroke="none" stroke-width="0" fill-opacity="0.35"/>
+<line x1="566.0" y1="320.0" x2="586.0" y2="320.0" stroke="#338ced" stroke-width="3" />
+<path d="M596.0,320.0L586.0,325.0L586.0,315.0Z" fill="#338ced"/>
+<text x="554.0" y="346.0" font-size="15" fill="#e8eff2" text-anchor="end" font-weight="600" >0.245</text>
+<circle cx="580.0" cy="80.0" r="9.7" fill="#338ced" stroke="none" stroke-width="0" fill-opacity="0.35"/>
+<line x1="566.0" y1="80.0" x2="586.0" y2="80.0" stroke="#338ced" stroke-width="3" />
+<path d="M596.0,80.0L586.0,85.0L586.0,75.0Z" fill="#338ced"/>
+<text x="554.0" y="64.0" font-size="15" fill="#e8eff2" text-anchor="end" font-weight="600" >0.105</text>
+<circle cx="820.0" cy="320.0" r="20.2" fill="#338ced" stroke="none" stroke-width="0" fill-opacity="0.35"/>
+<line x1="806.0" y1="320.0" x2="826.0" y2="320.0" stroke="#338ced" stroke-width="3" />
+<path d="M836.0,320.0L826.0,325.0L826.0,315.0Z" fill="#338ced"/>
+<text x="850.0" y="346.0" font-size="15" fill="#e8eff2" text-anchor="start" font-weight="600" >0.455</text>
+<circle cx="820.0" cy="80.0" r="13.2" fill="#338ced" stroke="none" stroke-width="0" fill-opacity="0.35"/>
+<line x1="806.0" y1="80.0" x2="826.0" y2="80.0" stroke="#338ced" stroke-width="3" />
+<path d="M836.0,80.0L826.0,85.0L826.0,75.0Z" fill="#338ced"/>
+<text x="850.0" y="64.0" font-size="15" fill="#e8eff2" text-anchor="start" font-weight="600" >0.195</text>
+<circle cx="736.0" cy="248.0" r="8.0" fill="#00a888" stroke="none" stroke-width="1.5" />
+<text x="749.0" y="237.0" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="400" >particle</text>
+<text x="700.0" y="376.0" font-size="13.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >position inside the cell of faces: (0.65, 0.30).  The four weights add up to 1.</text>
+</svg>

@@ -6,6 +6,216 @@
 // video / quote / metrics），图片视频素材放 public/uploads/blog/。
 
 import type { ShowcaseSection } from './showcase'
+import { quantTradingPosts } from './blogQuantTrading'
+
+export interface BlogLink {
+  href: string
+  label: string
+  labelZh: string
+}
+
+export type BlogCategoryId =
+  | 'robotics'
+  | 'physical-simulation'
+  | 'digital-twin'
+  | 'imaging'
+  | 'game'
+  | 'ai-for-art'
+  | 'ai-tools'
+  | 'quant-trading'
+
+export interface BlogCategory {
+  id: BlogCategoryId
+  label: string
+  labelZh: string
+  description: string
+  descriptionZh: string
+}
+
+export type BlogSeriesIcon = 'globe' | 'book' | 'wrench' | 'sparkles' | 'scan' | 'trading'
+
+export interface BlogSeries {
+  id: string
+  title: string
+  titleZh: string
+  tagline: string
+  taglineZh: string
+  cover?: string
+  icon: BlogSeriesIcon
+  postIds: string[]
+  status: 'active' | 'upcoming'
+}
+
+// 博客分类 — 侧边栏按此顺序展示，每篇博文通过 category 字段归属其一。
+export const blogCategories: BlogCategory[] = [
+  {
+    id: 'robotics',
+    label: 'Robotics',
+    labelZh: '机器人',
+    description: 'Tracking, teleoperation and embodied systems in the physical world.',
+    descriptionZh: '面向真实世界的目标跟踪、遥操作与具身系统。',
+  },
+  {
+    id: 'physical-simulation',
+    label: 'Physical Simulation',
+    labelZh: '物理仿真',
+    description: 'Real-time fluids, physics solvers and procedural worlds.',
+    descriptionZh: '实时流体、物理求解器与程序化世界。',
+  },
+  {
+    id: 'digital-twin',
+    label: 'Digital Twin',
+    labelZh: '数字孪生',
+    description: 'Reconstructing, compressing and operating dynamic 3D scenes.',
+    descriptionZh: '把动态场景重建、压缩并用于可交互的三维孪生。',
+  },
+  {
+    id: 'imaging',
+    label: 'Imaging & Reconstruction',
+    labelZh: '成像与重建',
+    description: 'Computational imaging, tomography and neural rendering inverse problems.',
+    descriptionZh: '计算成像、层析重建与神经渲染逆问题。',
+  },
+  {
+    id: 'game',
+    label: 'Game',
+    labelZh: '游戏',
+    description: 'Gameplay systems, AI-driven game creation and interactive worlds.',
+    descriptionZh: '玩法系统、AI 驱动的游戏创作与交互世界。',
+  },
+  {
+    id: 'ai-for-art',
+    label: 'AI for Art',
+    labelZh: 'AI 艺术',
+    description: 'Generative and computational approaches to visual art and creative tools.',
+    descriptionZh: '面向视觉艺术与创意工具的生成式与计算式探索。',
+  },
+  {
+    id: 'ai-tools',
+    label: 'AI Tools',
+    labelZh: 'AI 工具',
+    description: 'Full-stack pipelines and agents that speed up research and document work.',
+    descriptionZh: '加速研究与文档工作的全栈流水线与智能体。',
+  },
+  {
+    id: 'quant-trading',
+    label: 'Quant Trading',
+    labelZh: '量化交易',
+    description: 'Exchange plumbing, strategy engines, execution and risk for automated markets.',
+    descriptionZh: '自动交易市场的交易所接入、策略引擎、执行与风控系统。',
+  },
+]
+
+// 专题系列 — 把多篇博文串成长期连载的主线，列表页以大卡片栏目呈现。
+export const blogSeries: BlogSeries[] = [
+  {
+    id: 'quant-trading-system',
+    title: 'Inside the Trading Machine',
+    titleZh: '量化交易系统拆解',
+    tagline: 'How a multi-exchange, multi-core, LLM-augmented trading system is designed, built and operated, module by module.',
+    taglineZh: '一个多交易所、多核、LLM 增强的量化交易系统是如何设计、搭起来并跑起来的：逐模块拆解。',
+    cover: '/uploads/blog/quant-trading/ui-terminal.png',
+    icon: 'trading',
+    postIds: [
+      'quant-trading-architecture',
+      'quant-trading-exchanges',
+      'quant-trading-strategies',
+      'quant-trading-execution',
+      'quant-trading-intelligence',
+      'quant-trading-backtest-optimizer',
+      'quant-trading-multicore',
+      'quant-trading-interfaces',
+    ],
+    status: 'active',
+  },
+  {
+    id: 'world-simulation-notes',
+    title: 'World Simulation Notes',
+    titleZh: '世界模拟手记',
+    tagline: 'From reconstruction to a living simulated world: fluids, dynamic CT, sparse-view geometry and what comes next.',
+    taglineZh: '从真实场景重建到可交互的模拟世界：流体仿真、动态 CT、稀疏视角几何，以及接下来的实验。',
+    cover: '/uploads/blog/intertidal/intertidal-inlet.jpg',
+    icon: 'globe',
+    postIds: [
+      'tidal-light-webgpu-water',
+      'mat-gaussian-dynamic-ct',
+      'polyhedron-sparse-view-ct',
+      'point-ladder-tuning',
+    ],
+    status: 'active',
+  },
+  {
+    id: 'tomography-notes',
+    title: 'Tomography Notes',
+    titleZh: '层析成像手记',
+    tagline:
+      'Five papers on seeing inside: self-supervised priors, adaptive representations and continuous-time Gaussians for ill-posed CT.',
+    taglineZh:
+      '五篇论文串起透视内部的一条主线：自监督先验、自适应表征与连续时间高斯，求解病态 CT 逆问题。',
+    cover: '/uploads/showcase/ct-rose-t10-poster.jpg',
+    icon: 'scan',
+    postIds: [
+      'tomography-notes-overview',
+      'intratomo-self-supervised-tomography',
+      'neat-neural-adaptive-tomography',
+      'adaptive-diff-grids-cryo-et',
+      'polyhedron-sparse-view-ct',
+      'mat-gaussian-dynamic-ct',
+    ],
+    status: 'active',
+  },
+  {
+    id: 'paper-deep-dives',
+    title: 'Paper Deep Dives',
+    titleZh: '论文深读系列',
+    tagline: 'Every paper told end to end: the problem, the core idea, the results and the limits.',
+    taglineZh: '每篇论文都讲清来龙去脉：问题、核心想法、实验结果与局限。',
+    cover: '/uploads/teasers/neat2.png',
+    icon: 'book',
+    postIds: [
+      'mat-gaussian-dynamic-ct',
+      'polyhedron-sparse-view-ct',
+      'uav-long-term-following',
+      'point-ladder-tuning',
+      'cwc-dnerf-compact-dynamic-nerf',
+      'haptic-twin-telecooperation',
+      'adaptive-diff-grids-cryo-et',
+      'neat-neural-adaptive-tomography',
+      'neural-adaptive-scene-tracing',
+      'shape-reflectance-diff-rendering',
+      'intratomo-self-supervised-tomography',
+      'reflection-separation-polarization',
+      'light-field-entropy-rate-segmentation',
+      'cluster-sensing-superpixel',
+    ],
+    status: 'active',
+  },
+  {
+    id: 'ai-native-tools',
+    title: 'AI Native Tools',
+    titleZh: 'AI 原生工具',
+    tagline: 'Document pipelines, research copilots and the tooling built around research work itself.',
+    taglineZh: '文档转换流水线、科研助手，以及围绕研究工作本身打造的工具。',
+    cover: '/uploads/blog/anydoc-converter/ui-formats.jpg',
+    icon: 'wrench',
+    postIds: ['anydoc-converter', 'paper-studio-research-workbench'],
+    status: 'active',
+  },
+  {
+    id: 'game-ai-art-lab',
+    title: 'Game & AI Art Lab',
+    titleZh: '游戏与 AI 艺术实验室',
+    tagline: 'Playable worlds, generated art and experiments where simulation meets creative coding.',
+    taglineZh: '可玩的模拟世界、生成艺术，以及模拟与创意编程交汇处的实验记录。',
+    icon: 'sparkles',
+    postIds: [],
+    status: 'upcoming',
+  },
+]
+
+export function getBlogCategory(id: BlogCategoryId): BlogCategory {
+  return blogCategories.find((c) => c.id === id) ?? blogCategories[0]
+}
 
 export interface BlogPost {
   id: string
@@ -15,30 +225,34 @@ export interface BlogPost {
   excerptZh: string
   date: string
   tags: string[]
+  category: BlogCategoryId
   readTime: string
   status: 'published' | 'coming-soon'
   cover?: string
   sections?: ShowcaseSection[]
+  links?: BlogLink[]
 }
 
 export const blogPosts: BlogPost[] = [
+  ...quantTradingPosts,
   {
     id: 'anydoc-converter',
-    title: 'AnyDocConverter: One Pipeline from PDF and Images to Editable Documents',
-    titleZh: 'AnyDocConverter：从 PDF 和图片到可编辑文档的统一转换流水线',
+    title: 'AnyDocConverter: From PDF and Images to Editable Documents',
+    titleZh: 'AnyDocConverter：从 PDF 与图片到可编辑文档',
     excerpt:
       'AnyDocConverter is a full-stack document conversion platform: eight target formats, built-in OCR, a Parse to DocumentModel to Generate pipeline, twelve PDF tools and a companion tool that turns pages into HTML/CSS. This post walks through the algorithms, with diagrams and a recorded demo.',
     excerptZh:
       'AnyDocConverter 是一个全栈文档转换平台：八种目标格式、内置 OCR、Parse 到 DocumentModel 再到 Generate 的三阶段流水线、十二个 PDF 工具，以及把版面转成 HTML/CSS 的配套工具。本文用示意图拆解算法，并附一段实录演示。',
     date: '2026-12',
     tags: ['Document AI', 'PDF', 'OCR', 'Layout Analysis', 'Full Stack'],
+    category: 'ai-tools',
     readTime: '11 min',
     status: 'published',
     cover: '/uploads/blog/anydoc-converter/ui-formats.jpg',
     sections: [
       {
-        title: 'What AnyDocConverter Does',
-        titleZh: 'AnyDocConverter 做什么',
+        title: 'What the Platform Converts',
+        titleZh: '这个平台能转换什么',
         blocks: [
           {
             type: 'paragraph',
@@ -126,8 +340,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Inside the Stack',
-        titleZh: '系统架构',
+        title: 'Architecture and Task Pipeline',
+        titleZh: '系统架构与任务流水线',
         blocks: [
           {
             type: 'paragraph',
@@ -175,8 +389,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Two Parsing Paths',
-        titleZh: '两条解析路径',
+        title: 'Digital PDF Parsing and OCR',
+        titleZh: '数字 PDF 解析与 OCR 分支',
         blocks: [
           {
             type: 'paragraph',
@@ -238,8 +452,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'The Middle: DocumentModel',
-        titleZh: '中间层：DocumentModel',
+        title: 'The Typed DocumentModel Layer',
+        titleZh: '有类型的 DocumentModel 中间层',
         blocks: [
           {
             type: 'paragraph',
@@ -276,8 +490,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Generating Four Formats',
-        titleZh: '生成四种格式',
+        title: 'Format-Specific Generation and Fallbacks',
+        titleZh: '按格式本性的生成与回退',
         blocks: [
           {
             type: 'paragraph',
@@ -320,8 +534,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'PDF Tools and Vision2Code',
-        titleZh: 'PDF 工具与 Vision2Code',
+        title: 'The PDF Tool Suite and Vision2Code',
+        titleZh: 'PDF 工具集与 Vision2Code',
         blocks: [
           {
             type: 'paragraph',
@@ -360,8 +574,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'What Is Solid and What Is Still Rough',
-        titleZh: '哪些已经扎实，哪些还粗糙',
+        title: 'What Works and Where Heuristics Break',
+        titleZh: '已扎实的部分与启发式的边界',
         blocks: [
           {
             type: 'paragraph',
@@ -395,22 +609,868 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
+    id: 'tidal-light-webgpu-water',
+    title: 'WebGPU Water Simulation: Waves, Foam and Caustics in Real Time',
+    titleZh: 'WebGPU 实时水体模拟：海浪、白沫与焦散',
+    excerpt:
+      'Tidal Light simulates waves breaking on basalt in the browser: millions of liquid particles on a grid, a second population of trapped air for foam and spray, and a renderer that turns particles into a surface with caustics. This post follows one wave from the solver to the screen and includes a demo video.',
+    excerptZh:
+      'Tidal Light 在浏览器里实时模拟拍打玄武岩的海浪：数百万液体粒子在网格上求解，另有一群被困住的空气粒子负责白沫与飞溅，渲染器再把粒子变成带焦散的水面。本文跟着一道波浪从求解器走到屏幕，并附演示视频。',
+    date: '2026-12',
+    tags: ['WebGPU', 'Fluid Simulation', 'Real-time Rendering', 'Graphics'],
+    category: 'physical-simulation',
+    readTime: '12 min',
+    status: 'published',
+    cover: '/uploads/blog/intertidal/intertidal-inlet.jpg',
+    sections: [
+      {
+        title: 'Interactive Shoreline Scenes on a Live Solver',
+        titleZh: '实时求解器上的互动海岸场景',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Tidal Light is a real-time shoreline simulation that runs in the browser on WebGPU. Waves enter a small solver box through a band on two sides, run into a basalt inlet, wash over a shallow pebble cove, or stir a calm pool with a floating ring. Nothing is pre-baked: TypeScript schedules the compute passes, WGSL shaders move the liquid, generate foam and reconstruct the surface on the GPU, and the renderer shades water, rock, foam and spray in the same frame.',
+            textZh:
+              'Tidal Light 是一个跑在浏览器里的 WebGPU 实时海岸模拟。波浪从求解盒两侧的带状区域进入，冲进玄武岩峡湾、漫过浅水卵石湾，或者扰动一个带漂浮圈的水池。画面没有预烘焙动画：TypeScript 调度各个计算 pass，WGSL shader 在 GPU 上搬运液体、生成泡沫并重建水面，渲染器在同一帧里给水体、岩石、泡沫与飞沫着色。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Three scenes ship with the demo: Inlet, Cove and Pool. Inlet drops a wave into a narrow rock channel. Cove brings the camera down to foam and bubbles over a pebble bed and turns on real-time caustics. Pool starts nearly calm; clicking the water creates a real impulse that travels through the simulated liquid, and the inflatable ring samples the reconstructed surface to ride its height and slope.',
+            textZh:
+              '演示里带了三个场景：Inlet、Cove 与 Pool。Inlet 让一道浪穿过狭窄岩道；Cove 把镜头压低到卵石滩上的泡沫与气泡，并开启实时焦散；Pool 开局近乎平静，点击水面会在模拟液体里产生真实冲量，充气泳圈则采样重建后的水面，跟随高度与坡度浮动。',
+          },
+          {
+            type: 'gallery',
+            cols: 2,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-cove.jpg',
+                alt: 'Foam and refracted sunlight over the pebble bed in Cove',
+                altZh: 'Cove 场景中卵石滩上的泡沫与折射阳光',
+                caption: 'Cove: foam and refracted sunlight over the pebble bed.',
+                captionZh: 'Cove：卵石滩上的泡沫与折射阳光。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-pool.jpg',
+                alt: 'Pool scene with a floating striped ring and caustic patterns on the pool floor',
+                altZh: 'Pool 场景：条纹漂浮圈与池底焦散花纹',
+                caption: 'Pool: a click creates a simulated ripple, and the ring samples the reconstructed surface.',
+                captionZh: 'Pool：一次点击产生真实涟漪，泳圈跟随重建后的水面。',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Liquid and Whitewater as Coupled Layers',
+        titleZh: '液体与白水的双层耦合',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The simulation has two layers. The liquid carries the water: at High about 3.7 million particles store position, velocity and a velocity-gradient matrix. A second particle system, up to 2.0 million much smaller particles, stands for trapped air: foam on the surface, bubbles below it and droplets in the air. Whitewater is born where the liquid tumbles or collides, then it is carried by the flow, but it never pushes back on the liquid. Rendering reads only the shared state, so a second liquid solver (SPH) can replace the default PIC/APIC without changing waves, foam, surface or views.',
+            textZh:
+              '模拟分两层。液体负责水本身：High 档约 370 万个粒子，每个粒子存位置、速度和一个速度梯度矩阵。第二套粒子系统最多 200 万个更小的粒子，代表被困住的空气：水面上的泡沫、水下的气泡和空中的飞沫。白水在水体翻滚或撞击处生成，随后被水流带着走，但不会反过来推动液体。渲染只读取共享状态，因此第二套液体求解器（SPH）可以替换默认的 PIC/APIC，而波浪、白水、水面与视图代码不变。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/intertidal/intertidal-pipeline.svg',
+              alt: 'One time step and one frame: the liquid solver feeds shared state used by whitewater and rendering',
+              altZh: '一个时间步与一帧渲染：液体求解器输出共享状态，白水与渲染只读这份状态',
+              caption: 'One time step, and one frame. Whitewater and rendering never look inside the liquid solver.',
+              captionZh: '一个时间步与一帧渲染。白水与渲染从不下探到液体求解器内部。',
+            },
+          },
+          {
+            type: 'quote',
+            text: 'Two simulations, one feeding the other: the liquid moves the water, whitewater tracks the trapped air, and rendering turns both into a picture.',
+            textZh: '两套模拟前后相接：液体搬运水，白水追踪被困的空气，渲染再把两者变成画面。',
+          },
+          {
+            type: 'metrics',
+            items: [
+              {
+                label: 'High 档液体粒子',
+                labelEn: 'Liquid particles at High',
+                value: '约 370 万',
+                valueEn: '~3.7M',
+              },
+              {
+                label: '白水粒子上限',
+                labelEn: 'Whitewater cap',
+                value: '200 万',
+                valueEn: '2.0M',
+              },
+              { label: '液体求解器', labelEn: 'Liquid solvers', value: '2 套', valueEn: '2' },
+              { label: '调试视图', labelEn: 'Debug views', value: '5 种', valueEn: '5' },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Particle-Grid and SPH Liquid Solvers',
+        titleZh: '粒子网格法与 SPH 液体求解器',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Water at this scale is treated as incompressible and inviscid, so it follows the Euler equations. Each step splits them into three parts: advection (particles simply move), forces (gravity and incoming waves), and projection (find the pressure that removes divergence, then subtract its gradient). Particles are good at advection; a grid is good at projection. PIC/APIC is the hybrid that uses both.',
+            textZh:
+              '这个尺度下的水被当作不可压缩、无粘的流体，满足欧拉方程。每一步把方程拆成三部分：对流（粒子直接移动）、受力（重力与入射波）与投影（求出去除散度的压力，再减去其梯度）。粒子擅长对流，网格擅长投影，PIC/APIC 就是把两者接起来的混合方法。',
+          },
+          {
+            type: 'paragraph',
+            text: 'The grid is staggered (MAC): pressure sits at cell centers and each velocity component lives on the faces. A particle distributes its velocity to the eight nearest faces of each component with trilinear weights, and eight particles start in every cell. PIC keeps one velocity per particle and averages twice per step, which wipes out rotation and makes water behave like syrup. APIC adds a 3 x 3 affine matrix C per particle that records how velocity changes around it. During particle-to-grid, a face receives v + alpha C (x_i - x_p); after the pressure solve, v and C are read back from the grid. alpha = 0 is PIC, alpha = 1 is APIC and the default, and the slider applies at every step.',
+            textZh:
+              '网格采用交错布局（MAC）：压力在格子中心，速度分量在对应面上。粒子用三线性权重把速度分给每个分量最近的 8 个面，初始每格 8 个粒子。PIC 每个粒子只存一个速度，每步从网格取平均再交还平均，两次平均会抹掉旋转，水像糖浆。APIC 额外给每个粒子存一个 3 x 3 仿射矩阵 C，记录它周围速度怎么变化。粒子到网格时，每个面收到 v + alpha C (x_i - x_p)；压力求解后再从网格读回 v 与 C。alpha = 0 就是 PIC，alpha = 1 是 APIC（默认），滑块的效果每步都会累积。',
+          },
+          {
+            type: 'gallery',
+            cols: 2,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-staggered-grid.svg',
+                alt: 'Staggered MAC grid: pressure in cell centers, velocity on faces, trilinear weights of one particle',
+                altZh: '交错 MAC 网格：压力在格子中心，速度在面上，一个粒子的三线性权重',
+                caption: 'A staggered grid keeps divergence exact: pressure in the middle, velocities on the faces.',
+                captionZh: '交错网格让散度精确：压力在中心，速度在面上。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-pic-apic.svg',
+                alt: 'PIC stores one velocity per particle; APIC also stores the affine matrix of the local velocity gradient',
+                altZh: 'PIC 每个粒子只存速度，APIC 还存局部速度梯度的仿射矩阵',
+                caption: 'PIC remembers a velocity; APIC also remembers how velocity changes around the particle.',
+                captionZh: 'PIC 记住速度；APIC 还记住粒子周围速度的变化方式。',
+              },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'On the GPU, millions of particles add into the same faces. Tidal Light multiplies weights and momenta by 65,536 and sums them with integer atomics, so the result does not depend on scheduling order. Every 12 steps a counting sort groups particles into 4 x 4 x 4 blocks; a workgroup of 256 particles adds into a private 8 x 8 x 8 window in shared memory and flushes it to the global grid once. Boundaries are handled on the grid: rock is a signed distance field, each face gets its open area fraction from corner distances, and water slips along slopes instead of climbing stairs. A ghost-fluid distance places zero pressure at the real free surface. A small drift correction injects divergence where cells have drifted from their target fill, so volume stays balanced instead of conserved exactly. Pressure is solved by red-black SOR (omega = 1.8) over packed active cells, and particles move with the midpoint rule and slide out of rock along its normal.',
+            textZh:
+              '在 GPU 上，数百万粒子会写入同一批网格面。Tidal Light 把权重和动量乘以 65536 后用整数原子加求和，结果不依赖 GPU 调度顺序。每 12 步做一次计数排序，按 4 x 4 x 4 块重排粒子；256 个粒子的 workgroup 先在共享内存里的私有 8 x 8 x 8 窗口累加，最后一次性写回全局网格。边界交给网格处理：岩石用有符号距离场表示，每个面按角点距离算开放面积比例，水沿斜坡滑动而不是爬台阶；ghost-fluid 距离把零压放在真实自由液面上；少量 drift correction 会故意注入散度，把偏离目标填充率的格子拉回来，体积保持平衡而不追求精确守恒。压力用红黑 SOR（omega = 1.8）在打包后的活跃格子上求解，粒子按中点法移动，靠岩石太近时沿法线推出。',
+          },
+          {
+            type: 'paragraph',
+            text: 'The default solver is an adaptive variant. About 80% of particles at Medium sit more than three cells below the surface where nobody sees them. Before each sort, light particles at least four cells from air are merged in groups of four; a heavy particle splits back into four at the corners of a small tetrahedron within three cells of air or rock. The offsets sum to zero, so mass and momentum survive the swap. Pressure sweeps also use a coarse 2 x 2 x 2 grid: two fine sweeps, 9 to 22 coarse sweeps, then four fine sweeps. At Medium this halves liquid particles from 1.5M to 0.8M; on an RTX 5090 the solver step drops from 1.39 ms to 1.11 ms and surface build from 0.55 ms to 0.48 ms, at the cost of pressure error rising from 0.6 to 3.2 mm/s, still under 1% of typical speed.',
+            textZh:
+              '默认求解器是这个方法的自适应版本。Medium 档约 80% 的粒子位于水面以下三格以外，根本看不见。每次排序前，距空气至少四格的轻粒子会四个一组并成一个重粒子；重粒子一旦进入距空气或岩石三格以内，就按小四面体的四个角分裂回四个。偏移量之和为零，质量和动量都保持不变。压力扫描也用 2 x 2 x 2 的粗网格：先两次细网格扫描，再 9 到 22 次粗网格扫描，最后四次细网格扫描。Medium 档液体粒子因此从 150 万降到 80 万；RTX 5090 上求解一步从 1.39 ms 降到 1.11 ms，水面重建从 0.55 ms 降到 0.48 ms，代价是压力误差从 0.6 mm/s 升到 3.2 mm/s，仍不到典型流速的 1%。',
+          },
+          {
+            type: 'paragraph',
+            text: 'SPH is the second solver. It keeps particles but drops the grid pressure solve: each particle reads density from neighbours within R = 0.8575 h (about 20 neighbours in still water), using two densities from Clavet et al. to stop particles clustering, then pushes neighbours along the line between them. Sound speed is 5 m/s, far below real water, so SPH water is compressible by about 13% under 30 cm and needs 5 to 9 substeps per step. It spreads particles more evenly and calms down between waves; PIC/APIC is about five times faster and keeps more foam alive. Both share the same output buffers.',
+            textZh:
+              'SPH 是第二套求解器。它保留粒子，但去掉网格压力求解：每个粒子从 R = 0.8575 h 内的邻居读密度（静水中约 20 个邻居），用 Clavet 等人的双密度公式防止粒子聚成对，再沿邻居连线互相推挤。声速设为 5 m/s，远低于真实水中声速，因此 SPH 的水在 30 厘米水深下会被压缩约 13%，每步需要 5 到 9 个子步。它的粒子分布更均匀，浪后更容易静下来；PIC/APIC 约快五倍，也能让泡沫停留更久。两者输出同一组缓冲区。',
+          },
+        ],
+      },
+      {
+        title: 'How Foam, Bubbles and Spray Are Generated',
+        titleZh: '泡沫、气泡与飞沫如何生成',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The liquid solver knows nothing about air, yet air is most of what makes water look real. Tidal Light uses one whitewater particle type whose kind is recomputed from the local fill fraction phi: buried particles become bubbles, particles in air become spray, and the rest are foam. The birth test runs for each liquid particle near open air in each step. Two signals from the affine matrix C decide whether the surface breaks: squeeze, the negative diagonal of C when water slams into rock or other water, and spin, the antisymmetric part of C measured as vorticity. The stronger signal is Omega = max(2|r|, 3.5|s|) sqrt(h / 0.012), and the release rate also needs enough speed. A second measure of crash strength decides how deep air is beaten under and how much fine spray appears.',
+            textZh:
+              '液体求解器完全不知道空气，但水看起来真实，大半靠空气。Tidal Light 只维护一种白水粒子，种类每步按局部填充率 phi 重新判定：埋在水下的变成气泡，位于空气里的变成飞沫，其余是泡沫。每步只有靠近开放空气的液体粒子才参加生成测试。APIC 的仿射矩阵 C 本来就要算，正好免费提供两个信号：水撞岩石或撞水时的挤压，取 C 的负对角线；翻滚时的旋转，取 C 的反对称部分即涡量。较强的一个记为 Omega = max(2|r|, 3.5|s|) sqrt(h / 0.012)，释放率还要通过速度门槛。另一项撞击强度决定空气被打入多深，以及细雾有多少。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/intertidal/intertidal-foam-birth-anim.svg',
+              alt: 'Animated diagram: foam birth rate rises with squeeze and spin, gated by flow speed',
+              altZh: '动画示意图：泡沫生成率随挤压和旋转上升，并受流速门槛限制',
+              caption: 'Squeeze and spin come almost for free from the APIC gradient; speed decides whether the surface actually breaks.',
+              captionZh: '挤压与旋转几乎免费来自 APIC 梯度；流速决定水面是否真的破裂。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'Foam does the most work. Its velocity is the liquid velocity plus five corrections: a surface term that steers it along the fill-fraction gradient to phi = 0.45; a swirl term from curl noise that draws lace in eddies smaller than a cell; a cohesion term minus the gradient of a potential U; small jitter; and an elbow-room push so bubbles do not overlap. Cohesion is computed on a 6 mm height grid instead of neighbour searches. The potential U has a contact term that makes specks close up to about half a layer and pushes crowds apart beyond that, plus a log term that gathers foam within about 10 cm. Between the two, foam separates into rafts about one layer thick with crisp edges and open water around them. A second 2 mm map makes bubbles share space according to radius. Each foam particle also remembers six bits of rest, so large clear bubbles only grow in quiet water and burst in a crash.',
+            textZh:
+              '泡沫最费功夫。它的速度是液体速度加五项修正：表面项沿填充率梯度把泡沫推向 phi = 0.45；旋转项用 curl noise 在小于格子的涡里拉出花边；聚拢项为势能 U 的负梯度；小幅随机抖动；以及防止气泡重叠的让位推挤。聚拢势 U 在 6 毫米高的网格上算，不需要邻居搜索：接触项让零散泡沫靠拢到约半层厚，超过半层又互相推开；对数项把四周约 10 厘米内的泡沫向中心收。两项平衡后，泡沫分成约一层厚、边缘清晰、周围是空水的浮筏。另一张 2 毫米地图按半径给粒子分配空间。每个泡沫粒子还用 6 位记录平静时间，所以大而透明的气泡只在平静水面长出，撞击时破裂。',
+          },
+          {
+            type: 'gallery',
+            cols: 2,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-foam-cohesion.svg',
+                alt: 'Foam cohesion potential on a height map: contact term holds specks together and crowds push apart',
+                altZh: '高度图上的泡沫聚拢势：接触项让泡沫黏在一起，过密时又推开',
+                caption: 'The cohesion potential balances contact and crowding, so foam forms rafts instead of spreading like dust.',
+                captionZh: '聚拢势在接触与拥挤之间取平衡，泡沫因此结成浮筏，而不是散成灰尘。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-foam-rafts-anim.svg',
+                alt: 'Animated diagram: foam gathers into rafts, large bubbles grow in quiet water and burst in a crash',
+                altZh: '动画示意图：泡沫聚成浮筏，大气泡在静水中生长、撞击时破裂',
+                caption: 'Foam gathers, crowds, clings and tears; large bubbles need quiet water before they grow.',
+                captionZh: '泡沫聚集、拥挤、黏住又撕裂；大气泡要在安静的水里才长出来。',
+              },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Foam disappears by a state-dependent decay rate: underwater bubbles spend 0.12 life per second, large drops 0.3, dense rafts 0.95, loose foam 1.9, and every extra layer above the first adds another 1.8. That feedback is deliberate. Where a sheet thins, cover drops, foam dies faster, and the hole grows; sheets tear into holes and threads instead of fading evenly. Bubbles rise at a speed drawn from 0.06 + 0.32 xi^2 m/s, slow ones common, fast ones rare; underwater they age slowly and turn into foam only when they reach the surface, which is why foam keeps welling up after a wave has passed. Large drops fly under gravity with per-drop linear drag. Fine spray has its own pool of 131,072 slots, follows the exact solution of linear drag and dies on contact with rock or water.',
+            textZh:
+              '泡沫消失采用与状态相关的消耗率：水下气泡每秒耗 0.12 生命，大飞沫 0.3，密实浮筏 0.95，松散泡沫 1.9，第一层之上的每多一层再加 1.8。这个反馈是故意设计的：薄片变薄后覆盖率下降，泡沫死得更快，孔洞随之扩大，于是泡沫片撕裂成孔和丝，而不是均匀淡出。气泡上升速度从 0.06 + 0.32 xi^2 m/s 里抽，慢的多、快的少；水下衰老很慢，浮到水面才变成泡沫，所以浪过去之后泡沫还会不断冒出来。大飞沫受重力与每个粒子独立的线性阻力飞行。细雾有自己独立的 131072 个槽位，按线性阻力的精确解下落，碰到岩石或水面就消失。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/intertidal/intertidal-foam-bubbles.jpg',
+              alt: 'Close view of Cove foam: larger caps sit in dense foam with fine bubbles along the edges',
+              altZh: 'Cove 泡沫特写：较大的气泡帽嵌在密实泡沫里，边缘是细密小泡',
+              caption: 'A close view of Cove: larger caps sit in dense foam, with fine bubbles along the edges.',
+              captionZh: 'Cove 特写：较大的气泡帽嵌在密实泡沫里，边缘是细密小泡。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'Building the Surface, Foam Rendering and Caustics',
+        titleZh: '水面重建、泡沫渲染与焦散计算',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Rendering has no triangles for the water. Once per frame liquid particles are splatted into a density grid twice as fine as the solver grid with a poly6 kernel, W(d) = (1/9.97)(1 - d^2 / 2.5^2)^3 for d < 2.5. At rest one particle per fine cell keeps density at 1. Near rock, the missing half of the kernel is divided out; deep inside, density is pulled toward 1 so random gaps do not become holes; two smoothing passes mix each value with 60% of the mean of its six neighbours. The surface is the 0.36 isosurface, found per pixel by marching a ray through the grid and refining the crossing, skipping empty space with a coarse min/max grid. Millimetre ripples are too small for the grid and are added to the normal only, using the gravity-capillary dispersion relation.',
+            textZh:
+              '渲染水面时不用三角形网格。每帧把液体粒子用 poly6 核洒进一张比求解网格细两倍的密度场，W(d) = (1/9.97)(1 - d^2 / 2.5^2)^3，d < 2.5。静止时每个细格一个粒子，密度正好为 1。靠岩石时核缺了一半，就除以剩余比例；水体深处把密度向 1 拉，避免随机空隙变成洞；再做两遍平滑，每个值混入六个邻居均值的 60%。水面取 0.36 等值面，逐像素沿射线穿过网格并细化交点，用粗粒度 min/max 网格跳过空气。毫米级细纹网格分辨不了，只用重力-毛细波色散关系加到法线上，改变反射而不改变形状。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/intertidal/intertidal-surface.svg',
+              alt: 'From particles to a surface: density splatting, smoothing, isosurface extraction and normal refinement',
+              altZh: '从粒子到水面：密度泼溅、平滑、等值面提取与法线修正',
+              caption: 'Liquid particles splat into a density field; the water surface is the 0.36 isosurface.',
+              captionZh: '液体粒子泼溅成密度场，水面就是 0.36 等值面。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'Foam is white for a simple reason: nothing in it is white. It is water and air, and light that meets a bubble wall at a steep angle reflects completely; where thousands of rings merge, the eye sees white. Far away each foam particle adds a soft spot to a thickness image plus a tiny sharp dome for grain. Close up the shader draws the nine nearest fine bubbles of a patch and shows whichever reaches highest along the ray, pressing neighbours into straight walls; larger clear bubbles sit deep in the water and only a flat dome looks out. Underwater bubbles go into a 3D texture and add scattered teal light along the ray. Droplets stretch along their motion like a short exposure; fine spray draws as faint one-pixel streaks.',
+            textZh:
+              '泡沫是白的，原因并不神秘：里面没有任何东西是白的，只有水和空气。光线以足够大的角度碰到气泡壁会全反射，成千上万个亮环叠在一起，眼睛看到的就是白。远处每个泡沫粒子在一张厚度图上加一块柔和亮斑，再用一个很小的锐利圆顶保留颗粒感。近处 shader 画一簇里最近的九个细气泡，沿射线挑出最高的那个，把邻居压成直壁；较大的透明气泡沉在水面下，只露出一个扁平圆顶。水下气泡写进 3D 纹理，沿视线叠加散射的青绿色光。飞沫沿运动方向拉伸，像短曝光；细雾画成约一像素宽的淡条纹。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Cove also computes caustics. A 192 x 160 light-field texture stores the first water surface seen from above: RGB is the normal, alpha is height. A vertex shader refracts parallel sun rays through that surface with an air-to-water index ratio of 0.75 and projects them onto a 384 x 320 grid over a light map of 1152 x 960. Each projected triangle carries its original grid coordinates; the fragment shader measures the area ratio with the determinant of the screen-space derivatives of those coordinates, so a halved footprint doubles intensity before shading. Overlapping folds add together, and a small depth-dependent red/blue offset gives the colored edge of a bright line. The light map is anchored to a plane 0.222 m above the simulation floor, near the tops of the pebbles, and the water shader projects rock hits onto it, so the pattern stays put when the camera moves. The single plane works best on the shallow bed; steep walls and deep water can show misplaced highlights.',
+            textZh:
+              'Cove 还计算焦散。一张 192 x 160 的光场纹理记录从上往下看到的第一层水面：RGB 是法线，alpha 是高度。顶点 shader 以 0.75 的空气到水折射率比把平行阳光穿过水面，投影到覆盖在 1152 x 960 光图上的 384 x 320 网格。每个投影三角形带着原始网格坐标；片元 shader 用这两个坐标的屏幕空间偏导数行列式测量面积比，面积减半，着色前强度就翻倍。折叠重叠的三角形会叠加，红蓝通道的小幅深度偏移给出亮线的彩色边缘。光图锚定在模拟地板上方 0.222 米、靠近卵石顶部的平面上，水体 shader 把岩石上的命中点投到光图上，因此镜头移动时花纹仍贴在原地。单投影平面在浅滩效果最好，陡壁和深水可能出现位置不对的高光。',
+          },
+          {
+            type: 'gallery',
+            cols: 2,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-caustics-off.jpg',
+                alt: 'Cove pebble bed with ordinary underwater shading and caustics off',
+                altZh: 'Cove 卵石滩，焦散关闭，只有普通水下着色',
+                caption: 'Caustics off: the same wave, pebble outlines and camera.',
+                captionZh: '焦散关闭：同一道浪、同样的卵石轮廓与镜头。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-caustics-on.jpg',
+                alt: 'Cove pebble bed with focused sunlight caustics on',
+                altZh: 'Cove 卵石滩，开启焦散，阳光聚成亮线',
+                caption: 'Caustics on: sunlight gathers into narrow curves across the submerged pebbles.',
+                captionZh: '焦散开启：阳光在水下卵石上聚成细亮线。',
+              },
+            ],
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/intertidal/intertidal-caustic-rays.svg',
+              alt: 'Animated diagram: parallel rays bend at a moving surface and form bright patches where they converge',
+              altZh: '动画示意图：平行光线在运动水面折射，汇聚处形成亮斑',
+              caption: 'Snell refraction through the extracted surface: where rays converge, intensity rises.',
+              captionZh: '阳光穿过提取出的水面按 Snell 定律折射：光线汇聚处强度升高。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'Debug Views and the Recorded Demo',
+        titleZh: '调试视图与实录演示',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Every scene can be inspected in five views, all showing the same simulated frame. Beauty is the finished picture. Clay replaces materials with one gray surface to judge shape. Particles draws the whitewater by kind: mint foam, blue bubbles, orange to yellow droplets. Wetness shows recently touched rock in orange and water depth from pale green to dark blue. Mesh draws one solver cell per square to show the true resolution. Press Space to freeze a wave, press 1 through 5 to switch, and drag the divider to compare any view with Beauty.',
+            textZh:
+              '每个场景都能用五种视图检查同一帧模拟。Beauty 是最终画面；Clay 把所有材质换成灰色，方便看形状；Particles 按种类画白水（薄荷色泡沫、蓝色气泡、橙色到黄色的飞沫）；Wetness 用橙色标出刚被水打湿的岩石，用浅绿到深蓝表示水深；Mesh 每格画一个求解单元，老老实实展示分辨率。按空格暂停，按 1 到 5 切换，拖动分隔线可以把任意视图和 Beauty 对照。',
+          },
+          {
+            type: 'gallery',
+            cols: 3,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-view-beauty.jpg',
+                alt: 'Beauty view: shaded water, foam and rock',
+                altZh: 'Beauty 视图：带光照的水面、泡沫与岩石',
+                caption: '1 · Beauty: the finished picture.',
+                captionZh: '1 · Beauty：最终画面。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-view-clay.jpg',
+                alt: 'Clay view: one gray material showing foam relief on the water',
+                altZh: 'Clay 视图：单一灰色材质，展示水面上的泡沫起伏',
+                caption: '2 · Clay: shape only, foam has a small height of its own.',
+                captionZh: '2 · Clay：只看形状，泡沫自身有一点高度。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-view-particles.jpg',
+                alt: 'Particles view: mint foam, blue bubbles and orange droplets over the water',
+                altZh: 'Particles 视图：水面上薄荷色泡沫、蓝色气泡与橙色飞沫',
+                caption: '3 · Particles: foam, bubbles and droplets by kind.',
+                captionZh: '3 · Particles：按种类显示泡沫、气泡与飞沫。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-view-wetness.jpg',
+                alt: 'Wetness view: recently wet rock in orange, water depth from pale green to dark blue',
+                altZh: 'Wetness 视图：刚打湿的岩石为橙色，水深从浅绿到深蓝',
+                caption: '4 · Wetness: recently wet rock and water depth.',
+                captionZh: '4 · Wetness：刚被打湿的岩石与水深。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/intertidal/intertidal-view-mesh.jpg',
+                alt: 'Mesh view: one solver cell per square showing surface resolution',
+                altZh: 'Mesh 视图：每格一个求解单元，展示水面分辨率',
+                caption: '5 · Mesh: one solver cell per square, an honest look at resolution.',
+                captionZh: '5 · Mesh：每格一个求解单元，诚实展示分辨率。',
+              },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'The clip below was recorded from the WebGPU build at 1280 x 720: first Inlet with a slight orbit, then Cove foam over the pebble bed, and finally Pool where two clicks create ripples under the floating ring.',
+            textZh:
+              '下面这段视频录自 1280 x 720 的 WebGPU 构建：先是 Inlet 带一点环绕的峡湾浪，然后是 Cove 卵石滩上的泡沫，最后是 Pool 里两次点击在漂浮圈周围激起的涟漪。',
+          },
+          {
+            type: 'video',
+            media: {
+              type: 'video',
+              src: '/uploads/blog/intertidal-demo.mp4',
+              poster: '/uploads/blog/intertidal-demo-poster.jpg',
+              caption: 'Demo: Inlet wave, Cove foam over pebbles, and Pool ripples with the floating ring.',
+              captionZh: '演示：Inlet 的峡湾浪、Cove 卵石滩上的泡沫，以及 Pool 点击涟漪与漂浮圈。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'Simplifications, Performance and Known Limits',
+        titleZh: '简化假设、性能取舍与已知局限',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Tidal Light is a real-time picture, not an engineering tool. Known shortcuts: water ignores whitewater; PIC/APIC has no surface tension or viscosity, so thin sheets break at grid scale; there is no air pressure; SPH water is compressible by about 13% under 30 cm; the pressure solve stops after a fixed number of sweeps and the drift correction adds small divergence on purpose; whitewater constants are tuned by eye against footage; foam cohesion uses a 2D height map so overhanging crests mix above and below; fine ripples are shading only.',
+            textZh:
+              'Tidal Light 是实时画面，不是工程工具。已知的简化有：水忽略白水，泡沫和气泡不会让水变慢变轻；PIC/APIC 没有表面张力与粘性，薄水片在网格尺度就破碎；没有空气压力；SPH 的水在 30 厘米水深下可压缩约 13%；压力求解只做固定次数扫描，drift correction 会故意留下少量散度；白水常数是对照实拍画面肉眼调的；泡沫聚拢用二维高度图，悬挑浪冠上下会算在一起；细纹只影响着色。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Quality scales from Lite (20 mm cells, 0.45M liquid particles) to Ultra (8 mm, 6.0M); phones start on Lite and other devices on Medium, and an adaptive pacer shrinks resolution before slowing the water. Playback at 1x runs at half the physical rate because waves this small look hurried at real speed. Desktop playback targets up to 120 distinct water frames per second; between solver steps the renderer projects particles forward with their velocities for display only. At High, about 320,000 of 3.7 million cells take part in the pressure solve, which is why a browser can keep up at all.',
+            textZh:
+              '画质从 Lite（20 毫米格子、45 万液体粒子）到 Ultra（8 毫米、600 万）；手机默认 Lite，其他设备默认 Medium，自适应节流会先降分辨率再放慢水流。1x 播放只跑物理速度的一半，因为这么小的浪按真实速度看会显得太急。桌面播放目标是最多每秒 120 个不同水体帧；求解步之间渲染器用粒子速度向前外推位置，只影响显示。High 档 370 万个格子里约 32 万个参与压力求解，这也是浏览器能跑得动的原因。',
+          },
+          {
+            type: 'paragraph',
+            text: 'The result is a small living slice of coast: a solver you can pause, five honest views into the same frame, and a demo that runs entirely in the browser.',
+            textZh:
+              '最终得到一小块活着的海岸：可以暂停的求解器、五个观察同一帧的诚实视图，以及一个完全跑在浏览器里的演示。',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'paper-studio-research-workbench',
+    title: 'Paper Studio: A Traceable Multi-Agent Workbench for Paper Writing',
+    titleZh: 'Paper Studio：可追溯的多智能体论文写作工作台',
+    excerpt:
+      'Paper Studio turns a research idea into a traceable paper pipeline: seven writing gates, a six-source literature survey, a reusable paper wiki, and a web workbench for briefings, review scores, charts and export. This post walks through the pieces and ends with the deployed demo.',
+    excerptZh:
+      'Paper Studio 把一个研究想法接成可追溯的论文流水线：七道写作 Gate、六源文献调研、可复用的论文 Wiki，以及带每日简报、审稿评分、图表与导出的 Web 工作台。本文拆解各模块如何协作，文末附线上 Demo。',
+    date: '2026-12',
+    tags: ['Paper Studio', 'Research Agents', 'Academic Writing', 'Full Stack'],
+    category: 'ai-tools',
+    readTime: '9 min',
+    status: 'published',
+    cover: '/uploads/blog/paper-studio/paper-studio-home.jpg',
+    links: [
+      {
+        href: 'https://research.arthurlirui.com',
+        label: 'research.arthurlirui.com (live demo)',
+        labelZh: 'research.arthurlirui.com（线上 Demo）',
+      },
+    ],
+    sections: [
+      {
+        title: 'Why Paper Writing Needs a Pipeline, Not a Prompt',
+        titleZh: '论文写作需要流水线而非单次提示词',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Most AI writing tools work as a single prompt: paste an idea, wait, get a long draft. Real papers are not produced that way. A paper moves through a research question, a literature map, a method and experiment section, a first draft, internal review, a revision, and a submission checklist. Each stage produces a different kind of artifact, and each artifact depends on the ones before it.',
+            textZh:
+              '多数 AI 写作工具的工作方式都是一次提示词：把想法贴进去，等一会儿，拿到一篇长稿。真实的论文不是这么写出来的。一篇论文要先钉住研究问题，再理清文献地图，接着是方法与实验、初稿、内部评审、修订和投稿清单。每个阶段产出不同性质的文档，后一阶段又依赖前一阶段的结果。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Paper Studio is built around that structure. The core is a seven-gate writing pipeline driven by Markdown role cards: a principal investigator, research analyst, methods expert, editor and reviewer each have their own card and deliverables. On top of the pipeline sit an optional survey subsystem (six academic sources, pluggable web search, PDF reading, a deduplicated knowledge base) and a web workbench for briefings, search, wiki notes, writing projects and community discussion. The same engine is exposed through a human CLI, a JSON CLI for agents, and the web app.',
+            textZh:
+              'Paper Studio 就围绕这套结构搭建。核心是一条由 Markdown 角色卡驱动的七道 Gate 写作流水线：课题负责人、文献分析师、方法专家、编辑、审稿人各有自己的角色卡和交付物。流水线之上是可选的调研子系统（六源学术检索、可插拔网络搜索、PDF 阅读、去重知识库），再往上是 Web 工作台，覆盖每日简报、论文检索、Wiki 笔记、写作项目和社区讨论。同一套引擎同时暴露给人类 CLI、面向智能体的 JSON CLI 和 Web 应用。',
+          },
+        ],
+      },
+      {
+        title: 'The Gated Writing Pipeline',
+        titleZh: '分阶段 Gate 写作流水线',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The 7-Gate workflow is a file-based relay, not a group chat of agents. Every gate reads the workspace left by earlier gates, runs one role or a small set of roles, writes a named Markdown artifact, and records its state in a checkpoint. You can run a single gate, a range, or the full pipeline. Interrupted runs resume from the last completed gate, and in the web app the same progress streams to the browser over Server-Sent Events.',
+            textZh:
+              '7-Gate 工作流是一场基于文件的接力，不是几个智能体围坐聊天。每道 Gate 读取前序 Gate 留下的工作区，调用一个或少数几个角色，写出固定命名的 Markdown 产物，并把状态记进 checkpoint。可以只跑一道 Gate，也可以跑一段区间或者全流程。中断之后从最后完成的 Gate 继续，Web 端则用 Server-Sent Events 把同一份进度实时推到浏览器。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Gate 0, Topic Fit: the PI reviews the brief and fixes the core claim in 00_brief_reviewed.md.',
+              'Gate 1, Literature Scan: the analyst maps related work and gaps into 01_literature_review.md.',
+              'Gate 2, Methods and Experiments: the methods expert writes the technical plan and experiment design into 02_methodology.md.',
+              'Gate 3, Drafting: the editor turns outline, method and survey context into 04_paper_draft_v1.md.',
+              'Gate 4, Peer Review: the reviewer produces five-dimension comments in 05_review_comments.md.',
+              'Gate 5, Revision: the editor addresses the review and writes 06_paper_draft_v2.md.',
+              'Gate 6, Delivery Prep: the production manager compiles 07_submission_checklist.md.',
+            ],
+            itemsZh: [
+              'Gate 0 选题契合：PI 审阅简报、钉死核心论点，产出 00_brief_reviewed.md。',
+              'Gate 1 文献定位：分析师梳理相关工作与研究空白，产出 01_literature_review.md。',
+              'Gate 2 方法与实验：方法专家写出技术方案与实验设计，产出 02_methodology.md。',
+              'Gate 3 初稿撰写：编辑把大纲、方法与调研上下文组织成 04_paper_draft_v1.md。',
+              'Gate 4 模拟审稿：审稿人给出五维评审意见，产出 05_review_comments.md。',
+              'Gate 5 修订定稿：编辑逐条回应审稿意见，产出 06_paper_draft_v2.md。',
+              'Gate 6 交付准备：制作统筹汇总投稿检查清单，产出 07_submission_checklist.md。',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Cost control is part of the pipeline too. Gates that need judgment (topic fit, methods, review, revision) call the strong model tier, drafting uses the standard tier, and delivery checks use the cheap tier. In the web app the artifacts stay editable in place, and a project can be imported from a LaTeX source or exported back to Markdown, LaTeX, PDF or DOCX.',
+            textZh:
+              '成本控制也写进了流水线：需要判断的 Gate（选题、方法、审稿、修订）走强模型档，初稿用标准档，交付检查用便宜档。Web 端里这些产物可以直接在页面上修改，项目也能从 LaTeX 源码导入，再导出为 Markdown、LaTeX、PDF 或 DOCX。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/paper-studio/paper-studio-write-tutorial.jpg',
+              alt: 'Paper Studio tutorial page for the 7-Gate writing pipeline',
+              altZh: 'Paper Studio 教程中心的 7-Gate 写作流程页面',
+              caption:
+                'Tutorial center: create a project, sketch the innovation design, then run the seven gates from one workbench.',
+              captionZh:
+                '教程中心：创建写作项目、填写创新点设计，然后在工作台一键跑完七道 Gate。',
+            },
+          },
+          {
+            type: 'metrics',
+            items: [
+              { label: '写作 Gate', labelEn: 'Writing gates', value: '7 道', valueEn: '7' },
+              { label: '角色卡', labelEn: 'Role cards', value: '10 个', valueEn: '10' },
+              { label: '学术检索源', labelEn: 'Academic sources', value: '6 个', valueEn: '6' },
+              {
+                label: '使用入口',
+                labelEn: 'Interfaces',
+                value: 'CLI / Agent / Web',
+                valueEn: 'CLI / Agent / Web',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Literature Survey and Evidence Collection',
+        titleZh: '先调研：文献检索与证据收集',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A writing pipeline is only as good as the evidence it reads. The survey subsystem is optional, so the gate workflow still runs without it, but once enabled its output flows into Gate 1 and Gate 3 as context. The collect step searches six academic sources (DBLP, Semantic Scholar, Crossref, arXiv, DOAJ and Europe PMC), filters by CCF or CSRankings venue lists, downloads open PDFs, extracts text with pypdf, and asks the LLM to write structured knowledge notes. Sources are deduplicated by SHA-256, normalized title plus year, and URL, so repeated runs build a reusable local library instead of duplicates.',
+            textZh:
+              '写作流水线的上限取决于它读到的证据。调研子系统是可选的，不启用时 Gate 流程照常运行，启用后它的产物会作为 Gate 1 与 Gate 3 的上下文注入。collect 步骤检索六个学术源（DBLP、Semantic Scholar、Crossref、arXiv、DOAJ、Europe PMC），按 CCF 或 CSRankings 会议列表过滤，下载开放获取 PDF，用 pypdf 抽取正文，再让 LLM 整理成结构化知识笔记。来源按 SHA-256、规范化标题加年份、URL 三重去重，反复运行会积累出可复用的本地库，而不是重复条目。',
+          },
+          {
+            type: 'paragraph',
+            text: 'PDF acquisition follows a five-layer fallback chain: candidate URLs from metadata with arXiv, DOI and CVF normalization, then Unpaywall by DOI, then Semantic Scholar openAccessPdf, then conference open-access indexes such as CVF Open Access and the Ke-Sen SIGGRAPH page, and finally an arXiv title search. When a PDF still cannot be reached, the pipeline degrades to abstract and metadata analysis and marks the source, instead of pretending it read the full text. Web research uses a pluggable provider: Doubao FeedCoop by default, DuckDuckGo as the offline fallback, and a mock provider for tests. It can target arXiv, IEEE, ACM, Zhihu and GitHub, write a cross-source research_notes.md and references.bib, and attach Chinese interpretation links from the 23,000+ Paper-Notes index.',
+            textZh:
+              'PDF 获取走五层回退链：先试元数据里的候选链接（对 arXiv、DOI 与 CVF 做归一化），再按 DOI 查 Unpaywall，再查 Semantic Scholar 的 openAccessPdf，然后看会议开放获取索引，例如 CVF Open Access 与 Ke-Sen 的 SIGGRAPH 页面，最后按标题去 arXiv 找预印本。如果仍然拿不到 PDF，流水线会降级到摘要与元数据分析并明确标出，而不是假装读过全文。网络搜索采用可插拔 provider：默认豆包 FeedCoop，离线降级 DuckDuckGo，测试用 mock。调研可以覆盖 arXiv、IEEE、ACM、知乎与 GitHub，汇总出跨来源的 research_notes.md 与 references.bib，并附上 Paper-Notes 两万三千多篇中文解读的链接。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Two smaller tools round out the research side. reviewrag builds an index over downloaded papers and recent arXiv work, reads full text and repositories, and drafts a LaTeX survey with BibTeX. Paper2Agent turns a runnable research repository into an MCP server: it scans the repo, runs reference commands for real, writes thin tool wrappers, verifies them in a fresh session, and packages a zip with USAGE.md. A computational paper can then answer questions through an MCP client instead of staying a static PDF.',
+            textZh:
+              '调研一侧还有两个小工具。reviewrag 对已下载论文和近期 arXiv 工作建索引，阅读全文与代码仓库，再起草带 BibTeX 的 LaTeX 综述。Paper2Agent 把一个可运行的研究仓库转成 MCP server：扫描仓库、真实执行参考命令、生成薄工具封装、在独立会话里验证，最后打包出带 USAGE.md 的 zip。这样一篇计算型论文可以通过 MCP 客户端回答问题，而不只是一份静态 PDF。',
+          },
+        ],
+      },
+      {
+        title: 'The Web Workbench and Deployment',
+        titleZh: 'Web 工作台与线上部署',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The front end is a Next.js 14 App Router app with Tailwind and SWR, talking to a FastAPI backend over REST plus SSE. Data lives in Postgres through asyncpg, with project artifacts on the filesystem. Auth uses a signed session cookie, bcrypt plus pepper password hashing, CSRF checks on writes, and optional Feishu or WeChat OAuth. The interface ships in English and Chinese and has a separate mobile layout.',
+            textZh:
+              '前端是 Next.js 14 App Router 加 Tailwind 与 SWR，通过 REST 与 SSE 连接 FastAPI 后端。数据存在 Postgres（asyncpg），项目产物落在文件系统。鉴权用签名 session cookie、bcrypt 加 pepper 的密码哈希、写操作的 CSRF 校验，另可选飞书或微信 OAuth。界面提供中英文两套文案，并单独做了移动端布局。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/paper-studio/paper-studio-features.jpg',
+              alt: 'Paper Studio workbench feature matrix and the seven-gate writing pipeline',
+              altZh: 'Paper Studio 工作台功能矩阵与七道 Gate 写作流水线',
+              caption:
+                'Landing page: the workbench matrix and the seven-gate pipeline at a glance.',
+              captionZh: '首页：工作台功能矩阵与七道 Gate 写作流水线一览。',
+            },
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Briefings: subscriptions by topic and venue rank, daily search and LLM innovation analysis, optional Zhihu discussion, plus RSS, webhook, Feishu and WeCom bot delivery.',
+              'Search and Wiki: multi-source online search, fuzzy search over the local library, one-click add to Wiki with SSE progress, five-dimension scoring, comments and co-editing.',
+              'Writing: project workbench, live gate progress, pipeline logs, paragraph polishing with preview, ECharts charts from plain text, an experiment-code iteration loop, and LaTeX, PDF, Word and Markdown export.',
+              'Community: public work pages, real-name discussion groups, replies, and a tutorial center that walks through each module step by step.',
+            ],
+            itemsZh: [
+              '每日简报：按主题与会议等级订阅，每天自动检索并让 LLM 分析创新点，可选知乎讨论，支持 RSS、Webhook、飞书与企微机器人推送。',
+              '检索与 Wiki：多源在线检索、本地库模糊搜索，一键加入 Wiki 并看 SSE 进度，配五维评分、留言与协作编辑。',
+              '论文写作：项目工作台、Gate 实时进度、流水线日志、分段润色与预览、自然语言生成 ECharts 图表、实验代码迭代循环，以及 LaTeX、PDF、Word、Markdown 导出。',
+              '社区：公开作品介绍页、实名讨论组与回复，另有教程中心，把每个模块拆成上手步骤。',
+            ],
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/paper-studio/paper-studio-tutorial.jpg',
+              alt: 'Paper Studio Tutorial Center with the module sidebar and step-by-step onboarding',
+              altZh: 'Paper Studio 教程中心：左侧模块目录与分步上手指引',
+              caption:
+                'The tutorial center turns each module into a short step-by-step track, from account setup to briefings, search, wiki and writing.',
+              captionZh: '教程中心把每个模块拆成几步操作，从注册到简报、检索、Wiki 与写作逐项走通。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'The production deployment is a single Fly.io app in Tokyo: Next.js and FastAPI run in one container under supervisord, with Fly Postgres for accounts, tasks and briefings, and a Fly volume for project files, wiki PDFs and briefings. The public domain is research.arthurlirui.com.',
+            textZh:
+              '线上部署是一个放在东京的 Fly.io 单 app：Next.js 与 FastAPI 在同一容器里由 supervisord 管理，Fly Postgres 存账号、任务与简报，Fly volume 挂项目文件、Wiki PDF 与简报。公网域名是 research.arthurlirui.com。',
+          },
+        ],
+      },
+      {
+        title: 'Known Limits and the Live Demo',
+        titleZh: '已知边界与线上 Demo',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A few limits are worth stating clearly. The simulated review in Gate 4 is an assistive five-dimension critique, not real peer review. When a paywalled paper cannot be downloaded, its note is built from abstract or snippet and should be read that way. Experiment code generated in the iteration loop runs in a restricted process, not an operating-system sandbox, and every result still needs a human to accept it. The web app is built as a single-team research workbench, not a multi-tenant enterprise platform.',
+            textZh:
+              '有几条边界值得说清楚。Gate 4 的模拟审稿是辅助性的五维批评，不等同于真实同行评审。付费论文下载不到时，笔记只能基于摘要或片段生成，阅读时要记住这一点。迭代循环里生成的实验代码运行在受限进程中，不是操作系统级沙箱，结果也需要人确认后再采纳。Web 应用定位是单团队科研工作台，不是多租户企业平台。',
+          },
+          {
+            type: 'paragraph',
+            text: 'Paper Studio is live as PCL CloudBrain Research Copilot: daily top-venue briefings, paper search, Wiki notes, a writing workbench and a community. You can register and follow the tutorial without deploying anything. The link is below.',
+            textZh:
+              'Paper Studio 以「鹏城云脑 科研合伙人」的形态上线：每日顶会简报、论文检索、Wiki 笔记、写作工作台与社区。无需自行部署，注册后跟着教程就能走通全流程。链接在下方。',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tomography-notes-overview',
+    title: 'Tomography Notes: A Reading Map for Ill-Posed CT Reconstruction',
+    titleZh: '层析成像手记：病态 CT 重建阅读地图',
+    excerpt:
+      'Tomographic reconstruction turns X-ray projections into a 3D density field, and becomes brutally ill-posed when views are sparse, angles are narrow, noise dominates or the sample moves. This guide pulls five papers from ICCV 2021 to AAAI 2027 into one map: the problem variants, the shared ideas, the numbers and the open questions.',
+    excerptZh:
+      '层析重建把一序列 X-ray 投影变成三维密度场，一旦视角稀疏、角度受限、噪声主导或样品在扫描中运动，问题就变得高度病态。本文把从 ICCV 2021 到 AAAI 2027 的五篇论文收进一张地图：问题变体、共享思路、关键数字与仍未解决的问题。',
+    date: '2026-12',
+    tags: ['Tomography', 'CT Reconstruction', 'Inverse Problems', 'Research Map'],
+    category: 'imaging',
+    readTime: '9 min',
+    status: 'published',
+    cover: '/uploads/showcase/ct-rose-t10-poster.jpg',
+    links: [
+      {
+        href: '/showcase/ct-tomography',
+        label: 'CT Tomography collection page',
+        labelZh: 'CT 断层扫描项目合集页',
+      },
+      {
+        href: '/research/inside-out-reconstruction',
+        label: 'Research direction: Inside-Out 3D Reconstruction',
+        labelZh: '研究方向：三维重建，由外而内透视万物',
+      },
+      {
+        href: '/publications',
+        label: 'All publications',
+        labelZh: '全部论文',
+      },
+    ],
+    sections: [
+      {
+        title: 'The Same Inverse Problem Under Different Scarcity Regimes',
+        titleZh: '不同缺失条件下的同一个逆问题',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Every paper in this line solves the same equation: detector readings are line integrals of an unknown attenuation field along X-rays, plus noise. With a full rotation, fine angular steps and plenty of dose, filtered backprojection inverts that equation in milliseconds. The interesting cases are the ones where measurements are not enough: a 45° angular range, eight views instead of hundreds, a cryo-ET tilt series buried in noise with a missing wedge of angles, or a specimen that deforms while the gantry turns.',
+            textZh:
+              '这条研究线上的每篇论文都在解同一个方程：探测器读数等于未知衰减场沿 X 射线的线积分，再叠加噪声。投影覆盖完整旋转、角度步进足够密、剂量充足时，滤波反投影几毫秒就能完成反演。真正有意思的是测量不够的情况：45° 的角度范围，八个而不是几百个视角，被噪声淹没且缺少楔形角度的 cryo-ET 倾斜序列，以及扫描旋转过程中持续形变的样品。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Limited angle: a 45° scan leaves a wide missing wedge, and boundaries and high-frequency structure are the first to go (IntraTomo).',
+              'Sparse view: as few as 8 projections over 180°, where FBP collapses and TV-regularized solvers smear fine detail (IntraTomo, convex polyhedra).',
+              'Low-dose cryo-ET: missing wedge, sample drift and extreme noise force reconstruction and denoising to be solved together (adaptive differentiable grids).',
+              'Dynamic CT: acquisition angle and time are coupled, and geometric deformation entangles with material density evolution (MAT-Gaussian).',
+            ],
+            itemsZh: [
+              '有限角度：45° 扫描留下宽阔的缺失楔形，边界与高频结构最先丢失（IntraTomo）。',
+              '稀疏视角：180° 内只有最少 8 个投影，FBP 直接崩坏，TV 正则求解器把细节抹平（IntraTomo、凸多面体）。',
+              '低剂量 cryo-ET：缺失楔形、样品漂移与极端噪声，迫使重建与去噪同时求解（可微自适应网格）。',
+              '动态 CT：采集角度与时间耦合，几何形变又与材料密度演化纠缠在一起（MAT-Gaussian）。',
+            ],
+          },
+          {
+            type: 'metrics',
+            items: [
+              { label: '篇论文', labelEn: 'Papers', value: '5 篇', valueEn: '5' },
+              { label: '年份跨度', labelEn: 'Years', value: '2021 → 2027', valueEn: '2021 → 2027' },
+              { label: '动态场景 PSNR', labelEn: 'Dynamic-scene PSNR', value: '39.81 dB', valueEn: '39.81 dB' },
+              { label: '整块三维锥束重建', labelEn: 'Full 3D cone-beam recon', value: '约 45 分钟', valueEn: '~45 min' },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'From Coordinate Fields to Explicit Primitives',
+        titleZh: '从坐标场到显式基元',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The papers fall into two movements. The first three turn tomography into a differentiable optimization problem and make the representation efficient: a self-supervised coordinate field (IntraTomo), an octree of neural features with an explicit rendering engine (NeAT), and an octree of differentiable density grids for noisy biological data (cryo-ET). The two recent papers redesign the primitive itself: convex polyhedra for hard boundaries in sparse-view CT, and temporal Gaussians for continuous-time dynamic CT.',
+            textZh:
+              '五篇论文可以分成两步。前三篇把层析变成可微优化问题并让表征更高效：自监督坐标场（IntraTomo）、八叉树神经特征加显式渲染引擎（NeAT）、面向高噪声生物数据的八叉树可微密度网格（cryo-ET）。最近两篇则重做基元本身：用凸多面体刻画稀疏视角 CT 的硬边界，用时间高斯处理连续时间动态 CT。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'IntraTomo (ICCV 2021). A coordinate network acts as a sinogram prediction prior and is trained self-supervised on the object’s own incomplete projections, iterated with a geometry refinement solver that adds local (TV) and non-local geometric priors. Reaches state of the art on 45° limited angle, 8-view sparse and 8× super-resolution CT, and also handles sinogram extrapolation, inpainting and denoising directly in projection space.',
+              'NeAT (SIGGRAPH 2022). A sparse octree whose leaves hold 8-dimensional neural feature grids, decoded by a shared 4,801-parameter MLP. Differentiable log-space Beer-Lambert rendering drives the optimization, and geometric plus radiometric self-calibration is solved inside reconstruction. Full 3D cone-beam reconstruction finishes in about 45 minutes on an A100; NeRF-style training on the same problem takes about 24 hours.',
+              'Adaptive differentiable grids (Bioinformatics Advances 2023). An octree of differentiable 3D density grids optimized directly from cryo-ET projections, combining data fidelity with TV, boundary consistency and a cross-node non-local constraint. Nodes split, merge or disable during training, concentrating compute in feature-rich regions. Validated on real SARS-CoV-2, HIV-1 and yeast data with the lowest computing time among the compared methods.',
+              'Geometry-adaptive 3D convex polyhedra (ICME 2026). Deformable convex primitives parameterized by bounding planes, density, smoothness and sharpness, rendered by an unordered convex density-accumulation rasterizer instead of alpha blending. Across 15 CT objects in three categories it gains 3.66 dB PSNR and 1.40% SSIM over prior novel-view methods, converges in about 10 minutes, and its synthesized views lift FDK, SART and ASD-POCS by up to 14.07 dB.',
+              'MAT-Gaussian (AAAI 2027). A shared canonical Gaussian field plus a deformation network that predicts position, rotation, scale and density at any timestamp t. Filtered coarse-volume initialization stabilizes the ill-posed optimization, and Temporal Material Interface Densification (TMID) moves Gaussians onto evolving attenuation boundaries. Trained only with projection-domain losses, it reaches 39.81 dB PSNR and 0.9657 SSIM on five real dynamic scenes, 2.01 dB above the strongest competitor, with much less training time and storage.',
+            ],
+            itemsZh: [
+              'IntraTomo（ICCV 2021）：坐标网络充当正弦图预测先验，只靠物体自身的不完整投影自监督训练，再与几何细化求解器交替迭代，加入局部（TV）与非局部几何先验。在 45° 有限角、8 视角稀疏与 8 倍超分辨率 CT 上达到 SOTA，还能直接在投影域做正弦图外推、修补与去噪。',
+              'NeAT（SIGGRAPH 2022）：稀疏八叉树的叶子节点内嵌 8 维神经特征网格，由共享的 4,801 参数微型 MLP 解码。可微的对数域 Beer-Lambert 渲染驱动优化，几何与光度自标定一并纳入重建求解。A100 上约 45 分钟完成整块三维锥束重建，NeRF 式训练在同一问题上要 24 小时左右。',
+              '可微自适应网格（Bioinformatics Advances 2023）：八叉树结构的三维密度网格直接从 cryo-ET 投影优化，数据保真项与 TV、边界一致性、跨节点非局部约束联合求解。训练中节点自适应分裂、合并或禁用，把算力集中到结构丰富的区域。在真实 SARS-CoV-2、HIV-1 与酵母数据上验证，计算时间在对比方法中最低。',
+              '几何自适应三维凸多面体（ICME 2026）：可形变凸基元由包围平面、密度、平滑度与锐度参数化，用无序凸密度累积光栅器替代 alpha 混合。在人体器官、动植物与人造物三类共 15 个 CT 物体上，比既有新视角方法高 3.66 dB PSNR 与 1.40% SSIM，约 10 分钟收敛；合成的新视角还能把 FDK、SART、ASD-POCS 的稀疏视角重建最多提升 14.07 dB。',
+              'MAT-Gaussian（AAAI 2027）：共享规范高斯场加一个形变网络，预测任意时刻 t 的位置、旋转、尺度与密度。滤波粗体初始化稳住病态优化，时序材料界面致密化（TMID）把高斯搬到不断演化的衰减边界上。仅用投影域损失训练，在五个真实动态场景上取得 39.81 dB PSNR 与 0.9657 SSIM，比最强对比方法高 2.01 dB，训练时间与存储大幅降低。',
+            ],
+          },
+          {
+            type: 'gallery',
+            cols: 3,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/teasers/intratomo.png',
+                alt: 'IntraTomo sparse-view CT reconstruction figure',
+                altZh: 'IntraTomo 稀疏视角 CT 重建结果图',
+                caption: 'IntraTomo: sparse-view reconstruction with 8 to 20 views over 180°.',
+                captionZh: 'IntraTomo：180° 内 8 到 20 个视角的稀疏重建。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/teasers/neat2.png',
+                alt: 'NeAT pipeline: X-ray images, neural adaptive tomography octree, optimized 3D geometry',
+                altZh: 'NeAT 管线：X-ray 图像、神经自适应层析八叉树与优化后的三维几何',
+                caption: 'NeAT: from X-ray images to an adaptive octree and a 3D volume with optimized calibration.',
+                captionZh: 'NeAT：从 X-ray 图像到自适应八叉树，再到优化标定后的三维体。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/figures/adaptive-diff-grids-cryo-et/fig1.png',
+                alt: 'Cryo-ET reconstruction comparison on SARS-CoV-2, HIV-1 and yeast cell data',
+                altZh: 'SARS-CoV-2、HIV-1 与酵母细胞 cryo-ET 数据的重建对比',
+                caption: 'Cryo-ET: reconstruction comparison on SARS-CoV-2, HIV-1 and yeast cell data.',
+                captionZh: 'cryo-ET：SARS-CoV-2、HIV-1 与酵母细胞数据上的重建对比。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/polyhedron-pepper.jpg',
+                alt: 'Convex polyhedra 25-view pepper reconstruction compared with SAX-NeRF',
+                altZh: '凸多面体 25 视角甜椒重建与 SAX-NeRF 对比',
+                caption: 'Convex polyhedra: 25-view pepper at 34.30 dB in 10 minutes, against SAX-NeRF at 31.04 dB in 4 h 40 min.',
+                captionZh: '凸多面体：25 视角甜椒 10 分钟达到 34.30 dB，SAX-NeRF 用 4 小时 40 分钟才到 31.04 dB。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/mat-gaussian-recon.jpg',
+                alt: 'MAT-Gaussian dynamic CT: crystal sugar and lentils reconstructed at four timestamps',
+                altZh: 'MAT-Gaussian 动态 CT：水晶糖与扁豆在四个时刻的重建结果',
+                caption: 'MAT-Gaussian: crystal sugar and lentils at four timestamps, volume renderings and X-ray slices.',
+                captionZh: 'MAT-Gaussian：水晶糖与扁豆在四个时刻的体渲染与 X-ray 切片。',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Shared Design Principles Across the Series',
+        titleZh: '贯穿全线的共同设计原则',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The papers change problems, datasets and primitives, but three design choices recur in all of them.',
+            textZh: '五篇论文换了问题、数据集与基元，但三个设计选择反复出现。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Learn from the projections themselves. None of these methods needs a ground-truth volume. IntraTomo trains a coordinate network on the incomplete sinogram, while NeAT, the cryo-ET grids, convex polyhedra and MAT-Gaussian put measured projections at the center of the loss. Ground truth is replaced by physics: a differentiable X-ray forward model.',
+              'Put representation capacity where the object has structure. The line moves from a coordinate MLP, to octrees of neural feature grids and differentiable density grids, to convex polyhedra that deform to boundaries, to temporal Gaussians that densify at moving material interfaces. Explicit structure culls empty space; the learned part regularizes whatever remains.',
+              'Keep X-ray physics inside the renderer. Log-space Beer-Lambert integration in NeAT, density accumulation instead of alpha blending in the polyhedron rasterizer and material-aware attenuation in MAT-Gaussian all depart from RGB NeRF practice. The closer the renderer stays to X-ray imaging, the less the optimizer has to invent.',
+            ],
+            itemsZh: [
+              '只从投影本身学习。这些方法都不需要体数据真值。IntraTomo 在不完整的正弦图上训练坐标网络；NeAT、cryo-ET 网格、凸多面体与 MAT-Gaussian 都把实测投影放在损失函数的中心。真值的位置由物理填补：一个可微的 X 射线正向模型。',
+              '把表征容量放在物体有结构的地方。这条线从坐标 MLP，走到神经特征网格与可微密度网格构成的八叉树，再走到贴合边界的凸多面体，以及向运动材料界面聚集的时间高斯。显式结构剔除空白，学习到的部分负责正则。',
+              '把 X 射线物理留在渲染器里。NeAT 的对数域 Beer-Lambert 积分、多面体光栅器的密度累积替代 alpha 混合、MAT-Gaussian 的材质感知衰减，都不同于 RGB NeRF 的惯例。渲染器越贴近 X 射线成像，优化器就越不需要凭空编造。',
+            ],
+          },
+          {
+            type: 'quote',
+            text: 'The projection is the only ground truth a CT scan has. Everything else has to come from representation and physics.',
+            textZh: '投影就是一次 CT 扫描唯一的真值，其余一切只能来自表征与物理。',
+          },
+        ],
+      },
+      {
+        title: 'Headline Results Side by Side',
+        titleZh: '核心结果对照',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A quick reference for the headline results, so the five posts can be read against each other.',
+            textZh: '把核心结果放在一处对照，方便五篇文章互相参照。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'IntraTomo: 45° limited-angle, 8-view sparse and 8× super-resolution CT on simulated and real 2D/3D data.',
+              'NeAT: full 3D cone-beam volume in about 45 minutes on an A100, where NeRF needs about 24 hours.',
+              'Adaptive differentiable grids: joint reconstruction and denoising on real SARS-CoV-2, HIV-1 and yeast cryo-ET data, with the lowest computing time among compared methods.',
+              'Convex polyhedra: +3.66 dB PSNR and +1.40% SSIM over prior novel-view methods, 10-minute convergence, and up to +14.07 dB for classical sparse-view solvers across 15 CT objects.',
+              'MAT-Gaussian: 39.81 dB PSNR and 0.9657 SSIM on five real dynamic scenes, +2.01 dB over the strongest competitor, at about 1/19 of the storage.',
+            ],
+            itemsZh: [
+              'IntraTomo：在模拟与真实 2D/3D 数据上完成 45° 有限角、8 视角稀疏与 8 倍超分辨率 CT。',
+              'NeAT：A100 上约 45 分钟重建整块三维锥束体，NeRF 需要约 24 小时。',
+              '可微自适应网格：在真实 SARS-CoV-2、HIV-1 与酵母 cryo-ET 数据上联合重建与去噪，计算时间在对比方法中最低。',
+              '凸多面体：较既有新视角方法 +3.66 dB PSNR、+1.40% SSIM，10 分钟收敛，15 个 CT 物体上让经典稀疏视角求解器最高提升 14.07 dB。',
+              'MAT-Gaussian：五个真实动态场景上 39.81 dB PSNR、0.9657 SSIM，比最强对比方法高 2.01 dB，存储约 1/19。',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Open Questions for Dynamic and Hybrid CT',
+        titleZh: '动态与混合 CT 的开放问题',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'In the well-sampled regime tomography is a textbook inversion. These papers make the ill-posed regime programmable, but several questions are still open.',
+            textZh: '在测量充足的区间，层析重建是教科书里的反演问题。这批论文让病态区间变得可编程，但仍有几个问题悬而未决。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Evaluating dynamic CT without dynamic ground truth. Projection losses remove the need for a ground-truth volume during training, yet evaluation still needs a reference, and what counts as a fair reference for a deforming sample is unsettled.',
+              'Hard boundaries and motion in one primitive. Convex polyhedra target sharp interfaces in static volumes; temporal Gaussians handle motion but inherit some smoothing. A temporal polyhedron or a hybrid field is an open design space.',
+              'Calibration under deformation. NeAT folds geometric and radiometric calibration into static reconstruction; dynamic scans add per-view pose drift that is not yet modeled jointly.',
+              'Scaling to clinical and streaming settings. Current scenes are small; clinical cone-beam volumes, real-time guidance and memory budgets will demand coarser representations and faster solvers.',
+              'Noisy biological regimes. Cryo-ET still lives at low SNR and missing wedges, and learned priors beyond TV and non-local regularization are only starting to be explored.',
+            ],
+            itemsZh: [
+              '没有动态真值时如何评估动态 CT。投影域损失让训练不再依赖动态体真值，但评估仍需要参照；对一个持续形变的样品，什么算公平的参照还没有定论。',
+              '把硬边界与运动放进同一个基元。凸多面体解决静态体数据里的锐利界面，时间高斯能处理运动却继承了一定的平滑性。时序多面体或混合场仍是一片待探索的设计空间。',
+              '形变下的联合标定。NeAT 把几何与光度标定纳入静态重建；动态扫描还叠加了逐视角的位姿漂移，目前尚未联合建模。',
+              '走向临床与流式场景。现有场景规模不大；临床锥束体数据、实时引导与内存预算会要求更粗的表征与更快的求解器。',
+              '高噪声生物场景。cryo-ET 仍处在低信噪比与缺失楔形之中，超出 TV 与非局部正则的学习式先验才刚开始被探索。',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Reading Path Through the Series',
+        titleZh: '系列阅读路线',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Each paper has its own deep-dive post, placed in publication order after this map. Start with IntraTomo for the self-supervised core, continue with NeAT for the rendering engine, then read the cryo-ET grid paper for the noisy biological end of the spectrum, the polyhedron paper for the representation argument, and MAT-Gaussian for the move into time. The CT Tomography collection page keeps the demo videos of the two latest works in one place.',
+            textZh:
+              '每篇论文都有一篇独立的深读文章，在本导览之后按发表顺序排列。建议从 IntraTomo 看自监督内核，接着读 NeAT 看渲染引擎，然后读 cryo-ET 网格那篇了解最嘈杂的生物数据场景，读凸多面体理解对表征的辩论，最后读 MAT-Gaussian 进入时间维度。站内的 CT 断层扫描项目合集页还把最新两项工作的演示视频集中放在一处。',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'mat-gaussian-dynamic-ct',
-    title: 'Continuous-Time Dynamic CT Reconstruction with MAT-Gaussian',
-    titleZh: '用 MAT-Gaussian 做连续时间动态 CT 重建',
+    title: 'MAT-Gaussian: Continuous-Time Dynamic CT Reconstruction',
+    titleZh: 'MAT-Gaussian：连续时间动态 CT 重建',
     excerpt:
       'When the object deforms while being scanned, no static volume can explain the projections. Our AAAI 2027 paper decouples motion from material density with a temporal Gaussian field, reaching 39.81 dB on five real dynamic scenes, 2.01 dB above the strongest prior method, with 1/19th the storage.',
     excerptZh:
       '物体在扫描中持续形变时，任何静态体都无法解释全部投影。我们的 AAAI 2027 论文用时序高斯场把运动与材料密度解耦，在五个真实动态场景上取得 39.81 dB，比最强已有方法高 2.01 dB，存储仅需 1/19。',
     date: '2026-12',
     tags: ['Dynamic CT', 'Gaussian Splatting', 'AAAI 2027'],
+    category: 'digital-twin',
     readTime: '10 min',
     status: 'published',
     cover: '/uploads/blog/mat-gaussian-recon.jpg',
     sections: [
       {
-        title: 'Why Dynamic CT Is Hard',
-        titleZh: '动态 CT 为什么难',
+        title: 'Why Dynamic CT Breaks Static Assumptions',
+        titleZh: '动态 CT 为什么会击穿静态假设',
         blocks: [
           {
             type: 'paragraph',
@@ -444,8 +1504,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'The MAT-Gaussian Recipe',
-        titleZh: 'MAT-Gaussian 方法拆解',
+        title: 'Material-Aware Temporal Gaussians',
+        titleZh: '材质感知的时序高斯场',
         blocks: [
           {
             type: 'paragraph',
@@ -493,8 +1553,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results: Sharper Boundaries, Smaller Footprint',
-        titleZh: '实验结果：边界更锐，体量更小',
+        title: 'Sharper Boundaries at a Fraction of the Storage',
+        titleZh: '更锐的边界，更小的存储',
         blocks: [
           {
             type: 'paragraph',
@@ -578,8 +1638,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'What Makes Aperiodic 4D CT Work',
+        titleZh: '非周期 4D CT 成立的关键',
         blocks: [
           {
             type: 'bullets',
@@ -606,21 +1666,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'polyhedron-sparse-view-ct',
-    title: 'Beyond Gaussians: Convex Polyhedra for Sparse-View CT',
-    titleZh: '超越高斯：用凸多面体做稀疏视角 CT 重建',
+    title: 'Convex Polyhedra for Sparse-View CT Reconstruction',
+    titleZh: '用凸多面体重建稀疏视角 CT',
     excerpt:
       'Gaussians blur exactly what CT needs most: hard boundaries. Our ICME 2026 paper swaps ellipsoidal primitives for radiative 3D convex polyhedra with a physics-correct density-accumulation rasterizer, gaining 3.66 dB over R2-Gaussian while training 28× faster than SAX-NeRF.',
     excerptZh:
       '高斯模糊的恰恰是 CT 最需要的硬边界。我们的 ICME 2026 论文把椭球基元换成辐射三维凸多面体，配合符合物理的密度累积光栅器，比 R2-Gaussian 高 3.66 dB，训练比 SAX-NeRF 快 28 倍。',
     date: '2026-12',
     tags: ['Sparse-View CT', 'Convex Polyhedron', 'ICME 2026'],
+    category: 'imaging',
     readTime: '8 min',
     status: 'published',
     cover: '/uploads/blog/polyhedron-pepper.jpg',
     sections: [
       {
-        title: 'The Case Against Gaussians',
-        titleZh: '高斯基元的局限',
+        title: 'Why Ellipsoidal Gaussians Blur CT Boundaries',
+        titleZh: '椭球高斯为何会抹糊 CT 边界',
         blocks: [
           {
             type: 'paragraph',
@@ -642,8 +1703,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Radiative Convex Polyhedra',
-        titleZh: '辐射凸多面体',
+        title: 'Radiative Convex Polyhedra and Unordered Density Accumulation',
+        titleZh: '辐射凸多面体与无序密度累积',
         blocks: [
           {
             type: 'paragraph',
@@ -671,8 +1732,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Accuracy Across Human, Natural and Man-Made Scans',
+        titleZh: '人体、动植物与人造物扫描上的重建精度',
         blocks: [
           {
             type: 'paragraph',
@@ -756,8 +1817,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'What Representation Choice Teaches About CT',
+        titleZh: '表征选择对 CT 重建意味着什么',
         blocks: [
           {
             type: 'bullets',
@@ -784,21 +1845,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'uav-long-term-following',
-    title: 'Long-term Target Following on UAVs: The FAST Tracker (CVPRW 2016)',
-    titleZh: '无人机长期目标跟随：FAST 跟踪器（CVPRW 2016）',
+    title: 'FAST: Real-Time Long-Term Target Following on UAVs',
+    titleZh: 'FAST：无人机上的实时长期目标跟随',
     excerpt:
       'Making a consumer quadrotor follow one person for minutes, not seconds. Our CVPRW 2016 work couples a frequency-domain tracker with a spatial detector, so redetection after full occlusion costs no extra classifier and no exhaustive search, and everything runs in real time onboard the drone.',
     excerptZh:
       '让消费级四旋翼跟随一个人长达数分钟而非数秒。我们的 CVPRW 2016 工作把频率域跟踪器和空间域检测器结合起来：完全遮挡后的重检测不再需要额外分类器与穷举搜索，全部在机上实时运行。',
     date: '2026-12',
     tags: ['Visual Tracking', 'UAV', 'CVPRW 2016'],
+    category: 'robotics',
     readTime: '6 min',
     status: 'published',
     cover: '/uploads/blog/uav-tracking-cover.jpg',
     sections: [
       {
-        title: 'Why Long-Term Following Is Hard',
-        titleZh: '长期跟随为什么难',
+        title: 'Why Short-Term Trackers Fail Over Minutes',
+        titleZh: '短期跟踪器为何撑不过几分钟',
         blocks: [
           {
             type: 'paragraph',
@@ -815,8 +1877,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'FAST: A Frequency Tracker That Doubles as a Detector',
-        titleZh: 'FAST：会兼职当检测器的频率跟踪器',
+        title: 'From Frequency Tracker to Spatial Detector',
+        titleZh: '从频率域跟踪器到空间域检测器',
         blocks: [
           {
             type: 'paragraph',
@@ -842,8 +1904,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'The Demo',
-        titleZh: '实机演示',
+        title: 'Onboard Following in Indoor and Outdoor Flights',
+        titleZh: '室内外飞行中的机载跟随演示',
         blocks: [
           {
             type: 'paragraph',
@@ -865,8 +1927,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'From Lab to Product',
-        titleZh: '从实验室到产品',
+        title: 'From DJI Internship to Consumer Drones',
+        titleZh: '从大疆实习到消费级无人机',
         blocks: [
           {
             type: 'paragraph',
@@ -885,21 +1947,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'point-ladder-tuning',
-    title: 'Point Ladder Tuning: Adapting Point Cloud Models with 0.36% of the Parameters',
-    titleZh: 'Point Ladder Tuning：只调 0.36% 参数适配点云大模型',
+    title: 'Point Ladder Tuning: Parameter-Efficient Adaptation for Point Cloud Models',
+    titleZh: 'Point Ladder Tuning：点云大模型的高效参数适配',
     excerpt:
       'Pre-trained 3D backbones tokenize away exactly what makes point clouds valuable: local geometry. Our ECCV 2026 paper wraps a frozen backbone in a construct-fuse-feedback loop that rebuilds multi-resolution local features from raw points, reaching state of the art with 2.71% trainable parameters for classification, and only 0.36% on PointGPT-L.',
     excerptZh:
       '预训练三维主干做的激进 token 化，丢掉的恰恰是点云最珍贵的东西：局部几何。我们的 ECCV 2026 论文给冻结主干包上一层「构建-融合-反馈」闭环，直接从原始点重建多分辨率局部特征，分类只用 2.71% 可训练参数达到 SOTA，在 PointGPT-L 上更是只需 0.36%。',
     date: '2026-12',
     tags: ['Point Cloud', 'PEFT', 'ECCV 2026'],
+    category: 'imaging',
     readTime: '8 min',
     status: 'published',
     cover: '/uploads/teasers/point-ladder-tuning.png',
     sections: [
       {
-        title: 'What Tokenization Throws Away',
-        titleZh: 'Token 化丢掉了什么',
+        title: 'What Aggressive Tokenization Loses in Point Clouds',
+        titleZh: '激进 token 化在点云里丢掉了什么',
         blocks: [
           {
             type: 'paragraph',
@@ -916,8 +1979,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Construct, Fuse, Feedback',
-        titleZh: '构建、融合、反馈',
+        title: 'Rebuilding Local Geometry Around a Frozen Backbone',
+        titleZh: '在冻结主干外围重建局部几何',
         blocks: [
           {
             type: 'paragraph',
@@ -954,8 +2017,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Strong Adaptation with Very Few Trainable Parameters',
+        titleZh: '极少可训练参数下的强适配效果',
         blocks: [
           {
             type: 'paragraph',
@@ -986,8 +2049,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Why Locality Must Be Rebuilt, Not Assumed',
+        titleZh: '为什么局部性必须重建而非假定',
         blocks: [
           {
             type: 'bullets',
@@ -1013,21 +2076,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'cwc-dnerf-compact-dynamic-nerf',
-    title: 'Cwc-DNeRF: Squeezing a Dynamic Scene into 10MB',
-    titleZh: 'Cwc-DNeRF：把动态场景塞进 10MB',
+    title: 'Cwc-DNeRF: Compact Dynamic Neural Radiance Fields',
+    titleZh: 'Cwc-DNeRF：紧凑动态神经辐射场',
     excerpt:
       'Explicit feature planes made dynamic NeRFs fast, and made them enormous. Our ICIP 2025 paper pairs a discrete wavelet transform with trainable masks to zero over 90% of space-plane parameters, then replaces space-time plane features with learnable codebooks. The result: state-of-the-art rendering quality on D-NeRF and DyNeRF within a 10MB budget, about 20 times smaller than K-Planes.',
     excerptZh:
       '显式特征平面让动态 NeRF 快了起来，也让它大得离谱。我们的 ICIP 2025 论文先用离散小波变换加可训练掩码把空间平面参数置零超 90%，再用可学习码本取代时空平面特征。结果：在 D-NeRF 与 DyNeRF 上以 10MB 预算达到 SOTA 渲染质量，比 K-Planes 小约 20 倍。',
     date: '2026-12',
     tags: ['Dynamic NeRF', 'Model Compression', 'ICIP 2025'],
+    category: 'digital-twin',
     readTime: '7 min',
     status: 'published',
     cover: '/uploads/teasers/cwc-dnerf.png',
     sections: [
       {
-        title: 'The Storage Problem Nobody Solved',
-        titleZh: '没人认真解决的存储问题',
+        title: 'Why Explicit Dynamic NeRFs Are So Heavy',
+        titleZh: '显式动态 NeRF 为什么如此占存储',
         blocks: [
           {
             type: 'paragraph',
@@ -1043,8 +2107,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Two Stages of Learned Sparsity',
-        titleZh: '两阶段学出来的稀疏',
+        title: 'Learned Sparsity in Space and Time',
+        titleZh: '空间与时序平面上的可学习稀疏化',
         blocks: [
           {
             type: 'paragraph',
@@ -1061,8 +2125,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'High-Quality Rendering Under a Tight Storage Budget',
+        titleZh: '紧凑存储预算下的高质量渲染',
         blocks: [
           {
             type: 'paragraph',
@@ -1104,8 +2168,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Designing Compression Around Scene Redundancy',
+        titleZh: '围绕场景冗余设计压缩',
         blocks: [
           {
             type: 'bullets',
@@ -1131,20 +2195,21 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'haptic-twin-telecooperation',
-    title: 'Haptic Twins: Giving the Internet of Robotic Things a Sense of Touch',
-    titleZh: '触觉数字孪生：给机器人物联网装上触觉',
+    title: 'Haptic Twins: Touch-Enabled Telecooperation for the Internet of Robotic Things',
+    titleZh: '触觉数字孪生：面向机器人物联网的远程触觉协作',
     excerpt:
       'Vision and audio already cross between the physical and virtual worlds; touch does not. Our IEEE IoT Journal 2024 paper builds haptic gloves and their haptic twin entities, and deploys a full testbed that captures, transmits, reconstructs and renders touch, friction and virtual gravity over wireless networks, outperforming the HTC Vive Controller on hand-posture fidelity.',
     excerptZh:
       '视觉与听觉早已在物理世界与虚拟世界之间自由通行，触觉还没有。我们在 IEEE IoT Journal 2024 的论文里构建了数据手套及其触觉数字孪生体，部署了一整套在无线网络上采集、传输、重建并渲染触觉、摩擦与虚拟重力的实验系统，在手部姿态保真度上胜过 HTC Vive Controller。',
     date: '2026-12',
     tags: ['Haptic Twin', 'Telecooperation', 'IoTJ 2024'],
+    category: 'digital-twin',
     readTime: '6 min',
     status: 'published',
     sections: [
       {
-        title: 'Touch Is the Missing Channel',
-        titleZh: '触觉是缺失的那条通道',
+        title: 'Touch as the Missing Channel in Robotic Telecooperation',
+        titleZh: '远程机器人协作中缺失的触觉通道',
         blocks: [
           {
             type: 'paragraph',
@@ -1161,8 +2226,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'The HTTS Testbed',
-        titleZh: 'HTTS 实验系统',
+        title: 'Haptic Gloves and the Twin Testbed',
+        titleZh: '数据手套与触觉孪生实验系统',
         blocks: [
           {
             type: 'paragraph',
@@ -1182,8 +2247,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Why It Beats a Game Controller',
-        titleZh: '为什么比游戏手柄强',
+        title: 'Hand-Posture Fidelity Against a Consumer Controller',
+        titleZh: '与消费级手柄的手部姿态保真度对比',
         blocks: [
           {
             type: 'paragraph',
@@ -1199,8 +2264,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Open Challenges',
-        titleZh: '开放的挑战',
+        title: 'Latency and Fidelity Challenges in Wireless Haptics',
+        titleZh: '无线触觉的延迟与保真度挑战',
         blocks: [
           {
             type: 'bullets',
@@ -1226,21 +2291,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'adaptive-diff-grids-cryo-et',
-    title: 'Adaptive Differentiable Grids for Cryo-ET Reconstruction and Denoising',
-    titleZh: '自适应可微网格：冷冻电子断层的重建与去噪',
+    title: 'Adaptive Differentiable Grids for Cryo-ET Reconstruction',
+    titleZh: '面向冷冻电子断层的自适应可微网格重建',
     excerpt:
       'Cryo-ET images viruses and cells in their native state, and pays for it with missing wedges, sample drift and brutally low signal-to-noise. Our Bioinformatics Advances 2023 paper represents the density field as an octree of differentiable 3D grids, optimized directly from the captured projections with TV, boundary-consistency and cross-node non-local regularizers, and beats state of the art on real SARS-CoV-2, HIV-1 and yeast data with the lowest computing time.',
     excerptZh:
       '冷冻电子断层能在天然状态下观察病毒与细胞，代价是缺失楔形、样品漂移与极低信噪比。我们在 Bioinformatics Advances 2023 的论文把密度场表示为一棵可微三维网格组成的八叉树，直接从实测投影优化，配以全变分、边界一致性与跨节点非局部正则，在 SARS-CoV-2、HIV-1 与酵母真实数据上超越 SOTA，计算开销还最低。',
     date: '2026-12',
     tags: ['Cryo-ET', 'Neural Representation', 'Bioinform. Adv. 2023'],
+    category: 'imaging',
     readTime: '9 min',
     status: 'published',
     cover: '/uploads/figures/adaptive-diff-grids-cryo-et/fig1.png',
     sections: [
       {
-        title: 'Cryo-ET: Tomography at Its Most Hostile',
-        titleZh: 'Cryo-ET：最恶劣条件下的断层成像',
+        title: 'Why Cryo-ET Is the Hardest Tomography Setting',
+        titleZh: '冷冻电子断层为何是最苛刻的断层成像场景',
         blocks: [
           {
             type: 'paragraph',
@@ -1256,8 +2322,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'An Octree of Differentiable Grids',
-        titleZh: '可微网格组成的八叉树',
+        title: 'An Adaptive Octree of Differentiable Density Grids',
+        titleZh: '由可微密度网格组成的自适应八叉树',
         blocks: [
           {
             type: 'paragraph',
@@ -1274,8 +2340,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results on Real Virus and Cell Data',
-        titleZh: '真实病毒与细胞数据上的结果',
+        title: 'Reconstructing Real Viruses and Cells',
+        titleZh: '真实病毒与细胞数据上的重建效果',
         blocks: [
           {
             type: 'paragraph',
@@ -1317,8 +2383,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Why Adaptivity and Differentiable Physics Help',
+        titleZh: '自适应表征与可微物理为何有效',
         blocks: [
           {
             type: 'bullets',
@@ -1344,21 +2410,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'neat-neural-adaptive-tomography',
-    title: 'NeAT: Full 3D Cone-Beam Reconstruction in 45 Minutes',
-    titleZh: 'NeAT：45 分钟完成整块三维锥束重建',
+    title: 'NeAT: Fast Full-Volume Cone-Beam CT Reconstruction',
+    titleZh: 'NeAT：快速全容积三维锥束 CT 重建',
     excerpt:
       'When projections get sparse or angles get narrow, FDK collapses, iterative solvers crawl, and NeRF trains for a day. Our SIGGRAPH 2022 paper combines a sparse octree of neural feature grids with a 4,801-parameter decoder, adds differentiable geometric and radiometric self-calibration, and finishes full 3D cone-beam reconstruction in about 45 minutes where NeRF needs 24 hours.',
     excerptZh:
       '投影一稀疏、角度一受限，FDK 就崩，迭代求解器就爬，NeRF 更是要训上一整天。我们的 SIGGRAPH 2022 论文把稀疏八叉树神经特征网格与一个 4,801 参数的解码器结合，加上可微的几何与光度自标定，约 45 分钟完成整块三维锥束重建，而 NeRF 需要 24 小时。',
     date: '2026-12',
     tags: ['Neural Rendering', 'CT Reconstruction', 'SIGGRAPH 2022'],
+    category: 'imaging',
     readTime: '10 min',
     status: 'published',
     cover: '/uploads/teasers/neat2.png',
     sections: [
       {
-        title: 'Tomography’s Efficiency Problem',
-        titleZh: '断层成像的效率问题',
+        title: 'Why Ill-Posed CT Becomes a Compute Problem',
+        titleZh: '病态 CT 为何会变成算力问题',
         blocks: [
           {
             type: 'paragraph',
@@ -1382,8 +2449,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Sparse Octree, Tiny Decoder',
-        titleZh: '稀疏八叉树与微型解码器',
+        title: 'Neural Features in a Sparse Octree',
+        titleZh: '稀疏八叉树中的神经特征网格',
         blocks: [
           {
             type: 'paragraph',
@@ -1433,8 +2500,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Calibration as Part of Reconstruction',
-        titleZh: '把标定做进重建里',
+        title: 'Joint Reconstruction and Self-Calibration',
+        titleZh: '把标定并入联合重建',
         blocks: [
           {
             type: 'paragraph',
@@ -1467,8 +2534,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Quality and Speed on Synthetic and Real Scans',
+        titleZh: '合成与真实扫描上的质量与速度',
         blocks: [
           {
             type: 'paragraph',
@@ -1510,8 +2577,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Explicit Structure, Neural Features and Calibration Together',
+        titleZh: '显式结构、神经特征与标定协同',
         blocks: [
           {
             type: 'bullets',
@@ -1537,21 +2604,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'neural-adaptive-scene-tracing',
-    title: 'NAScenT: An Octree Full of Tiny Networks',
-    titleZh: 'NAScenT：八叉树里挂满小网络的神经渲染',
+    title: 'NAScenT: Direct Training of Hybrid Neural Scene Representations',
+    titleZh: 'NAScenT：直接训练混合神经场景表征',
     excerpt:
       'Neural rendering got fast at inference, but training a NeRF still takes hours. Our VMV 2022 paper trains a hybrid explicit-implicit representation directly: a hierarchical octree with one small coordinate network per leaf, plus two-stage importance sampling that concentrates rays near surfaces. It reconstructs everything from UAV-captured terrain to intricate close-ups, beating NeRF, KiloNeRF and Mip-NeRF in quality and training time.',
     excerptZh:
       '神经渲染的推理速度上去了，训练一个 NeRF 却仍然要以小时计。我们的 VMV 2022 论文直接训练混合显式-隐式表征：层次化八叉树，每个叶子挂一个小型坐标网络，再用两阶段重要性采样把光线集中到表面附近。从无人机航拍地形到高复杂度近景都能重建，质量与训练时间双双胜过 NeRF、KiloNeRF 与 Mip-NeRF。',
     date: '2026-12',
     tags: ['Neural Rendering', 'Hybrid Representation', 'VMV 2022'],
+    category: 'imaging',
     readTime: '8 min',
     status: 'published',
     cover: '/uploads/figures/neural-adaptive-scene-tracing/fig1.png',
     sections: [
       {
-        title: 'Training Time Is the Real Bottleneck',
-        titleZh: '训练时间才是真瓶颈',
+        title: 'Why Training Still Takes Hours',
+        titleZh: '为什么训练时间仍是瓶颈',
         blocks: [
           {
             type: 'paragraph',
@@ -1568,8 +2636,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Sampling Where It Matters',
-        titleZh: '把采样花在刀刃上',
+        title: 'Importance Sampling and Octree Splatting',
+        titleZh: '重要性采样与八叉树 Splatting',
         blocks: [
           {
             type: 'paragraph',
@@ -1601,8 +2669,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Outdoor Terrain and Complex Close-Ups',
+        titleZh: '户外地形与高复杂度近景上的表现',
         blocks: [
           {
             type: 'paragraph',
@@ -1635,8 +2703,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Direct Hybrid Training Without a NeRF Teacher',
+        titleZh: '无需 NeRF 教师信号的混合表征直接训练',
         blocks: [
           {
             type: 'bullets',
@@ -1662,21 +2730,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'shape-reflectance-diff-rendering',
-    title: 'Shape and Reflectance from Hand-Held Photos, in the Wild',
-    titleZh: '野外手持照片，同时重建形状与反射率',
+    title: 'Shape and Reflectance Reconstruction from Hand-Held Photos',
+    titleZh: '从手持多视角照片重建形状与反射率',
     excerpt:
       'Most inverse rendering needs a light stage or a tripod. Our method takes uncontrolled multi-view photos from a hand-held camera, builds a virtual scene in a differentiable renderer, and jointly optimizes geometry, diffuse and specular reflectance, camera pose and environment lighting with alternating stochastic updates. Novel views come out photo-realistic, beating NeRF, COLMAP and pixelNeRF under uncontrolled lighting.',
     excerptZh:
       '大多数逆渲染离不开灯箱或三脚架。我们的方法只要手持相机的非受控多视角照片：在可微渲染器里搭一个虚拟场景，用交替且随机的更新联合优化几何、漫反射与镜面反射率、相机位姿与环境光照。新视角照片级真实，非受控光照下胜过 NeRF、COLMAP 与 pixelNeRF。',
     date: '2026-12',
     tags: ['Differentiable Rendering', 'Inverse Rendering', 'Preprint 2022'],
+    category: 'imaging',
     readTime: '8 min',
     status: 'published',
     cover: '/uploads/figures/shape-reflectance-diff-rendering/fig1.png',
     sections: [
       {
-        title: 'The Trouble with Uncontrolled Environments',
-        titleZh: '非受控环境的麻烦',
+        title: 'Why Uncontrolled Capture Breaks Inverse Rendering',
+        titleZh: '非受控拍摄为何会让逆渲染失效',
         blocks: [
           {
             type: 'paragraph',
@@ -1687,8 +2756,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'A Virtual Scene, Optimized Against Reality',
-        titleZh: '用虚拟场景去逼近现实',
+        title: 'Joint Optimization of Geometry, Materials and Lighting',
+        titleZh: '几何、材质与光照的联合优化',
         blocks: [
           {
             type: 'paragraph',
@@ -1714,8 +2783,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Photo-Realistic Novel Views Under Unknown Lighting',
+        titleZh: '未知光照下的照片级新视角合成',
         blocks: [
           {
             type: 'paragraph',
@@ -1748,8 +2817,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Physics-Based Appearance Over Baked Radiance',
+        titleZh: '用基于物理的外观替代烘焙辐射',
         blocks: [
           {
             type: 'bullets',
@@ -1775,21 +2844,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'intratomo-self-supervised-tomography',
-    title: 'IntraTomo: Self-supervised Learning for the Most Ill-posed CT Problems',
-    titleZh: 'IntraTomo：自监督学习攻最病态的 CT 逆问题',
+    title: 'IntraTomo: Self-Supervised Reconstruction for Severely Ill-Posed CT',
+    titleZh: 'IntraTomo：面向严重病态 CT 的自监督重建',
     excerpt:
       '45 degrees of angular range, as few as 8 views, 8× super-resolution: inverse problems this ill-posed normally demand training data that does not exist. Our ICCV 2021 paper learns everything from the object’s own projections: a coordinate network serves as a sinogram prediction prior, and local plus non-local geometric refinement polishes the result, achieving unprecedented quality on simulated and real 2D/3D CT data.',
     excerptZh:
       '45 度角度范围、少至 8 个视角、8 倍超分辨率：这么病态的逆问题，通常需要的训练数据根本不存在。我们的 ICCV 2021 论文只从物体自身的投影学习：坐标网络充当正弦图预测先验，局部加非局部几何细化收尾，在模拟与真实 2D/3D CT 数据上取得前所未有的质量。',
     date: '2026-12',
     tags: ['CT Reconstruction', 'Self-supervised Learning', 'ICCV 2021'],
+    category: 'imaging',
     readTime: '9 min',
     status: 'published',
     cover: '/uploads/teasers/intratomo.png',
     sections: [
       {
-        title: 'When the Problem Is Too Sick for Supervision',
-        titleZh: '病态到没法监督学习',
+        title: 'Why Supervised Learning Cannot Handle Severe Ill-Posedness',
+        titleZh: '为什么监督学习解决不了严重病态问题',
         blocks: [
           {
             type: 'paragraph',
@@ -1806,8 +2876,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Two Modules, Iterated',
-        titleZh: '两个模块，迭代往复',
+        title: 'Sinogram Prediction and Geometric Refinement',
+        titleZh: '正弦图预测与几何细化交替迭代',
         blocks: [
           {
             type: 'paragraph',
@@ -1833,8 +2903,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Restoring Detail in Sparse-View and Limited-Angle CT',
+        titleZh: '稀疏视角与有限角度 CT 的细节恢复',
         blocks: [
           {
             type: 'paragraph',
@@ -1867,8 +2937,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Self-Supervision and Model-Based Refinement Together',
+        titleZh: '自监督学习与模型方法互补',
         blocks: [
           {
             type: 'bullets',
@@ -1894,21 +2964,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'reflection-separation-polarization',
-    title: 'Removing Reflections by Tracing Polarized Light',
-    titleZh: '追踪偏振光，去掉玻璃上的反射',
+    title: 'Reflection Removal by Tracing Polarized Light',
+    titleZh: '追踪偏振光分离玻璃反射',
     excerpt:
       'Every photo shot through a window mixes two worlds, and single-image methods cannot tell them apart. Our ECCV 2020 paper replaces the ordinary sensor with a polarization camera that captures four linearly polarized photos at once, and trains a network supervised by a differentiable multi-bounce polarization model. The result: reflection removal of unprecedented quality, on real and synthetic data, with a dataset released.',
     excerptZh:
       '隔着玻璃拍的每张照片都混着两个世界，单图方法分不开它们。我们的 ECCV 2020 论文把普通传感器换成偏振相机，一次拍摄同时得到四张线偏振照片，再用可微的多反弹偏振模型监督网络。结果：真实与合成数据上前所未有的反射去除质量，并发布了数据集。',
     date: '2026-12',
     tags: ['Computational Photography', 'Polarization', 'ECCV 2020'],
+    category: 'imaging',
     readTime: '8 min',
     status: 'published',
     cover: '/uploads/teasers/reflection-sep.png',
     sections: [
       {
-        title: 'Two Worlds in One Photograph',
-        titleZh: '一张照片里的两个世界',
+        title: 'Why Reflections Are Ambiguous in a Single Photo',
+        titleZh: '单张照片中的反射为何难以分离',
         blocks: [
           {
             type: 'paragraph',
@@ -1924,8 +2995,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Four Polarized Photos, One Shutter Click',
-        titleZh: '一次快门，四张偏振照片',
+        title: 'Polarization Capture and Multi-Bounce Physics',
+        titleZh: '偏振采集与多反弹物理模型',
         blocks: [
           {
             type: 'paragraph',
@@ -1957,8 +3028,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Cleaner Transmission on Real and Synthetic Reflections',
+        titleZh: '真实与合成数据上的反射分离效果',
         blocks: [
           {
             type: 'paragraph',
@@ -1991,8 +3062,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Changing the Sensor and Putting Physics in the Loss',
+        titleZh: '换传感器并把物理写进损失函数',
         blocks: [
           {
             type: 'bullets',
@@ -2018,21 +3089,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'light-field-entropy-rate-segmentation',
-    title: 'Light Field Segmentation by Maximizing Entropy Rate on 4D Ray Graphs',
-    titleZh: '在四维光线图上最大化熵率，做光场分割',
+    title: 'Light Field Segmentation with 4D Ray Graphs',
+    titleZh: '用四维光线图做光场分割',
     excerpt:
       'When objects share color and texture, a single image cannot segment them apart. Our SIGGRAPH Asia 2019 paper builds a graph over all 4D light-field rays and maximizes an entropy rate that rewards depth consistency, occlusion-aware appearance and view consistency. One greedy optimization, with a ½ approximation bound, yields an entire hierarchy of segmentations, powered by a disjoint-tree data structure that scales submodular optimization to very large graphs.',
     excerptZh:
       '当物体颜色纹理相近时，单张图像根本分不开它们。我们的 SIGGRAPH Asia 2019 论文在全部四维光场光线上建图，最大化一个同时奖励深度一致、遮挡感知外观与视角一致性的熵率。一次带 ½ 近似保证的贪心优化产出完整的分割层级，背后的不相交树数据结构把次模优化扩到超大图。',
     date: '2026-12',
     tags: ['Light Field', 'Graph Optimization', 'SIGGRAPH Asia 2019'],
+    category: 'imaging',
     readTime: '10 min',
     status: 'published',
     cover: '/uploads/teasers/ER-SA2019.png',
     sections: [
       {
-        title: 'Where Single Images Give Up',
-        titleZh: '单张图像认输的地方',
+        title: 'Why Single Images Fail on Similar Colors and Occlusions',
+        titleZh: '单张图像为何搞不定相近颜色与遮挡',
         blocks: [
           {
             type: 'paragraph',
@@ -2043,8 +3115,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'One Graph over All Rays',
-        titleZh: '把所有光线装进一张图',
+        title: 'Entropy Rate over the 4D Ray Graph',
+        titleZh: '四维光线图上的熵率目标',
         blocks: [
           {
             type: 'paragraph',
@@ -2067,8 +3139,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results',
-        titleZh: '实验结果',
+        title: 'Boundary Accuracy and View Consistency',
+        titleZh: '边界精度与视角一致性',
         blocks: [
           {
             type: 'paragraph',
@@ -2101,8 +3173,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'What Light Fields Add to Segmentation',
+        titleZh: '光场为分割带来了什么',
         blocks: [
           {
             type: 'bullets',
@@ -2130,21 +3202,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'cluster-sensing-superpixel',
-    title: 'Cluster Sensing Superpixels: 60 fps Without k-means',
-    titleZh: '聚类感知超像素：不用 k-means，跑出 60 fps',
+    title: 'Cluster Sensing Superpixels: Fast Superpixels Without k-means',
+    titleZh: '聚类感知超像素：无需 k-means 的快速超像素',
     excerpt:
       'Superpixels exist to speed other algorithms up, yet generating them cost more than the savings. Our CVPRW 2016 paper senses cluster centers from pixel density instead of iterating k-means: roughly 60 fps on modest-size images, five times faster than the state of the art and twenty times faster than SLIC, with comparable standard metrics, plus a bipartite-graph microscopy segmentation application.',
     excerptZh:
       '超像素本该为上层算法提速，生成它却比省下的还贵。我们的 CVPRW 2016 论文不再迭代 k-means，而是从像素密度直接感知聚类中心：中等分辨率图像约 60 fps，比当时 SOTA 快 5 倍、比 SLIC 快 20 倍，标准指标性能相当，还配上了二部图显微图像分割应用。',
     date: '2026-12',
     tags: ['Superpixel', 'Computer Vision', 'CVPRW 2016'],
+    category: 'imaging',
     readTime: '6 min',
     status: 'published',
     cover: '/uploads/figures/cluster-sensing-superpixel/fig1.png',
     sections: [
       {
-        title: 'Superpixels Were Supposed to Speed Things Up',
-        titleZh: '超像素本该是用来加速的',
+        title: 'When Generating Superpixels Costs More Than It Saves',
+        titleZh: '生成超像素为何反而成了负担',
         blocks: [
           {
             type: 'paragraph',
@@ -2155,8 +3228,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Density Knows Where the Centers Are',
-        titleZh: '密度知道中心在哪',
+        title: 'Sensing Cluster Centers from Pixel Density',
+        titleZh: '从像素密度直接感知聚类中心',
         blocks: [
           {
             type: 'paragraph',
@@ -2172,8 +3245,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Results and an Application',
-        titleZh: '结果与应用',
+        title: 'Speed, Quality and Microscopy Segmentation',
+        titleZh: '速度、质量与显微图像分割应用',
         blocks: [
           {
             type: 'paragraph',
@@ -2215,8 +3288,8 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: 'Takeaways',
-        titleZh: '几点 takeaway',
+        title: 'Why Sensing Beats Iterating',
+        titleZh: '为什么感知优于迭代',
         blocks: [
           {
             type: 'bullets',

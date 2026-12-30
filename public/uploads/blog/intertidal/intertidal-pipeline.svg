@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="One time step, and one frame" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>One time step, and one frame</title>
+<rect width="960" height="560" rx="14" fill="#10181d"/>
+<rect x="20.0" y="20.0" width="920.0" height="178.0" rx="12" fill="none" stroke="#338ced" stroke-width="1.5" />
+<text x="38.0" y="46.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Liquid solver: PIC / APIC</text>
+<text x="922.0" y="46.0" font-size="13" fill="#9fb0b8" text-anchor="end" font-weight="400" >every time step</text>
+<rect x="38.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="102.0" y="117.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Sort</text>
+<text x="102.0" y="136.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >every 12th step</text>
+<line x1="167.0" y1="121.0" x2="178.0" y2="121.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M186.0,121.0L178.0,125.0L178.0,117.0Z" fill="#9fb0b8"/>
+<rect x="187.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="251.0" y="108.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >P2G</text>
+<text x="251.0" y="127.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >particles</text>
+<text x="251.0" y="144.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >to grid</text>
+<line x1="316.0" y1="121.0" x2="327.0" y2="121.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M335.0,121.0L327.0,125.0L327.0,117.0Z" fill="#9fb0b8"/>
+<rect x="336.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="400.0" y="108.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Forces</text>
+<text x="400.0" y="127.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >gravity, waves,</text>
+<text x="400.0" y="144.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >fill fraction</text>
+<line x1="465.0" y1="121.0" x2="476.0" y2="121.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M484.0,121.0L476.0,125.0L476.0,117.0Z" fill="#9fb0b8"/>
+<rect x="485.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="549.0" y="117.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Pressure</text>
+<text x="549.0" y="136.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >red-black SOR</text>
+<line x1="614.0" y1="121.0" x2="625.0" y2="121.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M633.0,121.0L625.0,125.0L625.0,117.0Z" fill="#9fb0b8"/>
+<rect x="634.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="698.0" y="108.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Project</text>
+<text x="698.0" y="127.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >subtract</text>
+<text x="698.0" y="144.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >gradient</text>
+<line x1="763.0" y1="121.0" x2="774.0" y2="121.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M782.0,121.0L774.0,125.0L774.0,117.0Z" fill="#9fb0b8"/>
+<rect x="783.0" y="66.0" width="128.0" height="110.0" rx="8" fill="#18242b" stroke="#338ced" stroke-width="1.5" />
+<text x="847.0" y="108.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >G2P</text>
+<text x="847.0" y="127.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >grid to</text>
+<text x="847.0" y="144.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >particles, move</text>
+<line x1="480.0" y1="199.0" x2="480.0" y2="218.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M480.0,226.0L476.0,218.0L484.0,218.0Z" fill="#9fb0b8"/>
+<rect x="20.0" y="228.0" width="920.0" height="62.0" rx="12" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<text x="480.0" y="254.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Shared state: the only thing the stages below know about the solver</text>
+<text x="480.0" y="276.0" font-size="13.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >particle position, velocity and velocity gradient  ·  cell counts and fill fraction  ·  grid velocity</text>
+<line x1="250.0" y1="291.0" x2="250.0" y2="310.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M250.0,318.0L246.0,310.0L254.0,310.0Z" fill="#9fb0b8"/>
+<line x1="710.0" y1="291.0" x2="710.0" y2="310.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M710.0,318.0L706.0,310.0L714.0,310.0Z" fill="#9fb0b8"/>
+<rect x="20.0" y="320.0" width="450.0" height="220.0" rx="12" fill="none" stroke="#00a888" stroke-width="1.5" />
+<text x="38.0" y="346.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Whitewater</text>
+<text x="452.0" y="346.0" font-size="13" fill="#9fb0b8" text-anchor="end" font-weight="400" >every time step</text>
+<rect x="38.0" y="364.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#00a888" stroke-width="1.5" />
+<text x="138.0" y="396.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Emit</text>
+<text x="138.0" y="415.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >where air is trapped</text>
+<rect x="252.0" y="364.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#00a888" stroke-width="1.5" />
+<text x="352.0" y="387.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Count</text>
+<text x="352.0" y="406.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >foam per area,</text>
+<text x="352.0" y="423.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >bubbles per volume</text>
+<rect x="252.0" y="456.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#00a888" stroke-width="1.5" />
+<text x="352.0" y="488.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Cohesion</text>
+<text x="352.0" y="507.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >crowding, clumping</text>
+<rect x="38.0" y="456.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#00a888" stroke-width="1.5" />
+<text x="138.0" y="488.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Move</text>
+<text x="138.0" y="507.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >spray, foam, bubbles</text>
+<line x1="239.0" y1="400.0" x2="243.8" y2="400.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M251.0,400.0L243.8,403.6L243.8,396.4Z" fill="#9fb0b8"/>
+<line x1="352.0" y1="437.0" x2="352.0" y2="447.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M352.0,455.0L348.0,447.0L356.0,447.0Z" fill="#9fb0b8"/>
+<line x1="251.0" y1="492.0" x2="246.2" y2="492.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M239.0,492.0L246.2,488.4L246.2,495.6Z" fill="#9fb0b8"/>
+<rect x="490.0" y="320.0" width="450.0" height="220.0" rx="12" fill="none" stroke="#e76624" stroke-width="1.5" />
+<text x="508.0" y="346.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Picture</text>
+<text x="922.0" y="346.0" font-size="13" fill="#9fb0b8" text-anchor="end" font-weight="400" >once per frame</text>
+<rect x="508.0" y="364.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#e76624" stroke-width="1.5" />
+<text x="608.0" y="396.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Splat</text>
+<text x="608.0" y="415.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >particles to density</text>
+<rect x="722.0" y="364.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#e76624" stroke-width="1.5" />
+<text x="822.0" y="396.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Smooth</text>
+<text x="822.0" y="415.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >two passes</text>
+<rect x="722.0" y="456.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#e76624" stroke-width="1.5" />
+<text x="822.0" y="488.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Ray march</text>
+<text x="822.0" y="507.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >find the surface</text>
+<rect x="508.0" y="456.0" width="200.0" height="72.0" rx="8" fill="#18242b" stroke="#e76624" stroke-width="1.5" />
+<text x="608.0" y="479.0" font-size="15" fill="#e8eff2" text-anchor="middle" font-weight="600" >Shade</text>
+<text x="608.0" y="498.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >water, then foam,</text>
+<text x="608.0" y="515.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >domes and drops</text>
+<line x1="709.0" y1="400.0" x2="713.8" y2="400.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M721.0,400.0L713.8,403.6L713.8,396.4Z" fill="#9fb0b8"/>
+<line x1="822.0" y1="437.0" x2="822.0" y2="447.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M822.0,455.0L818.0,447.0L826.0,447.0Z" fill="#9fb0b8"/>
+<line x1="721.0" y1="492.0" x2="716.2" y2="492.0" stroke="#9fb0b8" stroke-width="2" />
+<path d="M709.0,492.0L716.2,488.4L716.2,495.6Z" fill="#9fb0b8"/>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Foam cohesion" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>Foam cohesion</title>
+<rect width="960" height="400" rx="14" fill="#10181d"/>
+<text x="40.0" y="44.0" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="600" >Potential in an evenly covered area</text>
+<line x1="90.0" y1="304.3" x2="480.0" y2="304.3" stroke="#26343c" stroke-width="1" />
+<text x="82.0" y="308.3" font-size="12.5" fill="#9fb0b8" text-anchor="end" font-weight="400" >0</text>
+<line x1="90.0" y1="233.5" x2="480.0" y2="233.5" stroke="#26343c" stroke-width="1" />
+<text x="82.0" y="237.5" font-size="12.5" fill="#9fb0b8" text-anchor="end" font-weight="400" >20</text>
+<line x1="90.0" y1="162.8" x2="480.0" y2="162.8" stroke="#26343c" stroke-width="1" />
+<text x="82.0" y="166.8" font-size="12.5" fill="#9fb0b8" text-anchor="end" font-weight="400" >40</text>
+<line x1="90.0" y1="92.0" x2="480.0" y2="92.0" stroke="#26343c" stroke-width="1" />
+<text x="82.0" y="96.0" font-size="12.5" fill="#9fb0b8" text-anchor="end" font-weight="400" >60</text>
+<text x="90.0" y="341.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >0</text>
+<line x1="90.0" y1="322.0" x2="90.0" y2="326.0" stroke="#34454f" stroke-width="1" />
+<text x="171.2" y="341.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >0.5</text>
+<line x1="171.2" y1="322.0" x2="171.2" y2="326.0" stroke="#34454f" stroke-width="1" />
+<text x="285.0" y="341.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >1.2</text>
+<line x1="285.0" y1="322.0" x2="285.0" y2="326.0" stroke="#34454f" stroke-width="1" />
+<text x="382.5" y="341.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >1.8</text>
+<line x1="382.5" y1="322.0" x2="382.5" y2="326.0" stroke="#34454f" stroke-width="1" />
+<text x="480.0" y="341.0" font-size="12.5" fill="#9fb0b8" text-anchor="middle" font-weight="400" >2.4</text>
+<line x1="480.0" y1="322.0" x2="480.0" y2="326.0" stroke="#34454f" stroke-width="1" />
+<line x1="90.0" y1="322.0" x2="480.0" y2="322.0" stroke="#34454f" stroke-width="1.5" />
+<text x="285.0" y="362.0" font-size="13" fill="#9fb0b8" text-anchor="middle" font-weight="400" >foam cover r (1 = one closed layer)</text>
+<text x="90.0" y="80.0" font-size="13" fill="#9fb0b8" text-anchor="start" font-weight="400" >potential U (10⁻⁴ m²/s)</text>
+<path d="M91.6,146.1L93.2,158.7L94.9,168.5L96.5,176.6L98.1,183.4L99.8,189.4L101.4,194.7L103.0,199.5L104.6,203.8L106.2,207.8L107.9,211.5L109.5,214.9L111.1,218.1L112.8,221.1L114.4,224.0L116.0,226.7L117.6,229.2L119.2,231.6L120.9,233.9L122.5,236.1L124.1,238.2L125.8,240.2L127.4,242.2L129.0,244.0L130.6,245.8L132.2,247.6L133.9,249.2L135.5,250.9L137.1,252.4L138.8,253.9L140.4,255.4L142.0,256.8L143.6,258.2L145.2,259.5L146.9,260.8L148.5,262.1L150.1,263.3L151.8,264.5L153.4,265.6L155.0,266.8L156.6,267.8L158.2,268.9L159.9,269.9L161.5,270.9L163.1,271.9L164.8,272.9L166.4,273.8L168.0,274.7L169.6,275.6L171.2,276.5L172.9,277.3L174.5,278.1L176.1,278.9L177.8,279.7L179.4,280.4L181.0,281.2L182.6,281.9L184.2,282.6L185.9,283.3L187.5,283.9L189.1,284.6L190.8,285.2L192.4,285.8L194.0,286.4L195.6,287.0L197.2,287.5L198.9,288.1L200.5,288.6L202.1,289.1L203.8,289.6L205.4,290.1L207.0,290.6L208.6,291.1L210.2,291.5L211.9,291.9L213.5,292.4L215.1,292.8L216.8,293.1L218.4,293.5L220.0,293.9L221.6,294.2L223.3,294.6L224.9,294.9L226.5,295.2L228.1,295.5L229.8,295.8L231.4,296.1L233.0,296.4L234.6,296.6L236.2,296.9L237.9,297.1L239.5,297.3L241.1,297.5L242.8,297.7L244.4,297.9L246.0,298.1L247.6,298.3L249.2,298.4L250.9,298.6L252.5,298.7L254.1,298.8L255.8,298.9L257.4,299.0L259.0,299.1L260.6,299.2L262.2,299.3L263.9,299.4L265.5,299.4L267.1,299.5L268.8,299.5L270.4,299.5L272.0,299.5L273.6,299.5L275.2,299.5L276.9,299.5L278.5,299.5L280.1,299.5L281.8,299.4L283.4,299.4L285.0,299.3L286.6,299.2L288.2,299.1L289.9,299.1L291.5,299.0L293.1,298.9L294.8,298.7L296.4,298.6L298.0,298.5L299.6,298.3L301.2,298.2L302.9,298.0L304.5,297.9L306.1,297.7L307.8,297.5L309.4,297.3L311.0,297.1L312.6,296.9L314.2,296.7L315.9,296.4L317.5,296.2L319.1,295.9L320.8,295.7L322.4,295.4L324.0,295.2L325.6,294.9L327.2,294.6L328.9,294.3L330.5,294.0L332.1,293.7L333.8,293.3L335.4,293.0L337.0,292.7L338.6,292.3L340.2,292.0L341.9,291.6L343.5,291.2L345.1,290.9L346.8,290.5L348.4,290.1L350.0,289.7L351.6,289.0L353.2,288.3L354.9,287.6L356.5,287.0L358.1,286.3L359.8,285.6L361.4,284.8L363.0,284.1L364.6,283.4L366.2,282.7L367.9,281.9L369.5,281.2L371.1,280.4L372.8,279.7L374.4,278.9L376.0,278.2L377.6,277.4L379.2,276.6L380.9,275.8L382.5,275.0L384.1,274.2L385.8,273.4L387.4,272.6L389.0,271.8L390.6,271.0L392.2,270.1L393.9,269.3L395.5,268.5L397.1,267.6L398.8,266.8L400.4,265.9L402.0,265.0L403.6,264.1L405.2,263.3L406.9,262.4L408.5,261.5L410.1,260.6L411.8,259.7L413.4,258.8L415.0,257.8L416.6,256.9L418.2,256.0L419.9,255.0L421.5,254.1L423.1,253.1L424.8,252.2L426.4,251.2L428.0,250.2L429.6,249.3L431.3,248.3L432.9,247.3L434.5,246.3L436.1,245.3L437.8,244.3L439.4,243.3L441.0,242.2L442.6,241.2L444.3,240.2L445.9,239.1L447.5,238.1L449.1,237.0L450.8,236.0L452.4,234.9L454.0,233.8L455.6,232.8L457.3,231.7L458.9,230.6L460.5,229.5L462.1,228.4L463.8,227.3L465.4,226.1L467.0,225.0L468.6,223.9L470.2,222.8L471.9,221.6L473.5,220.5L475.1,219.3L476.8,218.1L478.4,217.0L480.0,215.8" fill="none" stroke="#00a888" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="273.6" cy="299.5" r="6.0" fill="#00a888" stroke="#10181d" stroke-width="2" />
+<line x1="273.6" y1="92.0" x2="273.6" y2="322.0" stroke="#9fb0b8" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="203.8" y="112.0" font-size="13.5" fill="#e8eff2" text-anchor="middle" font-weight="400" >draws</text>
+<text x="203.8" y="130.0" font-size="13.5" fill="#e8eff2" text-anchor="middle" font-weight="400" >together</text>
+<text x="382.5" y="112.0" font-size="13.5" fill="#e8eff2" text-anchor="middle" font-weight="400" >spreads out</text>
+<rect x="540.0" y="92.0" width="380.0" height="110.0" rx="10" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<text x="558.0" y="122.0" font-size="15" fill="#e8eff2" text-anchor="start" font-weight="600" >Thin foam</text>
+<text x="558.0" y="144.0" font-size="13.5" fill="#9fb0b8" text-anchor="start" font-weight="400" >gathers into patches</text>
+<circle cx="870.1" cy="156.1" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="863.2" y1="154.7" x2="853.4" y2="152.8" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M846.6,151.4L854.1,149.3L852.7,156.2Z" fill="#e8eff2"/>
+<circle cx="850.4" cy="185.3" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="846.5" y1="179.5" x2="841.0" y2="171.2" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M837.2,165.3L843.9,169.2L838.1,173.1Z" fill="#e8eff2"/>
+<circle cx="815.9" cy="192.1" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="817.3" y1="185.2" x2="819.2" y2="175.4" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M820.6,168.6L822.7,176.1L815.8,174.7Z" fill="#e8eff2"/>
+<circle cx="786.7" cy="172.4" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="792.5" y1="168.5" x2="800.8" y2="163.0" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M806.7,159.2L802.8,165.9L798.9,160.1Z" fill="#e8eff2"/>
+<circle cx="779.9" cy="137.9" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="786.8" y1="139.3" x2="796.6" y2="141.2" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M803.4,142.6L795.9,144.7L797.3,137.8Z" fill="#e8eff2"/>
+<circle cx="799.6" cy="108.7" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="803.5" y1="114.5" x2="809.0" y2="122.8" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M812.8,128.7L806.1,124.8L811.9,120.9Z" fill="#e8eff2"/>
+<circle cx="834.1" cy="101.9" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="832.7" y1="108.8" x2="830.8" y2="118.6" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M829.4,125.4L827.3,117.9L834.2,119.3Z" fill="#e8eff2"/>
+<circle cx="863.3" cy="121.6" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="857.5" y1="125.5" x2="849.2" y2="131.0" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M843.3,134.8L847.2,128.1L851.1,133.9Z" fill="#e8eff2"/>
+<rect x="540.0" y="222.0" width="380.0" height="110.0" rx="10" fill="#18242b" stroke="#34454f" stroke-width="1.5" />
+<text x="558.0" y="252.0" font-size="15" fill="#e8eff2" text-anchor="start" font-weight="600" >Crowded foam</text>
+<text x="558.0" y="274.0" font-size="13.5" fill="#9fb0b8" text-anchor="start" font-weight="400" >pushes itself apart</text>
+<circle cx="846.6" cy="281.4" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="853.4" y1="282.8" x2="864.2" y2="284.9" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M871.1,286.3L863.5,288.4L864.9,281.5Z" fill="#e8eff2"/>
+<circle cx="837.2" cy="295.3" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="841.0" y1="301.2" x2="847.1" y2="310.3" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M851.0,316.2L844.2,312.3L850.0,308.4Z" fill="#e8eff2"/>
+<circle cx="820.6" cy="298.6" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="819.2" y1="305.4" x2="817.1" y2="316.2" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M815.7,323.1L813.6,315.5L820.5,316.9Z" fill="#e8eff2"/>
+<circle cx="806.7" cy="289.2" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="800.8" y1="293.0" x2="791.7" y2="299.1" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M785.8,303.0L789.7,296.2L793.6,302.0Z" fill="#e8eff2"/>
+<circle cx="803.4" cy="272.6" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="796.6" y1="271.2" x2="785.8" y2="269.1" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M778.9,267.7L786.5,265.6L785.1,272.5Z" fill="#e8eff2"/>
+<circle cx="812.8" cy="258.7" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="809.0" y1="252.8" x2="802.9" y2="243.7" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M799.0,237.8L805.8,241.7L800.0,245.6Z" fill="#e8eff2"/>
+<circle cx="829.4" cy="255.4" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="830.8" y1="248.6" x2="832.9" y2="237.8" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M834.3,230.9L836.4,238.5L829.5,237.1Z" fill="#e8eff2"/>
+<circle cx="843.3" cy="264.8" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<line x1="849.2" y1="261.0" x2="858.3" y2="254.9" stroke="#e8eff2" stroke-width="1.8" />
+<path d="M864.2,251.0L860.3,257.8L856.4,252.0Z" fill="#e8eff2"/>
+<circle cx="834.0" cy="277.0" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<circle cx="827.8" cy="285.6" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<circle cx="817.7" cy="282.3" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<circle cx="817.7" cy="271.7" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<circle cx="827.8" cy="268.4" r="4.5" fill="#00a888" stroke="none" stroke-width="1.5" />
+<text x="540.0" y="364.0" font-size="13.5" fill="#9fb0b8" text-anchor="start" font-weight="400" >Foam slides down the slope of U, at most 0.32 m/s.</text>
+</svg>
