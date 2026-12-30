@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="PDF tools suite" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>PDF tools suite</title>
+<rect width="960" height="520" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">PDF tools: twelve utilities on the same task lifecycle</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Every tool takes ordered input paths, a typed options object and an output directory; tasks reuse queued -&gt; processing -&gt; completed.</text>
+<rect x="34" y="96" width="212" height="316" rx="12" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="50" y="130" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="700">Organize</text>
+<rect x="48" y="138" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="58" y="159" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Merge</text>
+<text x="58" y="176" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">multiple PDFs in order</text>
+<rect x="48" y="191" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="58" y="212" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Split</text>
+<text x="58" y="229" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">ranges, chunks or extract</text>
+<rect x="48" y="244" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="58" y="265" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Organize</text>
+<text x="58" y="282" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">reorder / delete pages</text>
+<rect x="48" y="297" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="58" y="318" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Remove Pages</text>
+<text x="58" y="335" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">delete selected pages</text>
+<rect x="48" y="350" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="58" y="371" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Rotate</text>
+<text x="58" y="388" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">90 / 180 / 270 degrees</text>
+<rect x="258" y="96" width="212" height="316" rx="12" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="274" y="130" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="700">Optimize</text>
+<rect x="272" y="138" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="282" y="159" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Compress</text>
+<text x="282" y="176" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">three quality levels</text>
+<rect x="272" y="191" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="282" y="212" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Repair</text>
+<text x="282" y="229" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">recover damaged files</text>
+<rect x="482" y="96" width="212" height="316" rx="12" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="498" y="130" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="700">Edit</text>
+<rect x="496" y="138" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="506" y="159" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Page Numbers</text>
+<text x="506" y="176" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">custom position and format</text>
+<rect x="496" y="191" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="506" y="212" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Watermark</text>
+<text x="506" y="229" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">text or image, over/under</text>
+<rect x="496" y="244" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="506" y="265" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Crop</text>
+<text x="506" y="282" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">relative crop rectangle</text>
+<rect x="706" y="96" width="212" height="316" rx="12" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="722" y="130" font-size="16" fill="#e8eff2" text-anchor="start" font-weight="700">Security</text>
+<rect x="720" y="138" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="730" y="159" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Unlock</text>
+<text x="730" y="176" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">remove passwords / limits</text>
+<rect x="720" y="191" width="184" height="48" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="730" y="212" font-size="11.5" fill="#e8eff2" text-anchor="start" font-weight="600">Protect</text>
+<text x="730" y="229" font-size="10.2" fill="#9fb0b8" text-anchor="start" font-weight="400">AES-256 + permissions</text>
+<rect x="34" y="434" width="884" height="52" rx="9" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="476" y="456" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">Multi-output splits are zipped so every task returns one file. Password options travel in the Celery message and are stripped from task.options before storage.</text>
+<text x="476" y="474" font-size="10.8" fill="#6f8794" text-anchor="middle" font-weight="400">The 12-tool catalog mirrors algo/tools: merge, split, organize, remove-pages, rotate, compress, repair, page-numbers, watermark, crop, unlock, protect.</text>
+</svg>

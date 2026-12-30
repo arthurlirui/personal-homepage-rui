@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Conversion pipeline and dual paths" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>Conversion pipeline and dual paths</title>
+<rect width="960" height="540" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">Conversion pipeline: one entry point, two paths</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">algo.pipeline.convert(file_path, target_format, params, output_dir) selects a parser, builds a DocumentModel, then renders the target.</text>
+<rect x="34" y="210" width="146" height="92" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="48" y="236" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Source</text>
+<text x="48" y="256" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PDF or image</text>
+<text x="48" y="273" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">start / end page</text>
+<text x="48" y="290" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">OCR parameters</text>
+<line x1="180" y1="256" x2="210" y2="256" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M210.0,256.0 L202.7,259.4 L202.7,252.6 Z" fill="#9fb0b8"/>
+<rect x="210" y="210" width="178" height="92" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="224" y="236" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Input probe</text>
+<text x="224" y="256" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">image extension?</text>
+<text x="224" y="273" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">sample first 3 pages</text>
+<text x="224" y="290" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">over 10 chars of text?</text>
+<line x1="388" y1="226" x2="430" y2="226" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="430" y1="226" x2="430" y2="166" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="430" y1="166" x2="452" y2="166" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M452.0,166.0 L444.7,169.4 L444.7,162.6 Z" fill="#9fb0b8"/>
+<rect x="452" y="84" width="146" height="90" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="466" y="110" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Parse</text>
+<text x="466" y="130" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PyMuPDF text runs</text>
+<text x="466" y="147" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">tables, images, OCR</text>
+<text x="466" y="164" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">reading order</text>
+<line x1="598" y1="129" x2="626" y2="129" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M626.0,129.0 L618.7,132.4 L618.7,125.6 Z" fill="#9fb0b8"/>
+<rect x="626" y="84" width="146" height="90" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="640" y="110" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">DocumentModel</text>
+<text x="640" y="130" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">normalized bboxes</text>
+<text x="640" y="147" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">ordered blocks</text>
+<text x="640" y="164" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">font metadata</text>
+<line x1="772" y1="129" x2="802" y2="129" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M802.0,129.0 L794.7,132.4 L794.7,125.6 Z" fill="#9fb0b8"/>
+<rect x="802" y="84" width="124" height="90" rx="10" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="816" y="110" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Generate</text>
+<text x="816" y="130" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DOCX / PPTX</text>
+<text x="816" y="147" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">HTML / MD</text>
+<line x1="388" y1="278" x2="430" y2="278" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="430" y1="278" x2="452" y2="278" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M452.0,278.0 L444.7,281.4 L444.7,274.6 Z" fill="#f59e0b"/>
+<rect x="452" y="250" width="474" height="104" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="466" y="276" font-size="13.5" fill="#e8eff2" text-anchor="start" font-weight="700">Legacy converters (also the fallback)</text>
+<text x="466" y="296" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">xlsx: find_tables -&gt; one sheet per table</text>
+<text x="466" y="313" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">jpg / png: one image per page</text>
+<text x="466" y="330" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">txt: line extraction with page separators</text>
+<text x="466" y="347" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">docx uses pdf2docx whenever the structured path fails</text>
+<line x1="865" y1="174" x2="865" y2="430" stroke="#338ced" stroke-width="1.8"/>
+<path d="M865.0,430.0 L861.6,422.7 L868.4,422.7 Z" fill="#338ced"/>
+<line x1="865" y1="430" x2="540" y2="430" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="540" y1="430" x2="540" y2="442" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M540.0,442.0 L536.6,434.7 L543.4,434.7 Z" fill="#9fb0b8"/>
+<line x1="452" y1="354" x2="452" y2="396" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="452" y1="396" x2="520" y2="396" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="520" y1="396" x2="520" y2="442" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M520.0,442.0 L516.6,434.7 L523.4,434.7 Z" fill="#f59e0b"/>
+<rect x="452" y="442" width="474" height="64" rx="9" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="466" y="466" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="600">Output: file path, or a directory for multi-page JPG / PNG</text>
+<text x="466" y="489" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DOCX / PPTX / HTML / Markdown / XLSX / JPG / PNG / TXT</text>
+<rect x="34" y="442" width="374" height="64" rx="9" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="48" y="466" font-size="12" fill="#e8eff2" text-anchor="start" font-weight="600">Errors from the structured path are logged and fall back</text>
+<text x="48" y="489" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">The pipeline owns and cleans its temporary output directory.</text>
+</svg>

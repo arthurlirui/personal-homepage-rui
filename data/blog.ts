@@ -23,6 +23,378 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 'anydoc-converter',
+    title: 'AnyDocConverter: One Pipeline from PDF and Images to Editable Documents',
+    titleZh: 'AnyDocConverter：从 PDF 和图片到可编辑文档的统一转换流水线',
+    excerpt:
+      'AnyDocConverter is a full-stack document conversion platform: eight target formats, built-in OCR, a Parse to DocumentModel to Generate pipeline, twelve PDF tools and a companion tool that turns pages into HTML/CSS. This post walks through the algorithms, with diagrams and a recorded demo.',
+    excerptZh:
+      'AnyDocConverter 是一个全栈文档转换平台：八种目标格式、内置 OCR、Parse 到 DocumentModel 再到 Generate 的三阶段流水线、十二个 PDF 工具，以及把版面转成 HTML/CSS 的配套工具。本文用示意图拆解算法，并附一段实录演示。',
+    date: '2026-12',
+    tags: ['Document AI', 'PDF', 'OCR', 'Layout Analysis', 'Full Stack'],
+    readTime: '11 min',
+    status: 'published',
+    cover: '/uploads/blog/anydoc-converter/ui-formats.jpg',
+    sections: [
+      {
+        title: 'What AnyDocConverter Does',
+        titleZh: 'AnyDocConverter 做什么',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'AnyDocConverter converts PDFs and images into DOCX, PPTX, XLSX, HTML, JPG, PNG, Markdown and TXT from a browser. Digital PDFs keep their text layer and font metadata; scanned pages, photos and screenshots go through OCR. The same task system also runs twelve iLovePDF-style tools such as merge, split, compress, watermark and protect. A companion subproject, Vision2Code, turns a page layout into editable HTML/CSS.',
+            textZh:
+              'AnyDocConverter 在浏览器里把 PDF 和图片转换为 DOCX、PPTX、XLSX、HTML、JPG、PNG、Markdown 与 TXT。数字 PDF 保留文本层与字体元数据；扫描页、照片和截图走 OCR。同一套任务系统还提供十二个 iLovePDF 风格工具，例如合并、拆分、压缩、水印与加密。配套子项目 Vision2Code 则把页面版面转成可编辑的 HTML/CSS。',
+          },
+          {
+            type: 'gallery',
+            cols: 3,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/anydoc-converter/ui-home.jpg',
+                alt: 'AnyDocConverter home page with upload dropzone',
+                altZh: 'AnyDocConverter 首页与文件上传区',
+                caption: 'Home: drag a PDF or image into the dropzone.',
+                captionZh: '首页：把 PDF 或图片拖进上传区。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/anydoc-converter/ui-formats.jpg',
+                alt: 'Format grid after upload: Word, Excel, PowerPoint, HTML, Markdown and more',
+                altZh: '上传后展示目标格式网格：Word、Excel、PowerPoint、HTML、Markdown 等',
+                caption: 'After upload: pick a target format and tune OCR, layout and image parameters.',
+                captionZh: '上传之后：选择目标格式，并调整 OCR、版面与图片参数。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/anydoc-converter/ui-result.jpg',
+                alt: 'Conversion result page with summary and download button',
+                altZh: '转换结果页：文件摘要与下载按钮',
+                caption: 'Result page: task status, file summary and download.',
+                captionZh: '结果页：任务状态、文件摘要与下载。',
+              },
+            ],
+          },
+          {
+            type: 'metrics',
+            items: [
+              { label: '目标格式', labelEn: 'Target formats', value: '8 种', valueEn: '8' },
+              { label: 'OCR 引擎', labelEn: 'OCR engines', value: '2 套', valueEn: '2' },
+              { label: 'PDF 工具', labelEn: 'PDF tools', value: '12 个', valueEn: '12' },
+              { label: '结构化阶段', labelEn: 'Structure stages', value: '3 段', valueEn: '3' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'The clip below was recorded from the local build at 1280 x 800. It uploads a two-page demo report, converts it to Word, then converts the same file to Markdown and shows the result page. The demo PDF deliberately contains a title, a paragraph, a bordered table, an embedded chart and a two-column section, so the layout pipeline has something to anchor on.',
+            textZh:
+              '下面这段视频录自本地构建，分辨率 1280 x 800。视频先上传一份两页演示报告并转成 Word，再把同一份文件转成 Markdown 并展示结果页。演示 PDF 里特意放了标题、段落、带边框表格、内嵌图表和双栏正文，让版面流水线每一步都有内容可处理。',
+          },
+          {
+            type: 'video',
+            media: {
+              type: 'video',
+              src: '/uploads/blog/anydoc-converter/anydoc-demo.mp4',
+              poster: '/uploads/blog/anydoc-converter/anydoc-demo-poster.jpg',
+              caption: 'Demo: upload a PDF, convert to DOCX and Markdown, open the download page.',
+              captionZh: '演示：上传 PDF，转成 DOCX 与 Markdown，并打开下载页。',
+            },
+          },
+          {
+            type: 'gallery',
+            cols: 2,
+            images: [
+              {
+                type: 'image',
+                src: '/uploads/blog/anydoc-converter/demo-source-p1.png',
+                alt: 'Page 1 of the demo PDF with title, overview, bordered table and key takeaways',
+                altZh: '演示 PDF 第 1 页：标题、概述、带边框表格与要点',
+                caption: 'Demo PDF, page 1: title, paragraph, bordered table and bullets.',
+                captionZh: '演示 PDF 第 1 页：标题、段落、带边框表格与要点。',
+              },
+              {
+                type: 'image',
+                src: '/uploads/blog/anydoc-converter/demo-source-p2.png',
+                alt: 'Page 2 of the demo PDF with two-column text, embedded chart and caption',
+                altZh: '演示 PDF 第 2 页：双栏正文、内嵌图表与图注',
+                caption: 'Demo PDF, page 2: two-column text, an embedded chart and its caption.',
+                captionZh: '演示 PDF 第 2 页：双栏正文、内嵌图表与图注。',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Inside the Stack',
+        titleZh: '系统架构',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The platform is split into three layers that can scale independently. Nginx on port 80 routes / to a Next.js 14 single-page app and /api/* to a FastAPI service. FastAPI keeps task and file metadata in PostgreSQL through async SQLAlchemy, while source uploads and converted results live on the local filesystem under UUID-derived names. A Celery worker consumes conversions and tools queues from Redis and calls the algorithm package; PaddleOCR or Tesseract is invoked only when a page needs OCR.',
+            textZh:
+              '平台拆成三层，可以各自扩展。Nginx 监听 80 端口，把 / 路由到 Next.js 14 单页应用，把 /api/* 路由到 FastAPI 服务。FastAPI 通过异步 SQLAlchemy 把任务与文件元数据存进 PostgreSQL，上传源文件和转换结果则以 UUID 派生的文件名落在本地磁盘。Celery worker 从 Redis 消费 conversions 与 tools 两个队列并调用算法包；只有页面需要 OCR 时才会调用 PaddleOCR 或 Tesseract。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-architecture.svg',
+              alt: 'Service architecture: Nginx, Next.js, FastAPI, Celery worker, Redis, PostgreSQL, local files and OCR engines',
+              altZh: '服务架构：Nginx、Next.js、FastAPI、Celery worker、Redis、PostgreSQL、本地文件与 OCR 引擎',
+              caption: 'Services: Nginx fronts the SPA and API; Celery owns the slow work.',
+              captionZh: '服务关系：Nginx 在前，Celery 负责耗时的转换与工具任务。',
+            },
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Upload returns a file_id; /convert creates a Task row, commits it, then dispatches perform_conversion.delay(...) so the worker can see the row.',
+              'The worker runs algo.pipeline.convert, saves the result file, and updates status, progress and result paths; the frontend polls /tasks/{id} until completed or failed.',
+              'GET /download/{id} accepts the Task id; result.file_id is intentionally the task id so one handle reaches the output.',
+              '/convert/sync runs the same pipeline in-process, which is how local development works without Redis or Celery.',
+            ],
+            itemsZh: [
+              '上传返回 file_id；/convert 先创建并提交 Task 行，再派发 perform_conversion.delay(...)，保证 worker 能查到这条记录。',
+              'worker 执行 algo.pipeline.convert，保存结果文件，再更新 status、progress 与结果路径；前端轮询 /tasks/{id} 直到 completed 或 failed。',
+              'GET /download/{id} 接受 Task id；result.file_id 故意返回任务 id，一个句柄就能取到产物。',
+              '/convert/sync 在进程内跑同一条流水线，本地开发不启动 Redis 与 Celery 时用它。',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'The stack is FastAPI with Pydantic v2 and SQLAlchemy 2.0, Celery with Redis, Next.js 14 with TailwindCSS and Zustand, and PyMuPDF, python-docx, python-pptx, openpyxl and pdf2docx on the algorithm side. The repository was built with a multi-agent workflow: six OpenClaw agents handled product, backend, frontend, algorithm, DevOps and review, while Claude Code implemented tasks and specialist agents reviewed diffs against a shared checklist.',
+            textZh:
+              '技术栈是 FastAPI 加 Pydantic v2 与 SQLAlchemy 2.0、Celery 加 Redis、Next.js 14 加 TailwindCSS 与 Zustand，算法侧使用 PyMuPDF、python-docx、python-pptx、openpyxl 与 pdf2docx。仓库由一个多智能体工作流搭建：六个 OpenClaw 智能体分别负责产品、后端、前端、算法、运维与评审，Claude Code 执行编码任务，专业智能体按统一清单审查改动。',
+          },
+          {
+            type: 'quote',
+            text: 'The REST layer is a thin shell around one function: algo.pipeline.convert(file_path, target_format, params, output_dir). Every converter is a stateless module-level function with the same signature.',
+            textZh: 'REST 层只是一个薄壳，核心是一个函数：algo.pipeline.convert(file_path, target_format, params, output_dir)。每个转换器都是同签名的无状态模块级函数。',
+          },
+        ],
+      },
+      {
+        title: 'Two Parsing Paths',
+        titleZh: '两条解析路径',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The pipeline starts with a cheap probe. If the input is an image by extension, it goes to OCR. For a PDF, it samples up to the first three pages and checks whether get_text("text") returns more than ten characters. A text layer sends the file down the digital path with PyMuPDF; an empty result sends it down the OCR path. Params can also force OCR on a digital PDF. The chosen path matters because the two inputs carry different information: a digital PDF has exact glyph positions, fonts and line drawings, while a scan only has pixels.',
+            textZh:
+              '流水线先做一次开销很小的探测。输入扩展名是图片就走 OCR；是 PDF 就抽样前 3 页，看 get_text("text") 是否返回超过 10 个字符。有文本层就走 PyMuPDF 的数字 PDF 路径，返回为空就走 OCR 路径；参数也可以强制对数字 PDF 启用 OCR。路径之所以重要，是因为两类输入携带的信息不同：数字 PDF 有精确的字形位置、字体与线条矢量，扫描件只有像素。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-pipeline.svg',
+              alt: 'Pipeline: input probe routes to Parse, DocumentModel, Generate or legacy converters',
+              altZh: '流水线：输入探测后分别进入 Parse、DocumentModel、Generate 或旧转换器',
+              caption: 'One entry point, two paths: structured generation for DOCX, PPTX, HTML and Markdown, legacy converters for the rest and as fallback.',
+              captionZh: '一个入口、两条路径：DOCX、PPTX、HTML、Markdown 走结构化生成，其余格式与回退走旧转换器。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'On the digital path PyMuPDF get_text("dict") gives blocks, lines and spans. Each span becomes a TextRun with text, font name, size, bold (by keywords such as bold, black, heavy or demibold) and color converted from PyMuPDF integer to #RRGGBB. Images are extracted through get_images(full=True), with a 150 DPI page crop as fallback. Headings are inferred purely from geometry: the median font size of text blocks is computed, and blocks above 1.8x, 1.5x or 1.2x that median become H1, H2 or H3. Blocks whose bottom edge lies in the top 10 percent of the page become headers, and blocks starting in the bottom 10 percent become footers.',
+            textZh:
+              '数字 PDF 路径里，PyMuPDF 的 get_text("dict") 给出 block、line 与 span。每个 span 变成一个 TextRun，记录文本、字体名、字号、是否粗体（按 bold、black、heavy、demibold 等关键词判断）以及由 PyMuPDF 整数转成的 #RRGGBB 颜色。图片通过 get_images(full=True) 提取，失败时用 150 DPI 页面裁剪兜底。标题层级完全由几何信息推断：先算文本块字号的中位数，超过中位数 1.8 倍、1.5 倍、1.2 倍的块分别标为 H1、H2、H3。底边落在页面顶部 10% 内的块标为页眉，顶边落在底部 10% 内的块标为页脚。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-layout-analysis.svg',
+              alt: 'Three layout decisions: input probe, table geometry from clustered lines, heading ladder and reading order',
+              altZh: '三项版面决策：输入探测、线条聚类检测表格、字号阶梯与阅读顺序',
+              caption: 'Table detection clusters horizontal and vertical lines and rectangles on the page; reading order splits two columns at x = 0.5.',
+              captionZh: '表格检测对页面上的横竖线条和矩形做聚类；阅读顺序在 x = 0.5 处拆开双栏。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'Table detection is geometric rather than learned. It scans page.get_drawings(), collects every horizontal and vertical line plus the edges of rectangles, clusters coordinates within a 3 pt tolerance, and treats the sorted lines as a grid: rows equal |h_lines| - 1 and columns equal |v_lines| - 1. Each cell collects the text runs of any text block whose centre falls inside its bbox, and row 0 is marked as a header. Reading order is also geometric: with one column, blocks sort by top edge; when two text blocks overlap vertically but not horizontally, the page is split at x = 0.5 into left and right columns, each sorted by top edge. Headers and footers at the page margins stay in the IR as their own block types.',
+            textZh:
+              '表格检测走几何路线而不是学习模型。它扫描 page.get_drawings()，收集所有横线与竖线以及矩形的四条边，把容差 3 pt 内的坐标聚成一组，按排序后的线条切格子：行数等于 |h_lines| - 1，列数等于 |v_lines| - 1。每个格子收集中心点落在自身 bbox 内的文本块 runs，第 0 行标成表头。阅读顺序同样靠几何：单栏时按顶边排序；若两个文本块纵向重叠但横向不重叠，就在 x = 0.5 处拆成左右两栏，栏内再按顶边排序。页面边缘的页眉页脚以独立块类型留在 IR 里。',
+          },
+          {
+            type: 'paragraph',
+            text: 'The OCR path prefers PaddleOCR PP-Structure with layout, table and OCR enabled in one call. Each returned region has a bbox, a type and either OCR lines or table HTML. Titles become heading blocks, text becomes runs with a confidence filter, figures become image blocks, and table HTML is parsed with regular expressions into TableCell rows and columns, preserving colspan and rowspan and marking header rows. If PaddleOCR is not installed or raises, the parser falls back to PyMuPDF get_textpage_ocr, which is backed by Tesseract and returns plain text blocks only. A third adapter layer for text-oriented converters can preprocess hard images: EXIF transpose, LANCZOS upscale (at least 2x in hard mode), contrast and sharpness enhancement, grayscale autocontrast, median filtering and optional binarization at 170 or 180. Recognized boxes are grouped into lines by sorting on y / 12, merging boxes within 14 px of the running line centre, then sorting by x inside each line.',
+            textZh:
+              'OCR 路径优先用 PaddleOCR PP-Structure，一次调用同时开启版面、表格与 OCR。每个返回区域带 bbox、类型，以及 OCR 行或表格 HTML。标题变成标题块，文本变成带置信度过滤的 runs，图片变成图像块，表格 HTML 用正则解析成 TableCell 的行列结构，保留 colspan 与 rowspan 并标出表头行。PaddleOCR 未安装或报错时，解析器回退到 PyMuPDF 的 get_textpage_ocr（底层是 Tesseract），只返回纯文本块。面向文本类转换器的第三层适配器可以预处理困难图像：EXIF 方向修正、LANCZOS 放大（hard 模式至少 2 倍）、对比度与锐度增强、灰度自动对比度、中值滤波以及阈值 170 或 180 的可选二值化。识别框按 y / 12 排序分桶，把行中心 14 px 以内的框并成同一行，行内再按 x 排序。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-ocr.svg',
+              alt: 'OCR path: PP-Structure regions map to DocumentModel blocks, with PyMuPDF OCR fallback and image preparation chain',
+              altZh: 'OCR 路径：PP-Structure 区域映射到 DocumentModel 块，附 PyMuPDF OCR 回退与图像预处理链',
+              caption: 'PP-Structure returns regions and table HTML; the parser maps them into the same block types as the digital path.',
+              captionZh: 'PP-Structure 返回区域与表格 HTML，解析器把它们映射成与数字路径相同的块类型。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'The Middle: DocumentModel',
+        titleZh: '中间层：DocumentModel',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The design borrows one idea from MinerU, Docling and SmolDocling: separate parsing from generation with a typed intermediate representation. DocumentModel is a Pydantic tree of pages and layout blocks. Every block carries a block type (text, title, list, table, image, formula, header, footer or caption), a normalized BBox with x0, y0, x1 and y1 in [0, 1], a reading_order index, plus runs or a table, image or formula payload. Because coordinates are normalized, the parser does not care about output DPI and the generator does not care about the source format. Reading order is a first-class field computed once during parsing; page.sorted_blocks simply sorts by it.',
+            textZh:
+              '设计借鉴了 MinerU、Docling 与 SmolDocling 的一个共识：用有类型的中间表示把解析与生成隔开。DocumentModel 是一棵由 Page 与版面块组成的 Pydantic 树。每个块带块类型（text、title、list、table、image、formula、header、footer、caption）、归一化到 [0, 1] 的 BBox、reading_order 索引，以及 runs 或表格、图片、公式载荷。坐标归一化之后，解析不关心输出 DPI，生成也不关心源格式。阅读顺序在解析阶段计算一次并作为一等字段保存，page.sorted_blocks 只按它排序。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-document-model.svg',
+              alt: 'DocumentModel IR: page blocks, BBox, TextRun and TableBlock schema',
+              altZh: 'DocumentModel 中间表示：页面块、BBox、TextRun 与 TableBlock 结构',
+              caption: 'One page on the left, one schema on the right: normalized boxes, reading order, run-level font metadata and merged table cells.',
+              captionZh: '左边是一页文档，右边是结构定义：归一化坐标、阅读顺序、run 级字体元数据与合并单元格。',
+            },
+          },
+          {
+            type: 'bullets',
+            items: [
+              'BBox is four floats in [0, 1] with width, height and centre helpers, so 595 x 842 pt and a 200 DPI raster share one coordinate system.',
+              'TextRun keeps text, font_name, font_size, bold, italic, underline, color and a reserved baseline_offset for superscript or subscript.',
+              'TableCell stores row, col, rowspan, colspan, runs and is_header; TableBlock.cell_at resolves merged coverage, so generators do not repeat merge math.',
+              'ImageBlock holds raw bytes or a path plus format, and FormulaBlock keeps LaTeX plus an inline flag for future OMML conversion.',
+            ],
+            itemsZh: [
+              'BBox 是 [0, 1] 内的四个浮点数，附带宽高与中心点计算，595 x 842 pt 页面和 200 DPI 位图因此共用一套坐标系。',
+              'TextRun 保存 text、font_name、font_size、bold、italic、underline、color，并预留 baseline_offset 给上下标。',
+              'TableCell 保存 row、col、rowspan、colspan、runs 与 is_header；TableBlock.cell_at 负责解析合并覆盖，生成器不用重复算合并。',
+              'ImageBlock 保存原始字节或路径加格式，FormulaBlock 保存 LaTeX 与 inline 标志，为未来的 OMML 转换留位。',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Generating Four Formats',
+        titleZh: '生成四种格式',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The generator strategy follows the nature of each output. DOCX is reflowable, so it becomes a semantic flow: titles map to Word headings at their inferred level, text blocks become paragraphs with run-level font name, size, bold, italic, underline and color, and table blocks become Word tables with merged cells and bold headers. Images are inserted at a width scaled from the normalized bbox and clamped between 1.0 and 6.5 inches. When a page is detected as multi-column, a new section sets w:cols with a 720 twip gap; CJK text gets w:eastAsia set to the fallback font so Chinese does not render as boxes.',
+            textZh:
+              '生成策略顺着每种产物的本性来。DOCX 是可重排格式，所以走语义流：标题按推断层级映射成 Word Heading，文本块变成保留 run 级字体名、字号、粗体、斜体、下划线、颜色的段落，表格变成支持合并单元格与表头加粗的 Word 表格。图片按归一化 bbox 计算宽度插入，并限制在 1.0 到 6.5 英寸之间。检测到多列时，新建分节并用 OOXML 的 w:cols 设置 720 twip 栏间距；中文文本通过 w:eastAsia 指定回退字体，避免显示成方块。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-generators.svg',
+              alt: 'Four generators: DOCX semantic flow, PPTX absolute canvas, HTML semantic with base64 images, Markdown plain text',
+              altZh: '四个生成器：DOCX 语义流、PPTX 绝对定位画布、带 base64 图片的 HTML、纯文本 Markdown',
+              caption: 'DOCX reflows, PPTX places, HTML packs into one file, Markdown stays diffable.',
+              captionZh: 'DOCX 重排，PPTX 定位，HTML 打成单文件，Markdown 保持可 diff。',
+            },
+          },
+          {
+            type: 'bullets',
+            items: [
+              'PPTX is a fixed canvas: one slide per source page, slide size set from page points with 1 pt = 12,700 EMU, text boxes placed at the normalized bbox, tables positioned and merged, images placed at their original rectangle, run font size and color preserved.',
+              'HTML outputs one section.page per page, semantic h1 to h6 and p tags, inline span styles for runs, tables with thead, tbody, rowspan and colspan, images embedded as data:image/png;base64, and CSS column-count for multi-column pages.',
+              'Markdown skips headers and footers, emits # to ###### from heading_level, keeps bold and italic runs, flattens merged cells into GFM tables, writes images into a *_images folder and separates pages with a horizontal rule.',
+              'XLSX still uses PyMuPDF find_tables: each detected table becomes a sheet named PageN_TableM under Excel’s 31-character limit; pages without tables fall back to one text line per cell.',
+            ],
+            itemsZh: [
+              'PPTX 是固定画布：每个源页面一张幻灯片，尺寸按页面的 pt 乘 12,700 EMU 设置，文本框按归一化 bbox 放置，表格定位并合并单元格，图片按原始矩形放置，保留 run 级字号与颜色。',
+              'HTML 每页输出一个 section.page，使用语义化 h1 到 h6 与 p 标签、行内 span 样式保留 runs、表格保留 thead、tbody、rowspan、colspan，图片以 data:image/png;base64 内嵌，多列页面用 CSS column-count。',
+              'Markdown 跳过页眉页脚，按 heading_level 输出 # 到 ######，保留粗体与斜体 runs，把合并单元格展平成 GFM 表格，图片写入 *_images 目录，页面之间用分隔线隔开。',
+              'XLSX 仍走 PyMuPDF find_tables：每张检测到的表格生成名为 PageN_TableM 的工作表（受 Excel 31 字符限制），没有表格的页面回退为每行文本一个单元格。',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'JPG, PNG and TXT keep their legacy converters, and every structured format falls back to its old converter if anything raises. That includes the OCR path for scanned pages: to_docx_converter can write OCR lines as editable paragraphs, and to_html_converter can emit a minimal text HTML for image inputs. The fallback design is why the structured pipeline could replace the old path for DOCX, PPTX, HTML and Markdown without breaking existing API callers: same request shape, higher ceiling, graceful degradation.',
+            textZh:
+              'JPG、PNG、TXT 继续使用旧转换器，结构化路径一旦抛错也会回退到旧转换器。扫描页的 OCR 路径同理：to_docx_converter 能把 OCR 行写成可编辑段落，to_html_converter 能为图片输入输出最小文本 HTML。正是这层回退让结构化流水线可以替换 DOCX、PPTX、HTML、Markdown 的旧路径而不破坏现有调用方：请求形式不变，上限更高，失败时优雅降级。',
+          },
+        ],
+      },
+      {
+        title: 'PDF Tools and Vision2Code',
+        titleZh: 'PDF 工具与 Vision2Code',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Around the conversion core sits a 12-tool PDF suite: merge, split, organize, remove-pages and rotate for page organization; compress and repair for optimization; page-numbers, watermark and crop for editing; unlock and protect for security. Protect supports AES-256 and a permission bitmask. Every tool takes ordered input paths, a typed Pydantic options object and an output directory, and returns one file: multi-output splits are zipped. Tool tasks reuse the same Task row, polling endpoint and download endpoint as conversions, with a non-null tool column telling the frontend to label them as tools. Password options travel only through the Celery message and are stripped from task.options before persistence.',
+            textZh:
+              '转换核心之外是一套 12 个工具的 PDF 工具集：页面整理有 merge、split、organize、remove-pages、rotate；优化有 compress、repair；编辑有 page-numbers、watermark、crop；安全有 unlock、protect。Protect 支持 AES-256 与权限位掩码。每个工具接收有序输入路径、有类型的 Pydantic 选项对象与输出目录，且永远返回单个文件，多输出的 split 会打包成 zip。工具任务复用与转换相同的 Task 行、轮询接口和下载接口，用非空的 tool 列告诉前端按工具文案展示。密码选项只经 Celery 消息传递，持久化 task.options 之前会被剥离。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-tools.svg',
+              alt: 'Twelve PDF tools grouped as Organize, Optimize, Edit and Security',
+              altZh: '十二个 PDF 工具按 Organize、Optimize、Edit、Security 分组',
+              caption: 'Twelve tools in four categories, all sharing the same queued to processing to completed lifecycle.',
+              captionZh: '四类共十二个工具，共用同一条 queued 到 processing 再到 completed 的任务生命周期。',
+            },
+          },
+          {
+            type: 'paragraph',
+            text: 'Vision2Code is a separate subproject with its own FastAPI app and a single-file HTML frontend. parse_to_layout extracts a DocumentLayout of TextElement and ImageElement items with positions, fonts and colors. The static generator emits absolute-positioned HTML with inline CSS and base64 images, reproducing the page as a fixed canvas. The animated generator adds CSS keyframes in reading order, with a 0.08 s stagger per element, elastic easing on titles, hover effects and replay or pause controls. A refine loop then checks fidelity as a weighted score: text coverage 40 percent, image coverage 30 percent and position accuracy 30 percent at a 2 px tolerance. Missing elements trigger regeneration for up to two rounds, aiming for 95 percent; the UI shows a green, yellow or red badge.',
+            textZh:
+              'Vision2Code 是一个独立子项目，有自己的 FastAPI 应用与单文件 HTML 前端。parse_to_layout 提取由 TextElement 与 ImageElement 组成的 DocumentLayout，记录位置、字体与颜色。静态生成器输出绝对定位 HTML、内联 CSS 与 base64 图片，把页面复现成固定画布。动画生成器按阅读顺序加 CSS 关键帧，每个元素错开 0.08 秒，标题用弹性缓动，另有悬停效果与重播、暂停按钮。随后 refine 循环用加权分数检查保真度：文本覆盖率 40%、图片覆盖率 30%、位置精度 30%（容差 2 px）。发现缺失元素就重新生成，最多两轮，目标 95%；界面显示绿、黄、红三档徽章。',
+          },
+          {
+            type: 'image',
+            media: {
+              type: 'image',
+              src: '/uploads/blog/anydoc-converter/anydoc-vision2code.svg',
+              alt: 'Vision2Code pipeline: parse layout, generate static or animated HTML, refine by fidelity score',
+              altZh: 'Vision2Code 流水线：解析版面，生成静态或动画 HTML，按保真度分数迭代优化',
+              caption: 'Vision2Code: parse once, generate static or animated HTML, then check fidelity and refine.',
+              captionZh: 'Vision2Code：解析一次，生成静态或动画 HTML，再做保真度检查与优化。',
+            },
+          },
+        ],
+      },
+      {
+        title: 'What Is Solid and What Is Still Rough',
+        titleZh: '哪些已经扎实，哪些还粗糙',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The architecture is clean, but the layout algorithms are still basic geometric heuristics and some corners are visibly rough. Table detection clusters every horizontal line, vertical line and rectangle on a page into one grid, so a decorative frame or header band with a filled rectangle can produce a false table and swallow nearby text blocks. PyMuPDF may also return an entire table row as one text block; assigning that block by its centre puts the whole row in one cell. Our demo PDF avoids decorative rectangles for that reason, and table-heavy real documents still need a learned detector or a VLM pass.',
+            textZh:
+              '架构很干净，但版面算法仍是基础的几何启发式，有些角落明显粗糙。表格检测会把页面上所有横线、竖线与矩形聚成一张网格，所以装饰性边框或带填充矩形的页眉色带可能造出假表格，并把周围文本块吞进去。PyMuPDF 也可能把一整行表格返回成一个文本块，按中心点分配就会把整行塞进一个单元格。本文的演示 PDF 因此避开了装饰矩形；真正表格密集的文档仍需要学习型检测器或一层 VLM 解析。',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'The structured path is heuristic, not a learned layout model: multi-column detection is a pairwise overlap test, heading levels are font-size ratios and reading order splits at a fixed x = 0.5.',
+              'The OCR path depends on PaddleOCR PP-Structure for layout and tables. The PyMuPDF OCR fallback returns text only, and the Tesseract adapter needs pytesseract uncommented in requirements before it can be selected.',
+              'algo/parser and algo/reconstruct remain scaffolding; the wired structured pipeline lives in algo/parsers, algo/document_model and algo/generators.',
+              'Operational gaps remain from the code review: no authentication, upload size not enforced server-side, no cleanup of orphaned files, free-form Task.status strings, no foreign key from Task to File, and no Alembic migration for the newer tool columns.',
+            ],
+            itemsZh: [
+              '结构化路径是启发式而非学习型版面模型：多列检测靠两两重叠判断，标题层级靠字号比例，阅读顺序在固定 x = 0.5 处拆栏。',
+              'OCR 路径的版面与表格依赖 PaddleOCR PP-Structure。PyMuPDF OCR 回退只返回文本，Tesseract 适配器需要先在 requirements 里取消 pytesseract 的注释才能选用。',
+              'algo/parser 与 algo/reconstruct 仍是脚手架，真正接入流水线的是 algo/parsers、algo/document_model 与 algo/generators。',
+              '代码审查留下的运维缺口仍在：没有任何鉴权，服务端未强制上传大小限制，失败任务不清理孤儿文件，Task.status 是自由字符串，Task 到 File 没有外键，较新的工具列也没有 Alembic 迁移。',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Three design choices are worth keeping. First, put a typed IR between parsing and rendering, because it turns one layout decision into four output formats without re-parsing. Second, pick the generation strategy from the format: DOCX and Markdown reflow, PPTX and HTML can place. Third, make every new path optional and fallback-safe, so OCR, structured generation and PDF tools can be added behind the same task lifecycle without breaking existing endpoints. The result is a practical document platform with obvious places to upgrade: a learned layout model for hard pages, OMML equations, font embedding, cross-page table merging and proper auth before public exposure.',
+            textZh:
+              '有三条设计选择值得保留。第一，在解析与渲染之间放一个有类型的 IR，让一次版面决策服务四种输出格式而不用重复解析。第二，按格式本性选生成策略：DOCX 与 Markdown 重排，PPTX 与 HTML 可以定位。第三，每条新路径都做成可选且可回退，OCR、结构化生成与 PDF 工具因此能挂在同一条任务生命周期后面，不破坏已有接口。最终得到的是一个实用的文档平台，升级方向也很清楚：面向复杂页面的学习型版面模型、OMML 公式、字体嵌入、跨页表格合并，以及公开部署前的正经鉴权。',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'mat-gaussian-dynamic-ct',
     title: 'Continuous-Time Dynamic CT Reconstruction with MAT-Gaussian',
     titleZh: '用 MAT-Gaussian 做连续时间动态 CT 重建',

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" role="img" aria-label="OCR path and image preparation" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>OCR path and image preparation</title>
+<rect width="960" height="590" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">OCR path: PP-Structure first, PyMuPDF OCR as fallback</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Images and scanned PDFs take the OCR path; image preparation and line grouping happen before text reaches the IR.</text>
+<rect x="34" y="98" width="180" height="192" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="48" y="112" width="152" height="26" rx="3" fill="#dbeafe" stroke="#338ced" stroke-width="1"/>
+<text x="56" y="129" font-size="10.5" fill="#1e3a8a" text-anchor="start" font-weight="400">Title region</text>
+<rect x="48" y="148" width="152" height="46" rx="3" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+<text x="56" y="166" font-size="10.5" fill="#075985" text-anchor="start" font-weight="400">Text region</text>
+<text x="56" y="182" font-size="10" fill="#075985" text-anchor="start" font-weight="400">OCR runs</text>
+<rect x="48" y="204" width="70" height="68" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="56" y="240" font-size="10.5" fill="#92400e" text-anchor="start" font-weight="400">Figure</text>
+<rect x="126" y="204" width="74" height="68" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1"/>
+<text x="134" y="240" font-size="10.5" fill="#0f766e" text-anchor="start" font-weight="400">Table</text>
+<text x="34" y="312" font-size="10.5" fill="#6f8794" text-anchor="start" font-weight="400">scanned page / photo</text>
+<line x1="214" y1="180" x2="248" y2="180" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M248.0,180.0 L240.7,183.4 L240.7,176.6 Z" fill="#9fb0b8"/>
+<rect x="248" y="98" width="268" height="192" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="262" y="124" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">PaddleOCR PP-Structure</text>
+<text x="262" y="144" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">one call for layout, table, OCR</text>
+<text x="262" y="161" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">returns regions: {bbox, type, res, html}</text>
+<text x="262" y="178" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">title / text -&gt; OCR runs</text>
+<text x="262" y="195" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">figure -&gt; image block</text>
+<text x="262" y="212" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">table -&gt; HTML with rowspan, colspan</text>
+<line x1="516" y1="180" x2="554" y2="180" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M554.0,180.0 L546.7,183.4 L546.7,176.6 Z" fill="#9fb0b8"/>
+<rect x="554" y="98" width="372" height="192" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="568" y="124" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Regions -&gt; DocumentModel</text>
+<text x="568" y="144" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">title -&gt; LayoutBlock(heading_level=1)</text>
+<text x="568" y="161" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">text -&gt; TextRun(text)</text>
+<text x="568" y="178" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">figure -&gt; ImageBlock(bbox)</text>
+<text x="568" y="195" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">html &lt;tr&gt;/&lt;td&gt; -&gt; TableCell(row, col, rowspan, colspan)</text>
+<text x="568" y="212" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">confidence threshold drops weak lines</text>
+<line x1="382" y1="290" x2="382" y2="332" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M382.0,332.0 L378.6,324.7 L385.4,324.7 Z" fill="#8b5cf6"/>
+<text x="392" y="318" font-size="10.5" fill="#8b5cf6" text-anchor="start" font-weight="400">ImportError or failure</text>
+<rect x="248" y="332" width="678" height="62" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="262" y="358" font-size="12.5" fill="#e8eff2" text-anchor="start" font-weight="700">Fallback: raster page -&gt; PyMuPDF get_textpage_ocr (Tesseract)</text>
+<text x="262" y="378" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">returns text blocks only; table structure is lost. The pytesseract package is optional in requirements.</text>
+<rect x="34" y="416" width="892" height="132" rx="10" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="50" y="442" font-size="12.5" fill="#38bdf8" text-anchor="start" font-weight="700">Image preparation (optional enhance / hard mode)</text>
+<rect x="50" y="456" width="176" height="48" rx="7" fill="#18242b" stroke="#38bdf8" stroke-width="1.1"/>
+<text x="138" y="476" font-size="11" fill="#e8eff2" text-anchor="middle" font-weight="600">EXIF</text>
+<text x="138" y="493" font-size="10.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">transpose</text>
+<line x1="230" y1="480" x2="248" y2="480" stroke="#38bdf8" stroke-width="1.8"/>
+<path d="M248.0,480.0 L240.7,483.4 L240.7,476.6 Z" fill="#38bdf8"/>
+<rect x="252" y="456" width="176" height="48" rx="7" fill="#18242b" stroke="#2c3e49" stroke-width="1.1"/>
+<text x="340" y="476" font-size="11" fill="#e8eff2" text-anchor="middle" font-weight="600">LANCZOS</text>
+<text x="340" y="493" font-size="10.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">upscale x2</text>
+<line x1="432" y1="480" x2="450" y2="480" stroke="#38bdf8" stroke-width="1.8"/>
+<path d="M450.0,480.0 L442.7,483.4 L442.7,476.6 Z" fill="#38bdf8"/>
+<rect x="454" y="456" width="176" height="48" rx="7" fill="#18242b" stroke="#2c3e49" stroke-width="1.1"/>
+<text x="542" y="476" font-size="11" fill="#e8eff2" text-anchor="middle" font-weight="600">contrast +</text>
+<text x="542" y="493" font-size="10.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">sharpness</text>
+<line x1="634" y1="480" x2="652" y2="480" stroke="#38bdf8" stroke-width="1.8"/>
+<path d="M652.0,480.0 L644.7,483.4 L644.7,476.6 Z" fill="#38bdf8"/>
+<rect x="656" y="456" width="176" height="48" rx="7" fill="#18242b" stroke="#2c3e49" stroke-width="1.1"/>
+<text x="744" y="476" font-size="11" fill="#e8eff2" text-anchor="middle" font-weight="600">grayscale</text>
+<text x="744" y="493" font-size="10.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">median 3 / binarize</text>
+<text x="50" y="530" font-size="11.5" fill="#14b8a6" text-anchor="start" font-weight="700">Line grouping</text>
+<text x="146" y="530" font-size="10.6" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, monospace">sort boxes by y / 12  -&gt;  merge boxes within 14 px into one line  -&gt;  sort x inside the line</text>
+</svg>

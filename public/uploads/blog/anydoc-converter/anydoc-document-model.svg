@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="DocumentModel intermediate representation" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>DocumentModel intermediate representation</title>
+<rect width="960" height="580" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">DocumentModel: one intermediate representation</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Parsers produce it; DOCX, PPTX, HTML and Markdown generators consume it without re-deciding layout.</text>
+<text x="40" y="98" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400">Page 0, blocks sorted by reading_order</text>
+<rect x="34" y="106" width="304" height="430" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="52" y="124" width="268" height="42" rx="6" fill="#dbeafe" stroke="#338ced" stroke-width="1.4"/>
+<circle cx="68" cy="140" r="9" fill="#338ced"/>
+<text x="68" y="144" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">1</text>
+<text x="82" y="144" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">Document title</text>
+<text x="64" y="156" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">heading_level = 1</text>
+<rect x="52" y="178" width="268" height="64" rx="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4"/>
+<circle cx="68" cy="194" r="9" fill="#38bdf8"/>
+<text x="68" y="198" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">2</text>
+<text x="82" y="198" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">Paragraph runs</text>
+<text x="64" y="232" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">TextRun: font, size, bold, colour</text>
+<rect x="50" y="254" width="272" height="128" rx="6" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.2"/>
+<circle cx="66" cy="270" r="9" fill="#14b8a6"/>
+<text x="66" y="274" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">3</text>
+<text x="80" y="274" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">TableBlock</text>
+<line x1="62" y1="311" x2="310" y2="311" stroke="#5eead4" stroke-width="1"/>
+<line x1="62" y1="332" x2="310" y2="332" stroke="#5eead4" stroke-width="1"/>
+<line x1="62" y1="353" x2="310" y2="353" stroke="#5eead4" stroke-width="1"/>
+<line x1="124" y1="290" x2="124" y2="362" stroke="#5eead4" stroke-width="1"/>
+<line x1="186" y1="290" x2="186" y2="362" stroke="#5eead4" stroke-width="1"/>
+<line x1="248" y1="290" x2="248" y2="362" stroke="#5eead4" stroke-width="1"/>
+<text x="62" y="372" font-size="10.5" fill="#0f766e" text-anchor="start" font-weight="400">cells: row, col, rowspan, colspan, is_header</text>
+<rect x="52" y="396" width="126" height="86" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+<circle cx="68" cy="412" r="9" fill="#f59e0b"/>
+<text x="68" y="416" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">4</text>
+<text x="82" y="416" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">Image</text>
+<text x="64" y="472" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">ImageBlock: bytes, fmt</text>
+<rect x="194" y="396" width="126" height="86" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+<circle cx="210" cy="412" r="9" fill="#64748b"/>
+<text x="210" y="416" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">5</text>
+<text x="224" y="416" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">Caption</text>
+<rect x="52" y="492" width="268" height="30" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+<circle cx="68" cy="508" r="9" fill="#64748b"/>
+<text x="68" y="512" font-size="12" fill="#06121a" text-anchor="middle" font-weight="700">6</text>
+<text x="82" y="512" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">Footer</text>
+<rect x="372" y="106" width="554" height="430" rx="10" fill="#141f26" stroke="#2c3e49" stroke-width="1.5"/>
+<text x="392" y="138" font-size="14" fill="#14b8a6" text-anchor="start" font-weight="700" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">DocumentModel</text>
+<text x="392" y="158" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">source_path, source_type, needs_ocr, title</text>
+<text x="392" y="200" font-size="13" fill="#38bdf8" text-anchor="start" font-weight="700" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">pages[]: Page</text>
+<text x="392" y="220" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">index, width (pt), height (pt), blocks[]</text>
+<text x="392" y="262" font-size="13" fill="#338ced" text-anchor="start" font-weight="700" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">LayoutBlock</text>
+<text x="392" y="282" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">block_type, bbox, reading_order, runs[], table?, image?, formula?</text>
+<text x="392" y="324" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="500" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">BBox</text>
+<text x="392" y="344" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">x0, y0, x1, y1 in [0,1]^2; independent of page size and output DPI</text>
+<text x="392" y="374" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="500" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">TextRun</text>
+<text x="392" y="394" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">text, font_name, font_size, bold, italic, underline, color (#RRGGBB)</text>
+<text x="392" y="424" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="500" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">TableBlock / TableCell</text>
+<text x="392" y="444" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">rows, cols, cells[{ row, col, rowspan, colspan, runs[], is_header }]</text>
+<text x="392" y="474" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="500" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">ImageBlock / FormulaBlock</text>
+<text x="392" y="494" font-size="12" fill="#9fb0b8" text-anchor="start" font-weight="400" font-family="Consolas, &#x27;SFMono-Regular&#x27;, monospace">image_bytes or path, fmt / latex, inline</text>
+<text x="392" y="508" font-size="11.5" fill="#6f8794" text-anchor="start" font-weight="400" font-family="Consolas, monospace">sorted_blocks = sorted(blocks, key=lambda b: b.reading_order)</text>
+<text x="480" y="566" font-size="11.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">Reading order is a first-class field: single column sorts by y; two columns split at the centre, then sort by y.</text>
+</svg>

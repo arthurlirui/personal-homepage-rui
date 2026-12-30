@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Four generators consume one DocumentModel" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>Four generators consume one DocumentModel</title>
+<rect width="960" height="600" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">Four generators, one DocumentModel</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">DOCX is a semantic flow, PPTX is an absolute canvas, HTML mixes both, and Markdown is plain structured text.</text>
+<rect x="34" y="94" width="212" height="400" rx="12" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="50" y="128" font-size="19" fill="#e8eff2" text-anchor="start" font-weight="700">DOCX</text>
+<text x="50" y="148" font-size="11.5" fill="#338ced" text-anchor="start" font-weight="600">semantic reflow</text>
+<circle cx="54" cy="176" r="2.6" fill="#338ced"/>
+<text x="64" y="180" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">title -&gt; Heading(level)</text>
+<circle cx="54" cy="202" r="2.6" fill="#338ced"/>
+<text x="64" y="206" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">text -&gt; Paragraph + runs</text>
+<circle cx="54" cy="228" r="2.6" fill="#338ced"/>
+<text x="64" y="232" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">table -&gt; merged Word cells</text>
+<circle cx="54" cy="254" r="2.6" fill="#338ced"/>
+<text x="64" y="258" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">columns -&gt; w:cols OOXML</text>
+<circle cx="54" cy="280" r="2.6" fill="#338ced"/>
+<text x="64" y="284" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">CJK -&gt; w:eastAsia font</text>
+<rect x="48" y="454" width="184" height="26" rx="6" fill="#141f26" stroke="#338ced" stroke-width="1"/>
+<text x="140" y="471" font-size="10.8" fill="#338ced" text-anchor="middle" font-weight="600">editable, reflowable</text>
+<rect x="258" y="94" width="212" height="400" rx="12" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="274" y="128" font-size="19" fill="#e8eff2" text-anchor="start" font-weight="700">PPTX</text>
+<text x="274" y="148" font-size="11.5" fill="#14b8a6" text-anchor="start" font-weight="600">absolute canvas</text>
+<circle cx="278" cy="176" r="2.6" fill="#14b8a6"/>
+<text x="288" y="180" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">1 slide per source page</text>
+<circle cx="278" cy="202" r="2.6" fill="#14b8a6"/>
+<text x="288" y="206" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">slide size = page pt</text>
+<circle cx="278" cy="228" r="2.6" fill="#14b8a6"/>
+<text x="288" y="232" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">1 pt = 12,700 EMU</text>
+<circle cx="278" cy="254" r="2.6" fill="#14b8a6"/>
+<text x="288" y="258" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">textbox at normalized bbox</text>
+<circle cx="278" cy="280" r="2.6" fill="#14b8a6"/>
+<text x="288" y="284" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">tables and pictures placed</text>
+<circle cx="278" cy="306" r="2.6" fill="#14b8a6"/>
+<text x="288" y="310" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">font size and colour kept</text>
+<rect x="272" y="454" width="184" height="26" rx="6" fill="#141f26" stroke="#14b8a6" stroke-width="1"/>
+<text x="364" y="471" font-size="10.8" fill="#14b8a6" text-anchor="middle" font-weight="600">pixel-faithful, editable</text>
+<rect x="482" y="94" width="212" height="400" rx="12" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="498" y="128" font-size="19" fill="#e8eff2" text-anchor="start" font-weight="700">HTML</text>
+<text x="498" y="148" font-size="11.5" fill="#38bdf8" text-anchor="start" font-weight="600">semantic + base64</text>
+<circle cx="502" cy="176" r="2.6" fill="#38bdf8"/>
+<text x="512" y="180" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">section.page per page</text>
+<circle cx="502" cy="202" r="2.6" fill="#38bdf8"/>
+<text x="512" y="206" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">h1-h6 / p / span styles</text>
+<circle cx="502" cy="228" r="2.6" fill="#38bdf8"/>
+<text x="512" y="232" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">table rowspan &amp; colspan</text>
+<circle cx="502" cy="254" r="2.6" fill="#38bdf8"/>
+<text x="512" y="258" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">img as data:image/png;base64</text>
+<circle cx="502" cy="280" r="2.6" fill="#38bdf8"/>
+<text x="512" y="284" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">column-count for two cols</text>
+<rect x="496" y="454" width="184" height="26" rx="6" fill="#141f26" stroke="#38bdf8" stroke-width="1"/>
+<text x="588" y="471" font-size="10.8" fill="#38bdf8" text-anchor="middle" font-weight="600">single self-contained file</text>
+<rect x="706" y="94" width="212" height="400" rx="12" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="722" y="128" font-size="19" fill="#e8eff2" text-anchor="start" font-weight="700">Markdown</text>
+<text x="722" y="148" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="600">plain text</text>
+<circle cx="726" cy="176" r="2.6" fill="#f59e0b"/>
+<text x="736" y="180" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400"># levels from heading_level</text>
+<circle cx="726" cy="202" r="2.6" fill="#f59e0b"/>
+<text x="736" y="206" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">**bold** / *italic* runs</text>
+<circle cx="726" cy="228" r="2.6" fill="#f59e0b"/>
+<text x="736" y="232" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">GFM table; merges flatten</text>
+<circle cx="726" cy="254" r="2.6" fill="#f59e0b"/>
+<text x="736" y="258" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">images in *_images/</text>
+<circle cx="726" cy="280" r="2.6" fill="#f59e0b"/>
+<text x="736" y="284" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">--- between pages</text>
+<rect x="720" y="454" width="184" height="26" rx="6" fill="#141f26" stroke="#f59e0b" stroke-width="1"/>
+<text x="812" y="471" font-size="10.8" fill="#f59e0b" text-anchor="middle" font-weight="600">portable and diffable</text>
+<rect x="34" y="522" width="884" height="50" rx="9" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="476" y="552" font-size="12" fill="#9fb0b8" text-anchor="middle" font-weight="400">All four read the same IR; decisions such as reading order, heading level and cell merges are never recomputed.</text>
+</svg>

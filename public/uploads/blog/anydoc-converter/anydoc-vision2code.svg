@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Vision2Code: PDF or image into editable HTML and CSS" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>Vision2Code: PDF or image into editable HTML and CSS</title>
+<rect width="960" height="560" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">Vision2Code: document image to editable HTML / CSS</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">The companion tool turns a layout into a single self-contained HTML file, static or animated, then checks fidelity and refines.</text>
+<rect x="34" y="104" width="132" height="102" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="48" y="130" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">PDF / image</text>
+<text x="48" y="150" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">page or screenshot</text>
+<text x="48" y="167" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">source input</text>
+<line x1="166" y1="155" x2="198" y2="155" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M198.0,155.0 L190.7,158.4 L190.7,151.6 Z" fill="#9fb0b8"/>
+<rect x="198" y="104" width="218" height="102" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="212" y="130" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">parse_to_layout()</text>
+<text x="212" y="150" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">TextElement: x, y, font, colour</text>
+<text x="212" y="167" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">ImageElement: crop, base64</text>
+<text x="212" y="184" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">one DocumentLayout</text>
+<line x1="416" y1="155" x2="448" y2="155" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M448.0,155.0 L440.7,158.4 L440.7,151.6 Z" fill="#9fb0b8"/>
+<rect x="448" y="104" width="150" height="102" rx="10" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="462" y="130" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">DocumentLayout</text>
+<text x="462" y="150" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">one intermediate</text>
+<text x="462" y="167" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">used by both modes</text>
+<line x1="598" y1="155" x2="620" y2="155" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="620" y1="104" x2="620" y2="242" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="620" y1="133" x2="640" y2="133" stroke="#38bdf8" stroke-width="1.8"/>
+<path d="M640.0,133.0 L632.7,136.4 L632.7,129.6 Z" fill="#38bdf8"/>
+<line x1="620" y1="245" x2="640" y2="245" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M640.0,245.0 L632.7,248.4 L632.7,241.6 Z" fill="#f59e0b"/>
+<rect x="640" y="94" width="286" height="78" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="654" y="120" font-size="13.5" fill="#e8eff2" text-anchor="start" font-weight="700">Static mode</text>
+<text x="654" y="140" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">absolute positions + inline CSS</text>
+<text x="654" y="157" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">renders the original page layout</text>
+<rect x="640" y="206" width="286" height="78" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="654" y="232" font-size="13.5" fill="#e8eff2" text-anchor="start" font-weight="700">Animated mode</text>
+<text x="654" y="252" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">CSS keyframes; 0.08 s stagger by y</text>
+<text x="654" y="269" font-size="11" fill="#9fb0b8" text-anchor="start" font-weight="400">replay and pause controls</text>
+<line x1="783" y1="284" x2="783" y2="304" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="783" y1="304" x2="783" y2="326" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M783.0,326.0 L779.6,318.7 L786.4,318.7 Z" fill="#f59e0b"/>
+<rect x="600" y="326" width="326" height="154" rx="10" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="614" y="352" font-size="13.5" fill="#e8eff2" text-anchor="start" font-weight="700">refine_code() fidelity check</text>
+<text x="614" y="372" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">text coverage  40%</text>
+<text x="614" y="389" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">image coverage 30%</text>
+<text x="614" y="406" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">position accuracy 30%  (+/- 2 px)</text>
+<text x="614" y="423" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">missing elements are regenerated</text>
+<text x="614" y="440" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">up to 2 rounds, target &gt;= 95%</text>
+<rect x="34" y="236" width="480" height="252" rx="10" fill="#141f26" stroke="#2c3e49" stroke-width="1.2"/>
+<text x="50" y="264" font-size="12.5" fill="#e8eff2" text-anchor="start" font-weight="700">Fidelity badge on the result page</text>
+<rect x="50" y="288" width="76" height="30" rx="6" fill="#18242b" stroke="#14b8a6" stroke-width="1.2"/>
+<text x="88" y="308" font-size="12" fill="#14b8a6" text-anchor="middle" font-weight="700">&gt;= 80%</text>
+<text x="140" y="308" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">high fidelity</text>
+<rect x="50" y="340" width="76" height="30" rx="6" fill="#18242b" stroke="#f59e0b" stroke-width="1.2"/>
+<text x="88" y="360" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="700">50-80%</text>
+<text x="140" y="360" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">some elements missing or shifted</text>
+<rect x="50" y="392" width="76" height="30" rx="6" fill="#18242b" stroke="#f472b6" stroke-width="1.2"/>
+<text x="88" y="412" font-size="12" fill="#f472b6" text-anchor="middle" font-weight="700">&lt; 50%</text>
+<text x="140" y="412" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">check before use</text>
+<text x="50" y="462" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Output: editable code, live preview iframe, copy / download HTML.</text>
+<text x="480" y="534" font-size="11.5" fill="#9fb0b8" text-anchor="middle" font-weight="400">Fidelity is a static element-match score, not a runtime pixel diff or a guarantee of visual equality.</text>
+</svg>

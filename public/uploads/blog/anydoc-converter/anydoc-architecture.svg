@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="AnyDocConverter service architecture" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title>AnyDocConverter service architecture</title>
+<rect width="960" height="620" rx="14" fill="#10181d"/>
+<text x="36" y="44" font-size="18" fill="#e8eff2" text-anchor="start" font-weight="700">AnyDocConverter: service architecture</text>
+<text x="36" y="68" font-size="12.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Nginx fronts a Next.js SPA and a FastAPI API; a Celery worker runs conversions and PDF tools off the request path.</text>
+<rect x="34" y="112" width="178" height="98" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="48" y="138" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Browser</text>
+<text x="48" y="158" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">upload PDF / image</text>
+<text x="48" y="175" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">poll task status</text>
+<text x="48" y="192" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">download result</text>
+<line x1="212" y1="161" x2="250" y2="161" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M250.0,161.0 L242.7,164.4 L242.7,157.6 Z" fill="#9fb0b8"/>
+<rect x="250" y="112" width="172" height="98" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="264" y="138" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Nginx :80</text>
+<text x="264" y="158" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">/  -&gt;  Next.js :3000</text>
+<text x="264" y="175" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">/api/*  -&gt;  FastAPI :8000</text>
+<line x1="422" y1="150" x2="460" y2="150" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="460" y1="119" x2="460" y2="237" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="460" y1="119" x2="500" y2="119" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M500.0,119.0 L492.7,122.4 L492.7,115.6 Z" fill="#9fb0b8"/>
+<line x1="460" y1="237" x2="500" y2="237" stroke="#9fb0b8" stroke-width="1.8"/>
+<path d="M500.0,237.0 L492.7,240.4 L492.7,233.6 Z" fill="#9fb0b8"/>
+<text x="432" y="142" font-size="11" fill="#38bdf8" text-anchor="start" font-weight="400">/</text>
+<text x="432" y="228" font-size="11" fill="#14b8a6" text-anchor="start" font-weight="400">/api/*</text>
+<rect x="500" y="78" width="196" height="88" rx="10" fill="#18242b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="514" y="104" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Next.js SPA :3000</text>
+<text x="514" y="124" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">templates and params panel</text>
+<text x="514" y="141" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">progress polling, tools UI</text>
+<rect x="500" y="192" width="196" height="94" rx="10" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="514" y="218" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">FastAPI REST :8000</text>
+<text x="514" y="238" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">upload, convert, tasks</text>
+<text x="514" y="255" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">download, tools, sync path</text>
+<line x1="596" y1="286" x2="596" y2="324" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M596.0,324.0 L592.6,316.7 L599.4,316.7 Z" fill="#f59e0b"/>
+<text x="606" y="307" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="400">dispatch</text>
+<rect x="500" y="324" width="196" height="96" rx="10" fill="#18242b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="514" y="350" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Celery worker</text>
+<text x="514" y="370" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">conversions queue</text>
+<text x="514" y="387" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">tools queue</text>
+<text x="514" y="404" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">repair, tools, OCR jobs</text>
+<line x1="696" y1="370" x2="750" y2="370" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5"/>
+<line x1="750" y1="354" x2="696" y2="354" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M696.0,354.0 L703.3,350.6 L703.3,357.4 Z" fill="#f59e0b"/>
+<rect x="750" y="324" width="176" height="92" rx="10" fill="#18242b" stroke="#f472b6" stroke-width="1.5"/>
+<text x="764" y="350" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Redis</text>
+<text x="764" y="370" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">broker and result backend</text>
+<text x="764" y="387" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">one queue per workload</text>
+<line x1="690" y1="420" x2="690" y2="446" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="690" y1="446" x2="730" y2="470" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M730.0,470.0 L722.0,469.2 L725.5,463.4 Z" fill="#f59e0b"/>
+<text x="696" y="454" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="400">scanned pages</text>
+<rect x="730" y="458" width="196" height="106" rx="10" fill="#18242b" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="744" y="484" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">OCR engines</text>
+<text x="744" y="504" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">PaddleOCR PP-Structure</text>
+<text x="744" y="521" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">layout, table, text</text>
+<text x="744" y="538" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Tesseract fallback</text>
+<line x1="500" y1="239" x2="350" y2="239" stroke="#9fb0b8" stroke-width="1.8"/>
+<line x1="350" y1="239" x2="350" y2="458" stroke="#338ced" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M350.0,458.0 L346.6,450.7 L353.4,450.7 Z" fill="#338ced"/>
+<text x="360" y="250" font-size="11" fill="#338ced" text-anchor="start" font-weight="400">task and file metadata</text>
+<rect x="240" y="458" width="186" height="88" rx="10" fill="#18242b" stroke="#338ced" stroke-width="1.5"/>
+<text x="254" y="484" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">PostgreSQL</text>
+<text x="254" y="504" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">Task and File rows</text>
+<text x="254" y="521" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">status, progress, paths</text>
+<line x1="572" y1="420" x2="572" y2="458" stroke="#14b8a6" stroke-width="1.8"/>
+<path d="M572.0,458.0 L568.6,450.7 L575.4,450.7 Z" fill="#14b8a6"/>
+<text x="582" y="443" font-size="11" fill="#14b8a6" text-anchor="start" font-weight="400">uploads and results</text>
+<rect x="454" y="458" width="208" height="88" rx="10" fill="#18242b" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="468" y="484" font-size="14" fill="#e8eff2" text-anchor="start" font-weight="700">Local filesystem</text>
+<text x="468" y="504" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">uploads/ flat UUID names</text>
+<text x="468" y="521" font-size="11.5" fill="#9fb0b8" text-anchor="start" font-weight="400">result file or directory</text>
+<rect x="34" y="582" width="892" height="26" rx="7" fill="#141f26" stroke="#2c3e49" stroke-width="1"/>
+<text x="480" y="600" font-size="11.2" fill="#9fb0b8" text-anchor="middle" font-weight="400">POST /api/v1/convert returns a task id and the client polls /tasks/{id}. /convert/sync runs the same pipeline in-process for local development.</text>
+</svg>
