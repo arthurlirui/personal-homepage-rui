@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "coordinateConvention": "GLB / Three.js Y-up; source Blender (x,y,z) maps to (x,z,-y)",
+  "heightPolicy": "Preserve each movable group's original elevation. Mouse movement changes floor X/Z only.",
+  "collision": {
+    "epsilon": 0.006,
+    "rule": "Room bounds first, then AABB tests against retained STRUCT walls. Decorative contact within this tolerance is allowed.",
+    "scope": "Geometry-grounded room and wall constraints, not a general rigid-body furniture simulator."
+  },
+  "movableItems": [
+    {
+      "id": "dining-table",
+      "partPrefixes": ["Dining rounded solid-oak top", "Dining undercut", "Dining splayed leg", "Dining linen placemat", "Dining ceramic dish", "Dining folded napkin", "Dining shallow bowl", "Dining olive sprig"],
+      "en": "Dining table", "zh": "实木餐桌",
+      "zone": { "xMin": -0.15, "xMax": 2.60, "zMin": -2.45, "zMax": -0.34 },
+      "floorY": 0.035
+    },
+    {
+      "id": "coffee-table",
+      "partPrefixes": ["Coffee table", "Coffee book", "Coffee document tray", "Coffee espresso cup", "Coffee sculptural branch"],
+      "en": "Coffee table with accessories", "zh": "咖啡桌与桌上小物",
+      "zone": { "xMin": -1.05, "xMax": 2.35, "zMin": -0.20, "zMax": 2.55 },
+      "floorY": 0.035
+    },
+    {
+      "id": "living-sectional",
+      "partPrefixes": ["Living sectional"],
+      "en": "Living sofa and cushions", "zh": "组合沙发与靠垫",
+      "zone": { "xMin": -0.70, "xMax": 2.60, "zMin": -0.20, "zMax": 2.50 },
+      "floorY": 0.035
+    },
+    {
+      "id": "accent-chair",
+      "partPrefixes": ["Terracotta lounge chair"],
+      "en": "Terracotta lounge chair", "zh": "陶土色休闲单椅",
+      "zone": { "xMin": -1.00, "xMax": 2.50, "zMin": 1.05, "zMax": 3.00 },
+      "floorY": 0.035
+    },
+    {
+      "id": "master-desk-chair",
+      "partPrefixes": ["Master desk chair"],
+      "en": "Main-bedroom desk chair", "zh": "主卧书桌椅",
+      "zone": { "xMin": -5.30, "xMax": -2.22, "zMin": 1.15, "zMax": 3.00 },
+      "floorY": 0.035
+    },
+    {
+      "id": "guest-desk-chair",
+      "partPrefixes": ["Guest desk chair"],
+      "en": "Guest-room desk chair", "zh": "次卧书桌椅",
+      "zone": { "xMin": -5.55, "xMax": -3.55, "zMin": -3.75, "zMax": -0.75 },
+      "floorY": 0.035
+    },
+    {
+      "id": "floor-lamp",
+      "partPrefixes": ["Floor lamp"] ,
+      "en": "Floor lamp", "zh": "落地灯",
+      "zone": { "xMin": -1.15, "xMax": 2.40, "zMin": -0.35, "zMax": 2.65 },
+      "floorY": 0.075,
+      "pointLight": { "color": "#FFD19A", "dayIntensity": 2, "nightIntensity": 28, "distance": 6, "offset": [0, 1.0, 0] }
+    },
+    {
+      "id": "master-nightstand",
+      "partPrefixes": ["Master right bedside"],
+      "en": "Main-bedroom nightstand", "zh": "主卧床头柜",
+      "zone": { "xMin": -5.35, "xMax": -2.06, "zMin": 0.55, "zMax": 2.82 },
+      "floorY": 0.035
+    },
+    {
+      "id": "guest-nightstand",
+      "partPrefixes": ["Guest bedside"],
+      "en": "Guest-room nightstand", "zh": "次卧床头柜",
+      "zone": { "xMin": -5.20, "xMax": -3.45, "zMin": -4.25, "zMax": -1.20 },
+      "floorY": 0.035
+    },
+    {
+      "id": "right-bed-nightstand",
+      "partPrefixes": ["Right room right bedside"],
+      "en": "Right-bedroom nightstand", "zh": "右卧床头柜",
+      "zone": { "xMin": 3.48, "xMax": 5.55, "zMin": 0.75, "zMax": 2.85 },
+      "floorY": 0.035
+    }
+  ],
+  "chairTemplates": [
+    { "id": "chair-south-1", "partPrefixes": ["Dining chair south 1"], "en": "Dining chair south 1", "zh": "南侧餐椅 1" },
+    { "id": "chair-south-2", "partPrefixes": ["Dining chair south 2"], "en": "Dining chair south 2", "zh": "南侧餐椅 2" },
+    { "id": "chair-south-3", "partPrefixes": ["Dining chair south 3"], "en": "南侧餐椅 3", "zh": "南侧餐椅 3" },
+    { "id": "chair-north-1", "partPrefixes": ["Dining chair north 1"], "en": "Dining chair north 1", "zh": "北侧餐椅 1" },
+    { "id": "chair-north-2", "partPrefixes": ["Dining chair north 2"], "en": "Dining chair north 2", "zh": "北侧餐椅 2" },
+    { "id": "chair-north-3", "partPrefixes": ["Dining chair north 3"], "en": "Dining chair north 3", "zh": "北侧餐椅 3" }
+  ],
+  "chairZone": { "xMin": 0.18, "xMax": 2.65, "zMin": -2.52, "zMax": 1.02, "floorY": 0.035 },
+  "doors": [
+    { "id": "master-door", "base": "Master open door", "en": "Main-bedroom door", "zh": "主卧门", "closedAngle": 90, "initialAngle": 155 },
+    { "id": "guest-door", "base": "Guest open door", "en": "Guest-room door", "zh": "次卧门", "closedAngle": 90, "initialAngle": 70 },
+    { "id": "ensuite-door", "base": "Ensuite open door", "en": "Ensuite door", "zh": "套内卫浴门", "closedAngle": 0, "initialAngle": 32 },
+    { "id": "family-bath-door", "base": "Family bath open door", "en": "Family bathroom door", "zh": "公用卫浴门", "closedAngle": 0, "initialAngle": 55 },
+    { "id": "right-bedroom-door", "base": "Right bedroom open door", "en": "Right-bedroom door", "zh": "右卧门", "closedAngle": 0, "initialAngle": 75 },
+    { "id": "entrance-door", "base": "Entry door", "en": "Entry door", "zh": "入户门", "closedAngle": -90, "initialAngle": -80 },
+    { "id": "rear-utility-door", "base": "Rear utility door", "en": "Rear utility door", "zh": "后阳台门", "closedAngle": 0, "initialAngle": 58 }
+  ],
+  "doorAnimation": {
+    "durationMs": 980,
+    "openSwingDegrees": 100,
+    "angleUnit": "The authored partially-open direction is retained. Opening moves toward the fully-open pose at closedAngle + sign(initialAngle - closedAngle) * openSwingDegrees; closing returns exactly to closedAngle."
+  }
+}

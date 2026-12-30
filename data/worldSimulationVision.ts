@@ -51,7 +51,7 @@ export interface VisionSubDirection {
   overview: string
   overviewZh: string
   focus: VisionFocus[]
-  media: ShowcaseMedia
+  media?: ShowcaseMedia
   links: VisionLink[]
 }
 
@@ -61,7 +61,6 @@ export interface WorldSimulationVision {
   tagline: string
   taglineZh: string
   pillars: VisionPillar[]
-  flow: { label: string; labelZh: string }[]
   subDirections: VisionSubDirection[]
   governance: {
     title: string
@@ -112,12 +111,6 @@ export const worldSimulationVision: WorldSimulationVision = {
         '在模拟世界之上部署基于 AI 的社会管理体系：感知城市状态、预测演化趋势、调配资源与协调行动，再把结果反馈回仿真之中。',
     },
   ],
-  flow: [
-    { label: '3D World Structure', labelZh: '三维世界结构' },
-    { label: 'City Society Simulation', labelZh: '城市社会仿真' },
-    { label: 'AI Social Management', labelZh: 'AI 社会管理体系' },
-    { label: 'Feedback & Evaluation', labelZh: '反馈与评估' },
-  ],
   subDirections: [
     {
       id: 'urban-buildings',
@@ -162,11 +155,13 @@ export const worldSimulationVision: WorldSimulationVision = {
         },
       ],
       media: {
-        type: 'video',
-        src: '/uploads/showcase/research-tiles/tile-3d-building.mp4',
-        ratio: 'square',
-        caption: '3D Building Reconstruction',
-        captionZh: '三维建筑重建',
+        type: 'image',
+        src: '/demos/urban/dubai-city/cover.png',
+        alt: 'Interactive 3D Dubai city simulation',
+        altZh: '可交互的三维迪拜城市模拟',
+        ratio: 'wide',
+        caption: '3D Building & City Simulation',
+        captionZh: '三维建筑与城市模拟',
       },
       links: [
         {
@@ -282,10 +277,13 @@ export const worldSimulationVision: WorldSimulationVision = {
         },
       ],
       media: {
-        type: 'video',
-        src: '/uploads/showcase/research-tiles/tile-prothreetree.mp4',
-        caption: 'Plant Reconstruction',
-        captionZh: '植物重建',
+        type: 'image',
+        src: '/uploads/showcase/research-tiles/tile-prothree-cover.jpg',
+        alt: 'Procedural botanical models with four tree species',
+        altZh: '包含四种树木的程序化植物模型',
+        ratio: 'wide',
+        caption: 'Interactive Plant Models',
+        captionZh: '交互式植物模型',
       },
       links: [],
     },
@@ -295,33 +293,33 @@ export const worldSimulationVision: WorldSimulationVision = {
       icon: 'heart',
       title: '3D Human Body Structure Simulation',
       titleZh: '人体的三维结构模拟',
-      tagline: 'Reconstruct the 3D structure of the human body and model people as individuals inside the simulated society.',
-      taglineZh: '重建人体的三维结构，并把人作为个体放入模拟社会之中。',
+      tagline: 'Build and animate full-body digital humans, then bring their bodies and behaviour into the simulated society.',
+      taglineZh: '构建并驱动完整的数字人体，让人的身体与行为参与模拟社会运转。',
       overview:
-        'Every society is ultimately made of people. This sub-direction reconstructs the three-dimensional structure of the human body, from skeleton and organs to full-body shape, using the inverse-problem tools developed in our reconstruction and tomography work. The reconstructed body serves two purposes: as a detailed 3D object that can be inspected and simulated, and as the physical basis for digital humans and agents whose behaviour, health state and needs take part in the simulated city. Linking body structure to social behaviour closes the loop from the individual to the city.',
+        'Every society is ultimately made of people. This sub-direction builds full-body digital humans through parametric shape, appearance, clothing and skeletal rigs. The characters can be inspected from every angle and animated with reusable motion clips, providing an embodied basis for individuals in a simulated city. The interactive matrix compares different silhouettes and styles of movement before those individuals take part in social simulation.',
       overviewZh:
-        '社会归根结底由人组成。这个子方向重建人体的三维结构，从骨骼、器官到完整体态，复用我们在三维重建与层析成像中积累的反问题工具。重建出的人体有两个用途：一方面是可被查看与仿真的精细三维对象，另一方面是数字人与智能体的身体基础，使其行为、健康状态与需求能够参与模拟城市。把身体结构与社会行为相连，让从个体到城市的闭环得以成立。',
+        '社会归根结底由人组成。这个子方向通过参数化的体型、外观、服装与骨骼绑定构建完整的数字人体。人物可以从各个角度观察，并使用可复用的动画片段驱动，为模拟城市中的个体提供身体基础。九宫格交互展示用于比较不同人物的轮廓与运动方式，让他们进一步参与社会仿真。',
       focus: [
         {
-          title: 'Body structure reconstruction',
-          titleZh: '人体结构重建',
+          title: 'Parametric human modelling',
+          titleZh: '参数化人体建模',
           text:
-            'Recovering 3D anatomical structure from CT and other measurements, including sparse-view and limited-angle settings.',
-          textZh: '从 CT 等测量数据恢复人体三维解剖结构，覆盖稀疏视角与有限角等困难条件。',
+            'Full-body characters built from controllable proportions, appearance, clothing and material parameters.',
+          textZh: '用可调的身体比例、外观、服装与材质参数构建完整的数字人物。',
         },
         {
-          title: 'Digital humans & embodied agents',
-          titleZh: '数字人与具身智能体',
+          title: 'Rigging & motion',
+          titleZh: '骨骼绑定与动画',
           text:
-            'Agents whose behaviour and needs are grounded in a body, acting inside the simulated world.',
-          textZh: '行为与需求以身体为基础的具身智能体，在模拟世界中行动。',
+            'Reusable skeletal rigs and animation clips for natural idle motion, posing and inspection.',
+          textZh: '以可复用的骨骼绑定和动画片段，呈现自然的待机运动、姿态和细节。',
         },
         {
-          title: 'Health & state modelling',
-          titleZh: '健康与状态建模',
+          title: 'Interactive 3D inspection',
+          titleZh: '可交互三维观察',
           text:
-            'Modelling physiological state and physical condition as part of an individual profile in the simulation.',
-          textZh: '将生理状态与身体状况建模为个体在仿真中的一部分。',
+            'Nine independent viewpoints for rotating characters and studying anatomy, clothing and motion.',
+          textZh: '通过九个独立视口旋转人物，观察身体结构、服装细节与运动方式。',
         },
         {
           title: 'Individual to society',
@@ -331,26 +329,7 @@ export const worldSimulationVision: WorldSimulationVision = {
           textZh: '把人体尺度的结构与行为连接到社区与城市尺度的结果。',
         },
       ],
-      media: {
-        type: 'video',
-        src: '/uploads/showcase/ct-head.mp4',
-        poster: '/uploads/showcase/ct-head-poster.jpg',
-        ratio: 'square',
-        caption: 'Human Body CT Reconstruction',
-        captionZh: '人体 CT 三维重建',
-      },
-      links: [
-        {
-          label: 'Inside-Out 3D Reconstruction',
-          labelZh: '三维重建：由外而内，透视万物',
-          href: '/research/inside-out-reconstruction',
-        },
-        {
-          label: 'CT Tomography project page',
-          labelZh: 'CT 层析成像项目页',
-          href: '/showcase/ct-tomography',
-        },
-      ],
+      links: [],
     },
   ],
   governance: {

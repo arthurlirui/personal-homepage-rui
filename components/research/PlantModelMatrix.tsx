@@ -321,7 +321,7 @@ export default function PlantModelMatrix() {
       : status === 'loading'
         ? pick(`Growing plants ${loadedCount} / ${plantModels.length}`, `正在生成植物 ${loadedCount} / ${plantModels.length}`, lang)
         : status === 'error'
-          ? pick('WebGL is unavailable. The video and text above remain available.', '当前浏览器无法启动 WebGL，仍可查看上方视频与文字介绍。', lang)
+          ? pick('WebGL is unavailable. The research description and static cover remain available.', '当前浏览器无法启动 WebGL，仍可查看研究介绍与静态封面。', lang)
           : pick('9 live procedural models', '9 株实时程序化模型', lang)
 
   return (

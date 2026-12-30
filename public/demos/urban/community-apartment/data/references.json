@@ -1,0 +1,20 @@
+{
+  "project": "community-apartment",
+  "references": [
+    {
+      "id": "white-model-main",
+      "originalPath": "image/community/01.png",
+      "requestedName": "01.jpg",
+      "resolvedActualName": "01.png",
+      "localCopy": "references/01-white-model.png",
+      "sourceLabel": "用户提供的户型白膜参考图",
+      "usage": "校核整体屋顶剖切形态、三间卧室的位置、两处卫浴、L形后厨、中央客餐厅、右侧入口及前后阳台。左前睡卧区域内的两张床按同一房间的主床和小日榻保留，不把床的数量当作独立房间数量。",
+      "limitations": "单张透视图，不含实测尺寸、材质单、窗户分格规范或被遮挡处的构造信息。配色、饰面、造型细部和无法确认的家具内部结构均为设计补全，不作为施工图依据。"
+    }
+  ],
+  "styleIntent": {
+    "name": "Warm Oak & Sage / 暖橡与鼠尾草",
+    "palette": ["warm ivory", "light oak", "sage green", "dusty blue", "terracotta", "brushed brass"],
+    "texturePlan": "错拼浅橡木地板、细纹灰泥、柔和瓷器、织物床品与编织地毯、带脉纹的浅石台面，以及原创打包的装饰画。所有材质均本地生成，无在线下载依赖。"
+  }
+}

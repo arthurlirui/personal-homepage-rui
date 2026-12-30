@@ -1,0 +1,10 @@
+export const C = {
+  ivory: 0xf1eadb, marble: 0xf3efe5, limestone: 0xcbbb9b, stone: 0xb4a388,
+  sandstone: 0xcaa974, sandstoneDark: 0xa8895f, plaster: 0xdacfb5, concrete: 0xaab0ae,
+  brick: 0xa9573e, brickDark: 0x754335, slate: 0x486277, tile: 0x265a85,
+  gold: 0xd7ad4b, goldLight: 0xf4d484, red: 0xa83a2b, vermilion: 0xb03f26,
+  metal: 0xaebdc2, silver: 0xd5e0df, steel: 0x728690, iron: 0x665844,
+  glass: 0x3d7c93, glassLight: 0x80aaaf, darkGlass: 0x244553, window: 0x31454b,
+  grass: 0x708854, green: 0x59734e, earth: 0x877459, rock: 0x879382, wood: 0x735337,
+  whiteShell: 0xf7f3df, pool: 0x3d99ad, black: 0x252e32, terracotta: 0xa95d3e,
+};

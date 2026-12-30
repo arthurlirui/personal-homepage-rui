@@ -1,4 +1,49 @@
-import type { Showcase } from './types'
+import type { Showcase, ShowcaseMatrixRow } from './types'
+
+// ICME 3D 重建矩阵：论文项目页与 World Simulation 人体结构板块共用。
+export const polyhedron3dMatrix: {
+  rows: ShowcaseMatrixRow[]
+  caption: string
+  captionZh: string
+} = {
+  rows: [
+    {
+      label: 'Human organs',
+      labelZh: '人体器官',
+      videos: [
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-pancreas.mp4', caption: 'Pancreas', captionZh: 'Pancreas', alt: 'Pancreas reconstructed volume', altZh: 'Pancreas 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-jaw.mp4', caption: 'Jaw', captionZh: 'Jaw', alt: 'Jaw reconstructed volume', altZh: 'Jaw 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-head.mp4', caption: 'Head', captionZh: 'Head', alt: 'Head reconstructed volume', altZh: 'Head 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-chest.mp4', caption: 'Chest', captionZh: 'Chest', alt: 'Chest reconstructed volume', altZh: 'Chest 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-foot.mp4', caption: 'Foot', captionZh: 'Foot', alt: 'Foot reconstructed volume', altZh: 'Foot 重建体' },
+      ],
+    },
+    {
+      label: 'Plants & animals',
+      labelZh: '动植物',
+      videos: [
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-beetle.mp4', caption: 'Beetle', captionZh: 'Beetle', alt: 'Beetle reconstructed volume', altZh: 'Beetle 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-bonsai.mp4', caption: 'Bonsai', captionZh: 'Bonsai', alt: 'Bonsai reconstructed volume', altZh: 'Bonsai 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-broccoli.mp4', caption: 'Broccoli', captionZh: 'Broccoli', alt: 'Broccoli reconstructed volume', altZh: 'Broccoli 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-kingsnake.mp4', caption: 'Kingsnake', captionZh: 'Kingsnake', alt: 'Kingsnake reconstructed volume', altZh: 'Kingsnake 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-pepper.mp4', caption: 'Pepper', captionZh: 'Pepper', alt: 'Pepper reconstructed volume', altZh: 'Pepper 重建体' },
+      ],
+    },
+    {
+      label: 'Artificial objects',
+      labelZh: '人造物',
+      videos: [
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-backpack.mp4', caption: 'Backpack', captionZh: 'Backpack', alt: 'Backpack reconstructed volume', altZh: 'Backpack 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-engine.mp4', caption: 'Engine', captionZh: 'Engine', alt: 'Engine reconstructed volume', altZh: 'Engine 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-mount.mp4', caption: 'Mount', captionZh: 'Mount', alt: 'Mount reconstructed volume', altZh: 'Mount 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-present.mp4', caption: 'Present', captionZh: 'Present', alt: 'Present reconstructed volume', altZh: 'Present 重建体' },
+        { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-teapot.mp4', caption: 'Teapot', captionZh: 'Teapot', alt: 'Teapot reconstructed volume', altZh: 'Teapot 重建体' },
+      ],
+    },
+  ],
+  caption: '3D renderings of convex-polyhedra reconstructions across human organs, plants & animals, and artificial objects.',
+  captionZh: '凸多面体重建的三维渲染：人体器官、动植物与人造物三类数据集。',
+}
 
 // 【论文主页】Geometry-Adaptive 3D Convex Polyhedron（ICME 2026）— 稀疏视角 CT 重建。
 // 两个 3×5 实验结果视频矩阵压缩自 ICME demo PPTX（CRF 25 + faststart）：
@@ -113,44 +158,7 @@ const showcase: Showcase = {
         },
         {
           type: 'videoMatrix',
-          rows: [
-            {
-              label: 'Human organs',
-              labelZh: '人体器官',
-              videos: [
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-pancreas.mp4', caption: 'Pancreas', captionZh: 'Pancreas', alt: 'Pancreas reconstructed volume', altZh: 'Pancreas 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-jaw.mp4', caption: 'Jaw', captionZh: 'Jaw', alt: 'Jaw reconstructed volume', altZh: 'Jaw 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-head.mp4', caption: 'Head', captionZh: 'Head', alt: 'Head reconstructed volume', altZh: 'Head 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-chest.mp4', caption: 'Chest', captionZh: 'Chest', alt: 'Chest reconstructed volume', altZh: 'Chest 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-foot.mp4', caption: 'Foot', captionZh: 'Foot', alt: 'Foot reconstructed volume', altZh: 'Foot 重建体' },
-              ],
-            },
-            {
-              label: 'Plants & animals',
-              labelZh: '动植物',
-              videos: [
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-beetle.mp4', caption: 'Beetle', captionZh: 'Beetle', alt: 'Beetle reconstructed volume', altZh: 'Beetle 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-bonsai.mp4', caption: 'Bonsai', captionZh: 'Bonsai', alt: 'Bonsai reconstructed volume', altZh: 'Bonsai 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-broccoli.mp4', caption: 'Broccoli', captionZh: 'Broccoli', alt: 'Broccoli reconstructed volume', altZh: 'Broccoli 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-kingsnake.mp4', caption: 'Kingsnake', captionZh: 'Kingsnake', alt: 'Kingsnake reconstructed volume', altZh: 'Kingsnake 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-pepper.mp4', caption: 'Pepper', captionZh: 'Pepper', alt: 'Pepper reconstructed volume', altZh: 'Pepper 重建体' },
-              ],
-            },
-            {
-              label: 'Artificial objects',
-              labelZh: '人造物',
-              videos: [
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-backpack.mp4', caption: 'Backpack', captionZh: 'Backpack', alt: 'Backpack reconstructed volume', altZh: 'Backpack 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-engine.mp4', caption: 'Engine', captionZh: 'Engine', alt: 'Engine reconstructed volume', altZh: 'Engine 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-mount.mp4', caption: 'Mount', captionZh: 'Mount', alt: 'Mount reconstructed volume', altZh: 'Mount 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-present.mp4', caption: 'Present', captionZh: 'Present', alt: 'Present reconstructed volume', altZh: 'Present 重建体' },
-                { type: 'video', src: '/uploads/showcase/polyhedron/ph-3d-teapot.mp4', caption: 'Teapot', captionZh: 'Teapot', alt: 'Teapot reconstructed volume', altZh: 'Teapot 重建体' },
-              ],
-            },
-          ],
-          caption:
-            '3D renderings of convex-polyhedra reconstructions across human organs, plants & animals, and artificial objects.',
-          captionZh: '凸多面体重建的三维渲染：人体器官、动植物与人造物三类数据集。',
+          ...polyhedron3dMatrix,
         },
       ],
     },

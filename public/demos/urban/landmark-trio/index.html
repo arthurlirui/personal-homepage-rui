@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dce5e9">
+  <title>地标四重奏 · 迪拜 × 深圳</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 28 13 9 16 4 19 9 23 28Z' fill='%23536773'/><path d='M16 4v24' stroke='%23dce4e7' stroke-width='1.6'/></svg>">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","threejs-tree-gen":"./vendor/threejs-tree-gen/index.js"}}</script>
+</head>
+<body>
+  <main id="viewport" aria-label="哈利法塔、Opus、迪拜相框与平安金融中心三维地标联展">
+    <div id="loading" class="loading-panel"><div class="loading-trio" aria-hidden="true"><i></i><i></i><i></i></div><p>正在装载四座地标</p><span>EDITABLE ARCHITECTURE · 2 × GLB + 2 × PROCEDURAL</span><progress id="loadProgress" max="1" value="0"></progress><small id="loadDetail">读取本地 GLB、程序化模块与运行库…</small></div>
+    <div id="unsupported" hidden><h2>三维模型未能加载</h2><p id="renderError"></p><button id="reloadButton">重新载入</button></div>
+    <header class="scene-header">
+      <div class="eyebrow"><span class="live-dot"></span> DUBAI × SHENZHEN</div>
+      <h1>地标四重奏<span>LANDMARK QUARTET — FOUR LANDMARKS, ONE PLAZA</span></h1>
+      <div class="height-tag"><strong>828</strong><span>米<br><small>同框最高 · 哈利法塔</small></span></div>
+    </header>
+    <div class="canvas-toolbar" aria-label="三维展示工具">
+      <button id="rotateButton" aria-pressed="false">↻ 自动环绕 <kbd>R</kbd></button>
+      <button id="scaleButton" aria-pressed="true">真实比例 <kbd>S</kbd></button>
+      <button id="showButton" aria-pressed="false">✦ 灯光秀 <kbd>L</kbd></button>
+      <button id="walkerButton" aria-pressed="true">行人 <kbd>P</kbd></button>
+      <button id="resetButton">四座全景 <kbd>0</kbd></button>
+      <button id="snapshotButton">保存画面 ↓</button>
+    </div>
+    <aside id="geometryStats" class="geometry-stats">正在读取实体统计…</aside>
+    <div id="showStatus" class="show-status" hidden><span id="showActText"></span><i><b id="showProgress"></b></i></div>
+    <div class="scene-footnote"><span class="axis-mark">☰</span><p id="sceneDescription">四座地标按真实米制同框陈列。<br>可切换等高陈列模式逐栋细读。</p></div>
+    <div id="labelLayer" class="label-layer" aria-hidden="true"></div>
+  </main>
+
+  <aside class="inspector">
+    <div class="inspector-brand"><span>LT</span><div>城市地标档案<small>ARCHITECTURAL STUDY / 04</small></div><b>迪拜 × 深圳</b></div>
+    <section class="structure-heading"><span class="section-kicker">FOUR LANDMARKS, FOUR STRUCTURES</span><h2>一场同框的地标对话</h2><p>两座原生 GLB + 两座本地程序化模型<br>真实比例对比 · 等高陈列 · 逐栋聚焦</p></section>
+    <div class="mode-control" aria-label="比例模式"><button id="realScaleButton" aria-pressed="true">真实比例</button><button id="galleryScaleButton" aria-pressed="false">等高陈列</button></div>
+    <div class="lighting-control" aria-label="光照模式"><button id="dayButton" aria-pressed="true">日间光影</button><button id="nightButton" aria-pressed="false">夜景照明 ✦</button></div>
+    <nav id="buildingCards" class="building-cards" aria-label="地标选择"></nav>
+    <dl class="fact-grid">
+      <div><dt>哈利法塔 · 迪拜</dt><dd>828 m · 程序化</dd></div>
+      <div><dt>Opus · 迪拜</dt><dd>≈90 m · ZHA · 2020</dd></div>
+      <div><dt>迪拜相框 · 迪拜</dt><dd>150 m · 2018</dd></div>
+      <div><dt>平安金融中心 · 深圳</dt><dd>599.1 m · KPF · 2017</dd></div>
+      <div><dt>陈列基准</dt><dd id="scaleFact">真实米制</dd></div>
+    </dl>
+    <section class="download-section"><span class="section-kicker">EDITABLE SOURCE</span><div>
+      <a href="./models/opus.glb" download>Opus GLB</a>
+      <a href="./models/pingan.glb" download>平安 GLB</a>
+    </div><p>GLB 为米制 1:1 · 哈利法塔与迪拜相框为本地程序化构建（见 js/procedural）</p></section>
+    <footer class="inspector-footer">按公开资料校核的展示模型，不是 BIM 或施工图。<span>Three.js r186 / WebGL</span></footer>
+  </aside>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

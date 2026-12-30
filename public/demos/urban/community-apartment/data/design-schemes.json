@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "model": "./models/community-apartment.glb",
+  "defaultScheme": "sage-oak",
+  "structure": {
+    "rooms": "Three bedrooms / 两间次卧及主卧",
+    "wetRooms": 2,
+    "diningSeats": 6,
+    "reference": "references/01-white-model.png",
+    "measuredDrawing": false
+  },
+  "schemes": [
+    {
+      "id": "sage-oak",
+      "en": { "name": "Sage Oak", "tagline": "Oak · Sage · Natural linen", "description": "A quiet, nature-inspired palette with light oak, sage cabinetry and soft linen in muted greens." },
+      "zh": { "name": "暖橡鼠尾草", "tagline": "浅橡木 · 鼠尾草绿 · 自然亚麻", "description": "以浅橡木、鼠尾草绿柜体与自然色织物构成温暖、安静的现代自然空间。" },
+      "swatches": ["#BE9E76", "#607967", "#CBBB9F", "#AD6446"],
+      "accent": "#607967",
+      "surface": "#eee9e0",
+      "lighting": { "hemisphereIntensity": 1.0, "sunIntensity": 3.0, "environmentIntensity": 0.65, "exposure": 1.10 },
+      "materials": {
+        "Ivory plaster": "#E8E1D6", "Warm ceiling edge": "#F4EEE3",
+        "Sage joinery": "#607967", "Deep sage joinery": "#3F5D50", "Dusty blue joinery": "#6E8F9C", "Pale sage joinery": "#93A78F",
+        "Light oak": "#BE9E76", "Oak alternative": "#B08B61", "Oak highlight": "#C8AD82", "Walnut": "#795238",
+        "Ivory stone": "#DDD4C5", "Travertine": "#ABA89D",
+        "Oatmeal linen": "#CBBB9F", "Milk linen": "#E8DED0", "Sage velvet": "#58734F", "Clay linen": "#AD6446", "Blue linen": "#6F8E94", "Flax": "#B7A482", "Charcoal textile": "#39433E",
+        "Ceramic sage": "#4C7461", "Ceramic sand": "#BAA38B", "Brushed brass": "#BFA068", "Dark bronze": "#4C504A"
+      }
+    },
+    {
+      "id": "cotton-minimal",
+      "en": { "name": "Cotton Minimal", "tagline": "Chalk · Bleached oak · Oat milk", "description": "An airy, restrained home with chalky walls, bleached timber, cream textiles and champagne accents." },
+      "zh": { "name": "奶油极简", "tagline": "奶油白 · 漂白橡木 · 燕麦色", "description": "奶油墙面、浅白木色与燕麦色织物形成的轻盈极简住宅，保留温暖的香槟色细节。" },
+      "swatches": ["#D4B99B", "#B5B8AD", "#E4D8C5", "#C4AA89"],
+      "accent": "#A38D70",
+      "surface": "#f3efe7",
+      "lighting": { "hemisphereIntensity": 1.12, "sunIntensity": 3.1, "environmentIntensity": 0.70, "exposure": 1.08 },
+      "materials": {
+        "Ivory plaster": "#ECE6DA", "Warm ceiling edge": "#F5F0E7",
+        "Sage joinery": "#B5B8AD", "Deep sage joinery": "#8B9182", "Dusty blue joinery": "#B8C1BD", "Pale sage joinery": "#D0D3C3",
+        "Light oak": "#D4B99B", "Oak alternative": "#CDB59D", "Oak highlight": "#E1CCB2", "Walnut": "#9E8060",
+        "Ivory stone": "#E6DED1", "Travertine": "#C9C2B5",
+        "Oatmeal linen": "#DCD0BC", "Milk linen": "#F1E7D9", "Sage velvet": "#B1B7A5", "Clay linen": "#C4AA89", "Blue linen": "#C0C8BD", "Flax": "#D3C4B1", "Charcoal textile": "#767C70",
+        "Ceramic sage": "#A3B3A5", "Ceramic sand": "#CAB8A0", "Brushed brass": "#CBB487", "Dark bronze": "#777765"
+      }
+    },
+    {
+      "id": "walnut-evening",
+      "en": { "name": "Walnut Evening", "tagline": "Walnut · Deep teal · Smoked linen", "description": "A moodier city retreat with rich walnut, teal joinery, smoke-grey linen and a warm pool of light." },
+      "zh": { "name": "胡桃暮色", "tagline": "深胡桃 · 墨蓝绿 · 烟灰亚麻", "description": "以深胡桃木和墨绿柜体为背景，搭配烟灰织物，在暖灯光下呈现安静的城市暮色。" },
+      "swatches": ["#927052", "#465E59", "#B9B2A6", "#C47758"],
+      "accent": "#607871",
+      "surface": "#e1e3df",
+      "lighting": { "hemisphereIntensity": 0.9, "sunIntensity": 2.6, "environmentIntensity": 0.52, "exposure": 0.94 },
+      "materials": {
+        "Ivory plaster": "#D8D4CA", "Warm ceiling edge": "#EEE7DB",
+        "Sage joinery": "#465E59", "Deep sage joinery": "#2D4641", "Dusty blue joinery": "#687A89", "Pale sage joinery": "#80A098",
+        "Light oak": "#927052", "Oak alternative": "#7F6248", "Oak highlight": "#AD8460", "Walnut": "#654330",
+        "Ivory stone": "#D0C4B3", "Travertine": "#9D9C96",
+        "Oatmeal linen": "#B9B2A6", "Milk linen": "#DDD3C6", "Sage velvet": "#557669", "Clay linen": "#C47758", "Blue linen": "#808D99", "Flax": "#B8A485", "Charcoal textile": "#414B4C",
+        "Ceramic sage": "#4F6C62", "Ceramic sand": "#A3917B", "Brushed brass": "#BEA16C", "Dark bronze": "#333E3C"
+      }
+    },
+    {
+      "id": "terracotta-sunset",
+      "en": { "name": "Terracotta Sunset", "tagline": "Clay · Olive · Honey oak", "description": "A welcoming Mediterranean palette with warm clay upholstery, olive joinery and honeyed wood." },
+      "zh": { "name": "日落陶土", "tagline": "陶土橙 · 橄榄绿 · 蜂蜜橡木", "description": "陶土色织物、橄榄绿柜体和蜂蜜橡木相互呼应，营造温暖、亲切的家居氛围。" },
+      "swatches": ["#CBA36C", "#8E9778", "#E9D6BF", "#C2734B"],
+      "accent": "#AF6647",
+      "surface": "#eee0d2",
+      "lighting": { "hemisphereIntensity": 1.04, "sunIntensity": 3.2, "environmentIntensity": 0.68, "exposure": 1.09 },
+      "materials": {
+        "Ivory plaster": "#F0E2C9", "Warm ceiling edge": "#F5EADA",
+        "Sage joinery": "#8E9778", "Deep sage joinery": "#657657", "Dusty blue joinery": "#BF9C83", "Pale sage joinery": "#B4BC98",
+        "Light oak": "#CBA36C", "Oak alternative": "#BF8E52", "Oak highlight": "#DFB881", "Walnut": "#90603B",
+        "Ivory stone": "#E5CFAD", "Travertine": "#BFA98D",
+        "Oatmeal linen": "#E9D6BF", "Milk linen": "#F2E5D1", "Sage velvet": "#8E9969", "Clay linen": "#C2734B", "Blue linen": "#94A6A0", "Flax": "#DEB18B", "Charcoal textile": "#5E624C",
+        "Ceramic sage": "#849766", "Ceramic sand": "#BD9C79", "Brushed brass": "#C3935C", "Dark bronze": "#776045"
+      }
+    }
+  ],
+  "lockedMaterials": [
+    "Clear glass", "Frosted glass", "Porcelain", "Appliance white", "Mirror",
+    "Matte black", "TV glass", "Brushed chrome", "Warm opal light",
+    "Leaf dark", "Leaf light", "Soil", "Terracotta", "Woven rug artwork",
+    "Original botanical relief", "Original horizon print", "Studio warm neutral"
+  ]
+}

@@ -1,0 +1,36 @@
+KayKit character model attribution
+
+The GLBs in ./models are byte-identical copies of the following official CC0
+character packs. They are not Humanoit exports and do not contain the restricted
+MetaHuman-derived source projects.
+
+Adventurers Character Pack (1.0)
+Created/distributed by Kay Lousberg (www.kaylousberg.com)
+Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+Models: Barbarian, Knight, Mage, Rogue, Rogue_Hooded
+License file: LICENSE.txt in the source repository and the pack's character directory.
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+
+	Support me by using a brand resource provided in this pack or by crediting Kay Lousberg, www.kaylousberg.com (this is not mandatory)
+
+Skeletons Character Pack (1.0)
+Created/distributed by Kay Lousberg (www.kaylousberg.com)
+Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0
+Models: Skeleton_Mage, Skeleton_Minion, Skeleton_Rogue, Skeleton_Warrior
+License file: LICENSE.txt in the source repository and the pack's character directory.
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+
+	Support me by crediting Kay Lousberg, www.kaylousberg.com (this is not mandatory)
+
+Binary checks confirmed one embedded texture, one skin, and an Idle animation
+clip in every included file. Adventurer files contain 76 animation clips;
+skeleton files contain 95 animation clips. Rogue_Hooded is the official hooded
+Rogue variant rather than a ninth unrelated base character design.

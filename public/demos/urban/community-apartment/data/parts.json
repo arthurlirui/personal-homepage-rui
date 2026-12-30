@@ -1,0 +1,206 @@
+{
+  "schema": "community-apartment-parts-v1",
+  "title": "暖橡自然风三居室 · 按比例展示模型",
+  "units": "metres",
+  "coordinateSystem": "Blender Z-up; X east, Y north, front balcony faces -Y",
+  "reference": {
+    "original": "image/community/01.png",
+    "copy": "game/community-apartment/references/01-white-model.png",
+    "basis": "One user-supplied roofless perspective image. No survey or measured plan was supplied. Dimensions are proportional design assumptions, not construction measurements.",
+    "interpretation": "Three bedrooms, two wet rooms, open living/dining/kitchen, right-side entrance, front balcony and a small rear utility balcony. Cabinet internals and obscured details are designed completions."
+  },
+  "modelLimits": {
+    "main": {"width": 12.20, "depth": 8.30, "wallHeight": 1.65},
+    "frontBalconyDepth": 2.10,
+    "rearBalconyDepth": 1.25,
+    "interiorFinishZ": 0.035,
+    "externalFinishZ": 0.020,
+    "roof": "Omitted deliberately as a dollhouse cutaway"
+  },
+  "allowedBBoxOverlaps": [
+    ["GuestRoom", "Ensuite", "The ensuite is intentionally inset into the north-west corner of the L-shaped guest-room zone."],
+    ["LivingRoom", "DiningRoom", "Open-plan functional zones share circulation; their furniture solids have separate placements."],
+    ["Kitchen", "DiningRoom", "Dining is immediately in front of the kitchen and has no separating wall."],
+    ["Foundation", "RoomZones", "Room zones occupy the foundation as designed support."],
+    ["Architecture", "Furniture", "Furniture may touch or sit within architectural wall/floor finish allowances."],
+    ["FrontBalcony", "ExteriorDoor", "Balcony doors cross the front facade boundary by design."]
+  ],
+  "parts": [
+    {
+      "id": "foundation-main",
+      "namespace": "Foundation",
+      "bbox": {"min": [-6.10, -3.50, -0.14], "max": [6.10, 4.80, 0.00]},
+      "material": "warmStone",
+      "boundary": "The apartment interior is bounded at X +/-5.92 and Y -3.33..4.62. Shares front/rear balcony bounds without duplicating slab volume.",
+      "reference": "01-white-model.png#continuous-main-footprint",
+      "owner": "lead-script"
+    },
+    {
+      "id": "front-balcony",
+      "namespace": "FrontBalcony",
+      "bbox": {"min": [-6.10, -5.60, -0.14], "max": [6.10, -3.50, 0.02]},
+      "material": "balconyTravertine",
+      "boundary": "North edge shares Y=-3.50 with the main slab. South edge is Y=-5.60. Open sides have only low parapet/railing components.",
+      "reference": "01-white-model.png#long-front-balcony",
+      "owner": "lead-script"
+    },
+    {
+      "id": "rear-utility-balcony",
+      "namespace": "RearBalcony",
+      "bbox": {"min": [2.35, 4.80, -0.12], "max": [4.50, 6.05, 0.02]},
+      "material": "balconyTravertine",
+      "boundary": "South edge aligns to the rear facade at Y=4.80; only the kitchen north-side utility zone has this projecting footprint.",
+      "reference": "01-white-model.png#small-rear-utility-bay",
+      "owner": "lead-script"
+    },
+    {
+      "id": "master-bedroom",
+      "namespace": "RoomZones",
+      "bbox": {"min": [-5.92, -3.33, 0.035], "max": [-1.80, -0.10, 1.65]},
+      "material": "oakFloor / sageJoinery / linen",
+      "boundary": "East edge is the living media partition at X=-1.72; north edge is Y=-0.02. Door to living is an open cased gap at the east partition. One shared sleeping room contains the main bed and a smaller daybed, not two separate bedrooms. The northern wardrobe is against the rear wall; beds stay clear of each other.",
+      "reference": "01-white-model.png#front-left-double-bedroom",
+      "owner": "lead-script"
+    },
+    {
+      "id": "guest-bedroom",
+      "namespace": "RoomZones",
+      "bbox": {"min": [-5.92, 0.12, 0.035], "max": [-3.13, 4.62, 1.65]},
+      "material": "oakFloor / dustyBlueJoinery / flax",
+      "boundary": "South-west L-shaped zone around the inset ensuite. East wall is X=-3.045; entry gap is near Y 0.60..1.34.",
+      "reference": "01-white-model.png#upper-left-bedroom",
+      "owner": "lead-script"
+    },
+    {
+      "id": "ensuite-wet-room",
+      "namespace": "Ensuite",
+      "bbox": {"min": [-5.92, 2.52, 0.035], "max": [-4.78, 4.62, 1.65]},
+      "material": "warmPorcelain / sageVanity / clearGlass",
+      "boundary": "Intentionally inset into GuestRoom. South entry wall has a door gap; shower is at the north-west and contains no opaque full-floor slab above the tray.",
+      "reference": "01-white-model.png#upper-left-shower-toilet-vanity",
+      "owner": "lead-script"
+    },
+    {
+      "id": "family-bathroom",
+      "namespace": "WetRoom",
+      "bbox": {"min": [-3.13, 2.15, 0.035], "max": [-1.80, 4.62, 1.65]},
+      "material": "ivoryPorcelain / flutedOakVanity / clearGlass",
+      "boundary": "South door faces the upper gallery; bath sits north, toilet and basin south. Wall at X=-3.045 separates the guest room.",
+      "reference": "01-white-model.png#upper-middle-tub-toilet-vanity",
+      "owner": "lead-script"
+    },
+    {
+      "id": "upper-gallery",
+      "namespace": "RoomZones",
+      "bbox": {"min": [-3.13, 0.12, 0.035], "max": [-1.80, 2.15, 1.40]},
+      "material": "oakFloor / wallArt",
+      "boundary": "Connects guest entry and family-bath entry to the main living area; no furniture may block the 0.86 m clear circulation route.",
+      "reference": "01-white-model.png#left-central-circulation",
+      "owner": "lead-script"
+    },
+    {
+      "id": "living-room",
+      "namespace": "LivingRoom",
+      "bbox": {"min": [-1.62, -3.33, 0.035], "max": [2.90, 1.55, 1.65]},
+      "material": "oakFloor / oatmealLinen / sageVelvet / terracotta",
+      "boundary": "Open to dining at Y>=0.28. Low media divider at X=-1.68 separates the primary suite without a solid ceiling-height wall.",
+      "reference": "01-white-model.png#central-sofa-media-zone",
+      "owner": "lead-script"
+    },
+    {
+      "id": "dining-room",
+      "namespace": "DiningRoom",
+      "bbox": {"min": [-0.35, 0.28, 0.035], "max": [2.90, 2.10, 1.65]},
+      "material": "oakFloor / oakTable / flaxSeats",
+      "boundary": "Open-plan zone directly south of the kitchen. Table and six chairs are centered around X=1.45,Y=1.45; no solid partition against the living area.",
+      "reference": "01-white-model.png#six-seat-dining-table",
+      "owner": "lead-script"
+    },
+    {
+      "id": "kitchen",
+      "namespace": "Kitchen",
+      "bbox": {"min": [-0.35, 2.10, 0.035], "max": [4.50, 4.62, 1.65]},
+      "material": "sageCabinet / ivoryStone / warmOak / brushedBrass",
+      "boundary": "L-shaped counters run along the rear and east edges. South side remains open to dining. East circulation is X>4.68. Rear-utility doorway occupies X 3.15..4.05 at Y=4.80.",
+      "reference": "01-white-model.png#l-shaped-back-kitchen",
+      "owner": "lead-script"
+    },
+    {
+      "id": "right-bedroom",
+      "namespace": "RoomZones",
+      "bbox": {"min": [3.10, -3.33, 0.035], "max": [5.92, 0.25, 1.65]},
+      "material": "oakFloor / clayLinen / walnut",
+      "boundary": "North wall at Y=0.34 has a door gap at X 4.65..5.42 connecting to the foyer. West side stays separated from living by a low cutaway partition.",
+      "reference": "01-white-model.png#front-right-bedroom",
+      "owner": "lead-script"
+    },
+    {
+      "id": "foyer",
+      "namespace": "RoomZones",
+      "bbox": {"min": [3.10, 0.43, 0.035], "max": [5.92, 1.90, 1.65]},
+      "material": "oakFloor / ribbedSage / mirror",
+      "boundary": "The exterior entrance is on the east wall around Y=1.22. North connects to the right-hand corridor; south connects to the right bedroom.",
+      "reference": "01-white-model.png#right-side-entry",
+      "owner": "lead-script"
+    },
+    {
+      "id": "right-corridor",
+      "namespace": "RoomZones",
+      "bbox": {"min": [4.68, 1.90, 0.035], "max": [5.92, 4.62, 1.65]},
+      "material": "oakFloor / slimStorage",
+      "boundary": "Narrow east-side route connecting foyer and rear. West face is a slim storage/partition run, leaving a clear route no less than 0.76 m.",
+      "reference": "01-white-model.png#right-side-corridor",
+      "owner": "lead-script"
+    },
+    {
+      "id": "front-glazing",
+      "namespace": "ExteriorDoor",
+      "bbox": {"min": [-5.92, -3.55, 0.20], "max": [5.92, -3.45, 1.65]},
+      "material": "champagneAluminium / clearGlass",
+      "boundary": "Front facade at Y=-3.50. Repeated glazed panels align with the balcony; frame thickness is distinct from the balcony parapet.",
+      "reference": "01-white-model.png#long-front-window-rhythm",
+      "owner": "lead-script"
+    },
+    {
+      "id": "front-balcony-laundry",
+      "namespace": "FrontBalcony",
+      "bbox": {"min": [4.90, -4.55, 0.02], "max": [5.92, -3.55, 0.96]},
+      "material": "ivoryStone / sageCabinet / chrome",
+      "boundary": "Compact laundry-sink group at the east end of the front balcony; leaves a continuous central walking path.",
+      "reference": "01-white-model.png#front-balcony-right-sink",
+      "owner": "lead-script"
+    },
+    {
+      "id": "rear-balcony-laundry",
+      "namespace": "RearBalcony",
+      "bbox": {"min": [2.55, 5.00, 0.02], "max": [4.30, 5.87, 0.96]},
+      "material": "matteWhiteAppliance / oakShelf / linen",
+      "boundary": "Compact washer and storage counter inside the rear utility bay; inner edge does not cross Y=4.80.",
+      "reference": "01-white-model.png#rear-utility-appliance",
+      "owner": "lead-script"
+    },
+    {
+      "id": "studio-ground",
+      "namespace": "Studio",
+      "bbox": {"min": [-30.00, -30.00, -0.19], "max": [30.00, 30.00, -0.17]},
+      "material": "warmStudioSweep",
+      "boundary": "Presentation-only ground beneath the main foundation; excluded from room/footprint overlap validation.",
+      "reference": "design-completion#studio",
+      "owner": "lead-script"
+    }
+  ],
+  "validation": {
+    "ignoreNamespacesForZoneOverlap": ["Foundation", "FrontBalcony", "RearBalcony", "ExteriorDoor", "Studio", "Ensuite", "WetRoom", "Kitchen", "LivingRoom", "DiningRoom"],
+    "requiredPositiveClearances": {
+      "guestRoute": 0.86,
+      "rightCorridor": 0.76
+    },
+    "geometryChecks": [
+      "structural boxes closed and positive signed volumes",
+      "finite coordinates",
+      "no full opaque slab across shower or room floor above finish level",
+      "all packed texture images and reference retained on independent reopen",
+      "actual rendered PNG files opened and reviewed"
+    ]
+  }
+}

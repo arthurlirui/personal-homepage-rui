@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eee9e0">
+  <meta name="description" content="A furnished three-bedroom apartment with four selectable interior design schemes. Explore the real local GLB model or download the editable Blender source.">
+  <title>Apartment Atelier · 户型装修工作室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <div><div class="eyebrow" data-i18n="studio">HOME ATELIER / 设计工作室</div><h1 id="appTitle" data-i18n="appTitle">Apartment Atelier</h1></div>
+    </div>
+    <div class="header-actions">
+      <span class="local-badge" data-i18n="local">LOCAL MODEL</span>
+      <button id="referenceButton" class="text-button" data-i18n="reference" type="button" disabled>原始户型 ↗</button>
+      <button id="langButton" class="text-button" type="button" aria-label="切换至中文">中文</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="stage" class="stage" aria-label="Interactive apartment preview">
+      <div id="viewport"></div>
+      <div class="stage-caption"><span id="roomCount">3 BEDROOMS · 2 BATHROOMS</span><span id="sceneStatus" data-i18n="preparing">PREPARING</span></div>
+      <div class="stage-topics">
+        <span data-i18n="modelLabel">ONE HOME · FOUR MOODS</span>
+        <span id="schemeCaption">Sage Oak</span>
+      </div>
+      <div id="editorHint" class="editor-hint" hidden>Edit furniture: drag a group along the floor, click a leaf to open / close it, or choose below.</div>
+      <div id="viewPresets" class="view-presets" aria-label="Camera presets"></div>
+      <div id="loading" class="loading-card" role="status">
+        <span class="loading-kicker">APARTMENT / 01</span>
+        <strong data-i18n="loading">正在准备每一间房</strong>
+        <progress id="loadProgress" max="100" value="0" aria-label="Model loading progress"></progress>
+        <span id="loadDetail"></span>
+      </div>
+      <div id="unsupported" hidden class="loading-card error-card">
+        <strong data-i18n="errorTitle">展示未能完成</strong>
+        <p id="renderError"></p>
+        <button id="reloadButton" type="button" data-i18n="reload">重新加载</button>
+      </div>
+    </section>
+
+    <aside class="scheme-panel" aria-label="Interior design schemes">
+      <div class="panel-heading"><span class="eyebrow">01 / THE MOOD BOARD</span><span id="schemeIndex">1 / 4</span></div>
+      <h2 data-i18n="choose">Choose your atmosphere.</h2>
+      <p class="intro" data-i18n="schemeIntro">Four lived-in palettes. The same lovingly detailed apartment.</p>
+      <div id="schemeCards" class="scheme-cards"></div>
+
+      <section class="scheme-description" aria-live="polite">
+        <span class="eyebrow" data-i18n="theBrief">THE DECOR BRIEF</span>
+        <p id="schemeDescription"></p>
+        <p class="fine-print" id="schemeHint" data-i18n="sameHome">Same rooms, oak joinery and furniture. A different way to feel at home.</p>
+      </section>
+
+      <section class="control-section arrange-section" aria-label="Furniture editor">
+        <div class="section-heading"><span data-i18n="furnitureWorkspace">Furniture workspace</span><span class="index">02B</span></div>
+        <div class="editor-mode-switch">
+          <button id="arrangeButton" type="button" aria-pressed="false" disabled>Edit furniture</button>
+          <button id="soundToggle" type="button" aria-pressed="true" disabled>Sound on</button>
+        </div>
+        <div id="arrangeBody" hidden>
+          <p id="selectionInfo" class="editor-help">Choose a group, then drag along the floor. Click a door leaf to open or close it.</p>
+          <label><span data-i18n="chooseFurniture">Furniture</span><select id="objectSelect" aria-label="Choose movable furniture"></select></label>
+          <label><span data-i18n="chooseDoor">Door</span><select id="doorSelect" aria-label="Choose a door"></select></label>
+          <div class="small-actions">
+            <button id="doorToggle" type="button" data-i18n="toggleDoor">Open / close door</button>
+            <button id="resetLayout" type="button" data-i18n="restoreLayout">Restore layout</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading"><span data-i18n="lighting">Atmosphere</span><span class="index">02</span></div>
+        <div class="segmented">
+          <button id="dayButton" type="button" aria-pressed="true" data-i18n="daylight" disabled>柔和日光</button>
+          <button id="nightButton" type="button" aria-pressed="false" data-i18n="night" disabled>暖光夜景</button>
+          <button id="rotateButton" type="button" aria-pressed="false" data-i18n="rotate" disabled>自动环绕</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading"><span data-i18n="takeHome">Take a closer look</span><span class="index">03</span></div>
+        <div class="small-actions">
+          <button id="snapshotButton" type="button" data-i18n="snapshot" disabled>保存此刻 PNG</button>
+          <button id="resetButton" type="button" data-i18n="reset" disabled>复位视角 <kbd>0</kbd></button>
+        </div>
+        <div class="downloads">
+          <a id="blendDownload" href="./blender/output/community_apartment.blend" download="community_apartment.blend"><span>.BLEND</span><span data-i18n="editable">可编辑原生模型</span><span aria-hidden="true">↓</span></a>
+          <a id="glbDownload" href="./models/community-apartment.glb" download="community-apartment.glb"><span>.GLB</span><span data-i18n="webModel">网页同款模型</span><span aria-hidden="true">↓</span></a>
+          <a id="zipDownload" href="./blender/output/community-apartment-demo.zip" download="community-apartment-demo.zip"><span>.ZIP</span><span data-i18n="complete">完整项目与方案</span><span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <div class="policy-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <p data-i18n="scope">按参考白膜图搭建的比例化展示户型，非实测施工图。所有材质与模型均在本地。</p>
+      </div>
+      <p class="keyboard-help" data-i18n="controlsHelp">Drag to orbit · Scroll to zoom · 1–5 views · N day / night · R orbit</p>
+    </aside>
+  </main>
+
+  <dialog id="referenceDialog" aria-labelledby="referenceTitle">
+    <div class="dialog-heading"><span class="eyebrow">SOURCE / 原始参考</span><button id="closeReference" type="button" aria-label="Close reference">×</button></div>
+    <h2 id="referenceTitle" data-i18n="referenceTitle">The original white-model layout.</h2>
+    <img id="referenceImage" src="./references/01-white-model.png" alt="用户提供的原始户型白膜图" width="1000" height="746">
+    <p id="referenceNote" data-i18n="referenceNote">User-supplied reference 01.png. We retain its three bedrooms, two bathrooms and balcony relationships. Dimensions remain design assumptions.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
