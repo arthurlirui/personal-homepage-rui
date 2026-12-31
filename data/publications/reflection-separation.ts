@@ -74,6 +74,7 @@ const pub: Publication = {
     },
   ],
   pdf: '/uploads/papers/reflection-separation.pdf',
+  dataset: 'https://pan.baidu.com/s/14GfSJwaGCW6IbIyH9Wq8Iw?pwd=j54z',
   blogId: 'reflection-separation-polarization', // 博文：/blog/reflection-separation-polarization
   teaser: '/uploads/teasers/reflection-sep.png',
   bibtex: `@inproceedings{Li2020ReflectionSeparation,

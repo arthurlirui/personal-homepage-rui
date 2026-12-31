@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useLang, pick } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { Badge, LevelBadge, LinkButton, VenueMonogram, PdfBadge } from '@/components/ui'
-import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, ExternalLink, PenLine } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Code2, BookOpen, Copy, Database, ExternalLink, PenLine } from 'lucide-react'
 import type { Publication } from '@/data/publications'
 import { pubLevels } from '@/data/publications'
 import { researchTopics } from '@/data/research'
@@ -307,6 +307,16 @@ export default function PublicationDetailClient({
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
             >
               <Code2 size={15} /> {t.publicationDetail.code}
+            </a>
+          )}
+          {pub.dataset && (
+            <a
+              href={pub.dataset}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+            >
+              <Database size={15} /> {t.publicationDetail.dataset}
             </a>
           )}
           {pub.doi && (

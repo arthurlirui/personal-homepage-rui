@@ -63,6 +63,7 @@ export interface UIStrings {
     relatedProjects: string
     otherTopics: string
     code: string
+    dataset: string
     contentTitle: string
     contentSubtitle: string
     problemLabel: string
@@ -110,6 +111,7 @@ export interface UIStrings {
     papers: (n: number) => string
     viewScholar: string
     code: string
+    dataset: string
   }
   projectsPage: {
     title: string
@@ -138,6 +140,7 @@ export interface UIStrings {
     viewProject: string
     noAbstract: string
     code: string
+    dataset: string
     bibtex: string
     viewShowcase: string
     viewBlog: string
@@ -292,6 +295,7 @@ const en: UIStrings = {
     relatedProjects: 'Related Projects',
     otherTopics: 'Explore other topics',
     code: 'Code',
+    dataset: 'Dataset',
     contentTitle: 'Research Content',
     contentSubtitle: 'A thematic walk-through of each paper: the problem it tackles, the method it proposes, and what it achieves',
     problemLabel: 'Problem',
@@ -341,6 +345,7 @@ const en: UIStrings = {
     papers: (n) => `${n} papers`,
     viewScholar: 'View full citations on Google Scholar',
     code: 'Code',
+    dataset: 'Dataset',
   },
   projectsPage: {
     title: 'Projects',
@@ -369,6 +374,7 @@ const en: UIStrings = {
     viewProject: 'View related project',
     noAbstract: 'No abstract available.',
     code: 'Code',
+    dataset: 'Dataset',
     bibtex: 'BibTeX',
     viewShowcase: 'View project page',
     viewBlog: 'Read the blog post',
@@ -538,6 +544,7 @@ const zh: UIStrings = {
     relatedProjects: '相关项目',
     otherTopics: '浏览其他专题',
     code: '代码',
+    dataset: '数据集',
     contentTitle: '主题研究内容',
     contentSubtitle: '逐篇解读每篇论文：面对的问题、提出的方法与取得的成果',
     problemLabel: '问题',
@@ -586,6 +593,7 @@ const zh: UIStrings = {
     papers: (n) => `${n} 篇`,
     viewScholar: '在 Google Scholar 查看完整引用',
     code: '代码',
+    dataset: '数据集',
   },
   projectsPage: {
     title: '项目',
@@ -614,6 +622,7 @@ const zh: UIStrings = {
     viewProject: '查看相关项目',
     noAbstract: '暂无摘要',
     code: '代码',
+    dataset: '数据集',
     bibtex: 'BibTeX',
     viewShowcase: '查看项目页',
     viewBlog: '阅读博文',

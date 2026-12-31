@@ -24,6 +24,7 @@ export interface Publication {
   doi?: string
   pdf?: string
   code?: string
+  dataset?: string // 数据集下载链接（外链，如网盘）
   teaser?: string // teaser image or GIF path, e.g. '/uploads/teasers/neat.gif'
   projectSlug?: string
   image?: string

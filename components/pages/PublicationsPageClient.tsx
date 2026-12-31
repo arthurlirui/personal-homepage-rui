@@ -5,7 +5,7 @@ import { useLang } from '@/components/context/LanguageContext'
 import { ui } from '@/data/i18n'
 import { SectionTitle, Badge, LevelBadge, VenueMonogram, PdfBadge } from '@/components/ui'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { ExternalLink, Code2, Globe } from 'lucide-react'
+import { ExternalLink, Code2, Database, Globe } from 'lucide-react'
 import Link from 'next/link'
 
 export default function PublicationsPageClient() {
@@ -120,6 +120,11 @@ export default function PublicationsPageClient() {
                                 {p.code && (
                                   <a href={p.code} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-light">
                                     <Code2 size={11} /> {t.publicationsPage.code}
+                                  </a>
+                                )}
+                                {p.dataset && (
+                                  <a href={p.dataset} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-light">
+                                    <Database size={11} /> {t.publicationsPage.dataset}
                                   </a>
                                 )}
                               </div>

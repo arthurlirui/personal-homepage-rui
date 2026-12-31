@@ -14,7 +14,7 @@ import { researchTopics } from '@/data/research'
 import ProjectShowcaseGrid from '@/components/research/ProjectShowcaseGrid'
 import WorldSimulationVisionContent from '@/components/research/WorldSimulationVisionContent'
 import { worldSimulationVision } from '@/data/worldSimulationVision'
-import { ArrowRight, Code2, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw } from 'lucide-react'
+import { ArrowRight, Code2, Database, ExternalLink, Box, Camera, Waves, Scan, Bot, Globe, RotateCw } from 'lucide-react'
 
 const iconMap = { box: Box, camera: Camera, waves: Waves, scan: Scan, bot: Bot, sparkles: Box, globe: Globe }
 
@@ -220,6 +220,16 @@ export default function ResearchTopicClient({ topic }: { topic: ResearchTopic })
                             className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
                           >
                             <Code2 size={13} /> {t.researchTopic.code}
+                          </a>
+                        )}
+                        {pub.dataset && (
+                          <a
+                            href={pub.dataset}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent transition-colors"
+                          >
+                            <Database size={13} /> {t.researchTopic.dataset}
                           </a>
                         )}
                         {pub.doi && (

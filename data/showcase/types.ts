@@ -81,7 +81,7 @@ export interface ShowcaseSection {
 export interface ShowcaseLink {
   label: string
   href: string
-  icon?: 'github' | 'demo' | 'pdf' | 'paper' | 'external'
+  icon?: 'github' | 'demo' | 'pdf' | 'paper' | 'dataset' | 'external'
 }
 
 export interface Showcase {

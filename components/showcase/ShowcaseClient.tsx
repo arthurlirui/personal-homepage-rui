@@ -11,7 +11,7 @@ import OriginBackLink from '@/components/layout/OriginBackLink'
 import { Badge } from '@/components/ui'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
 import { ShowcaseImage, ShowcaseVideo, ShowcaseVideoMatrix } from '@/components/showcase/ShowcaseMedia'
-import { Cog, Code2, BookOpen, Globe, FileText, ExternalLink } from 'lucide-react'
+import { Cog, Code2, BookOpen, Globe, FileText, Database, ExternalLink } from 'lucide-react'
 
 //
 // 项目演示页模版 — 三类工作（工程 / 开源 / 论文）共用同一版式，
@@ -35,6 +35,8 @@ function LinkIcon({ kind, size = 14 }: { kind: NonNullable<ShowcaseLink['icon']>
       return <FileText size={size} />
     case 'paper':
       return <BookOpen size={size} />
+    case 'dataset':
+      return <Database size={size} />
     default:
       return <ExternalLink size={size} />
   }

@@ -224,6 +224,7 @@ function buildPaperShowcase(pubId: string): Showcase {
   ]
   if (pub.pdf) links.push({ label: 'Paper PDF', href: pub.pdf, icon: 'pdf' })
   if (pub.code) links.push({ label: 'Code', href: pub.code, icon: 'github' })
+  if (pub.dataset) links.push({ label: 'Dataset', href: pub.dataset, icon: 'dataset' })
   if (pub.doi) links.push({ label: 'DOI', href: pub.doi, icon: 'external' })
   if (blog) links.push({ label: 'Blog Post', href: `/blog/${blog.id}`, icon: 'external' })
 
