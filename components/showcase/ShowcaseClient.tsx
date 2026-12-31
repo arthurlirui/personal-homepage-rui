@@ -52,6 +52,27 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
     .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
   const visibleLinks = (showcase.links ?? []).filter((l) => !isHiddenShowcaseHref(l.href))
 
+  // 外链/站内链接按钮（Hero 链接与章节内 links 块共用）
+  const renderLink = (l: ShowcaseLink) => {
+    const external = l.href.startsWith('http')
+    const content = (
+      <>
+        <LinkIcon kind={l.icon ?? 'external'} />
+        {l.label}
+      </>
+    )
+    const cls = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors ${theme.softBorder} ${theme.softBg} ${theme.text} ${theme.hover}`
+    return external ? (
+      <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {content}
+      </a>
+    ) : (
+      <Link key={l.label} href={l.href} className={cls}>
+        {content}
+      </Link>
+    )
+  }
+
   // 按类型渲染章节内容块
   const renderBlock = (block: ShowcaseBlock, key: number) => {
     switch (block.type) {
@@ -60,6 +81,25 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
           <p key={key} className="text-slate-700 leading-relaxed">
             {pick(block.text, block.textZh, lang)}
           </p>
+        )
+      case 'subheading':
+        return (
+          <div key={key} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 pt-3">
+            <h3 className="font-serif text-lg font-semibold text-slate-900">
+              {pick(block.text, block.textZh, lang)}
+            </h3>
+            {(block.meta || block.metaZh) && (
+              <span className="text-xs text-slate-500">
+                {pick(block.meta ?? '', block.metaZh ?? block.meta ?? '', lang)}
+              </span>
+            )}
+          </div>
+        )
+      case 'links':
+        return (
+          <div key={key} className="flex flex-wrap gap-3">
+            {block.items.filter((l) => !isHiddenShowcaseHref(l.href)).map(renderLink)}
+          </div>
         )
       case 'bullets': {
         const items = pick(block.items, block.itemsZh, lang)
@@ -200,27 +240,7 @@ export default function ShowcaseClient({ showcase }: { showcase: Showcase }) {
           )}
 
           {visibleLinks.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-3">
-              {visibleLinks.map((l) => {
-                const external = l.href.startsWith('http')
-                const content = (
-                  <>
-                    <LinkIcon kind={l.icon ?? 'external'} />
-                    {l.label}
-                  </>
-                )
-                const cls = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors ${theme.softBorder} ${theme.softBg} ${theme.text} ${theme.hover}`
-                return external ? (
-                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
-                    {content}
-                  </a>
-                ) : (
-                  <Link key={l.label} href={l.href} className={cls}>
-                    {content}
-                  </Link>
-                )
-              })}
-            </div>
+            <div className="mt-5 flex flex-wrap gap-3">{visibleLinks.map(renderLink)}</div>
           )}
         </div>
       </section>

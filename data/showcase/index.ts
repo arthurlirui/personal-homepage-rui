@@ -25,9 +25,8 @@ import cameraArrayDesign from './camera-array-design'
 import highSpeedVision from './high-speed-vision'
 import rtgaussianPc from './rtgaussian-pc'
 import submodularViewPlanning from './submodular-view-planning'
-import aiForEducation from './ai-for-education'
+import independentProjects from './independent-projects'
 import uavTrackingSystem from './uav-tracking-system'
-import paperStudio from './paper-studio'
 import neatPaper from './neat-paper'
 import ctTomography from './ct-tomography'
 import matGaussian from './mat-gaussian'
@@ -36,7 +35,6 @@ import pointLadderTuning from './point-ladder-tuning'
 import uavTracking from './uav-tracking'
 import dynamicGs from './dynamic-gs'
 import { derivedPaperShowcases } from './derived-papers'
-import { derivedStartupShowcases } from './derived-startups'
 import { derivedResearchProjectShowcases } from './derived-projects'
 
 import type { Showcase } from './types'
@@ -49,9 +47,8 @@ const showcaseEntries: Showcase[] = [
   highSpeedVision,
   rtgaussianPc,
   submodularViewPlanning,
-  aiForEducation,
+  independentProjects,
   uavTrackingSystem,
-  paperStudio,
   neatPaper,
   ctTomography,
   matGaussian,
@@ -60,7 +57,6 @@ const showcaseEntries: Showcase[] = [
   uavTracking,
   dynamicGs,
   ...derivedPaperShowcases,
-  ...derivedStartupShowcases,
   ...derivedResearchProjectShowcases,
 ].sort((a, b) => b.date.localeCompare(a.date))
 

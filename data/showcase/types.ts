@@ -48,7 +48,11 @@ export interface ShowcaseMetric {
 // 章节内容块：一个章节内按数组顺序渲染，可自由组合任意类型的块。
 export type ShowcaseBlock =
   | { type: 'paragraph'; text: string; textZh: string }
+  // 章节内的子标题（用于合并页在同一章节下组织多个项目），可附角色/时间等元信息
+  | { type: 'subheading'; text: string; textZh: string; meta?: string; metaZh?: string }
   | { type: 'bullets'; items: string[]; itemsZh: string[] }
+  // 章节内链接按钮组（外链或站内页），复用 ShowcaseLink 结构
+  | { type: 'links'; items: ShowcaseLink[] }
   | { type: 'image'; media: ShowcaseMedia }
   | { type: 'gallery'; images: ShowcaseMedia[]; cols?: 2 | 3 }
   | { type: 'video'; media: ShowcaseMedia }

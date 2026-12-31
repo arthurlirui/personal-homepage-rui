@@ -114,6 +114,7 @@ export interface UIStrings {
   projectsPage: {
     title: string
     subtitle: (n: number) => string
+    categories: { research: string; independent: string }
     visitProject: string
     viewResearch: string
     viewProjectPage: string
@@ -342,9 +343,9 @@ const en: UIStrings = {
     code: 'Code',
   },
   projectsPage: {
-    title: 'Research Projects',
-    subtitle: (n) =>
-      `${n} research projects spanning neural rendering, computational photography, visual tracking and machine learning`,
+    title: 'Projects',
+    subtitle: (n) => `${n} projects spanning research projects and independent ventures`,
+    categories: { research: 'Research Projects', independent: 'Independent Projects' },
     visitProject: 'Visit project',
     viewResearch: 'View research directions',
     viewProjectPage: 'View project page',
@@ -464,7 +465,7 @@ const en: UIStrings = {
     kinds: {
       paper: 'Paper',
       'technical-report': 'Technical Report',
-      startup: 'Startup Project',
+      startup: 'Independent Project',
       'research-project': 'Research Project',
     },
     abstract: 'Abstract',
@@ -482,7 +483,7 @@ const zh: UIStrings = {
     home: '首页',
     research: '研究方向',
     publications: '学术论文',
-    projects: '科研项目',
+    projects: '项目',
     startup: '独立项目',
     blog: '博客',
     courses: '课程',
@@ -587,8 +588,9 @@ const zh: UIStrings = {
     code: '代码',
   },
   projectsPage: {
-    title: '科研项目',
-    subtitle: (n) => `共 ${n} 个科研项目，涵盖神经渲染、计算摄影、视觉追踪与机器学习`,
+    title: '项目',
+    subtitle: (n) => `共 ${n} 个项目，涵盖科研项目与独立项目`,
+    categories: { research: '科研项目', independent: '独立项目' },
     visitProject: '访问项目',
     viewResearch: '查看研究方向',
     viewProjectPage: '查看项目主页',
@@ -706,7 +708,7 @@ const zh: UIStrings = {
     kinds: {
       paper: '论文',
       'technical-report': '技术报告',
-      startup: '初创项目',
+      startup: '独立项目',
       'research-project': '研究项目',
     },
     abstract: '摘要',

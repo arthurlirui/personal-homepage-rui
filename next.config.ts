@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
         destination: "/research/world-simulation",
         permanent: true,
       },
+      // 独立项目内容已合并为统一的独立项目 Project 页面，旧独立项目演示页永久重定向。
+      { source: "/showcase/sigtrading", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/quant-trading", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/ai-for-education", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/gesture-coach", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/capmake", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/paper-studio", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/story-studio", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/cosmic-studio", destination: "/showcase/independent-projects", permanent: true },
+      { source: "/showcase/aigc-studio", destination: "/showcase/independent-projects", permanent: true },
     ];
   },
 };

@@ -110,7 +110,7 @@ export default function ExperiencePageClient() {
       </div>
 
       <div className="mt-10 flex gap-6">
-        <LinkButton href="/startup">{t.experiencePage.viewStartup}</LinkButton>
+        <LinkButton href="/showcase/independent-projects">{t.experiencePage.viewStartup}</LinkButton>
         <LinkButton href="/publications">{t.experiencePage.viewPubs}</LinkButton>
       </div>
     </div>

@@ -55,7 +55,7 @@ export default function SubProjectReadmeClient({
                 {parent && (
                   <span className="text-xs text-slate-500">
                     {t.subProjectReadme.parentLabel}:{' '}
-                    <Link href="/projects" className="text-accent hover:underline">
+                    <Link href="/showcase/independent-projects" className="text-accent hover:underline">
                       {parent.name}
                     </Link>
                   </span>
@@ -77,7 +77,7 @@ export default function SubProjectReadmeClient({
 
           <div className="mt-5">
             <Link
-              href={`/showcase/${sub.id}`}
+              href="/showcase/independent-projects"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium bg-accent-subtle text-accent border-accent/15 hover:bg-accent/15 transition-colors"
             >
               {t.subProjectReadme.viewProjectPage}
@@ -100,7 +100,7 @@ export default function SubProjectReadmeClient({
         <div className="mt-12 pt-6 border-t border-slate-100 flex gap-6 flex-wrap">
           <LinkButton href="/projects">{t.subProjectReadme.backToProjects}</LinkButton>
           <Link
-            href={`/showcase/${sub.id}`}
+            href="/showcase/independent-projects"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors"
           >
             {t.subProjectReadme.viewProjectPage}

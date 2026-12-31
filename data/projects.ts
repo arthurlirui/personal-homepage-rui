@@ -3,6 +3,9 @@
 import type { ShowcaseMedia } from './showcase/types'
 import { dynamicGsDemos } from './showcase/dynamic-gs'
 
+// 项目类别：科研项目（默认）vs 独立项目（合并为独立项目项目页的入口）
+export type ProjectCategory = 'research' | 'independent'
+
 export interface Project {
   id: string
   title: string
@@ -11,6 +14,7 @@ export interface Project {
   tags: string[]
   date: string
   featured: boolean
+  category?: ProjectCategory // 省略时归入 research
   hidden?: boolean // 暂时隐藏项目卡片（与 Showcase hidden 同步）
   externalUrl?: string
   image?: string
@@ -172,5 +176,24 @@ export const projects: Project[] = [
     featured: true,
     externalUrl: 'https://github.com/arthurlirui/KAUST-Nvidia-Geo',
     detailUrl: '/showcase/xgboost-geo',
+  },
+  {
+    id: 'independent-projects',
+    title: 'Independent Projects',
+    summary:
+      'Six independent ventures and studios spanning real-time AI trading, digital art, AI for education, and AIGC content creation.',
+    description:
+      'A collection of independent projects built alongside research: SigTrading and its Quant Trading System, AIforEducation with GestureCoach for Painting, Capmake, and AIGC Studio with Paper Studio, Story Studio, and Cosmic Studio. The merged project page organizes all of them by discipline, collecting their products, sub-projects, technical capabilities, and timeline in one place.',
+    tags: ['Independent Projects', 'AI Systems', 'Digital Art', 'AI for Education', 'AIGC'],
+    date: '2025-06',
+    featured: true,
+    category: 'independent',
+    highlights: [
+      'AI Systems & Quantitative Trading: SigTrading and Quant Trading System',
+      'AI for Education: AIforEducation monorepo and GestureCoach for Painting',
+      'Digital Art & Web3: Capmake',
+      'AIGC Studio: Paper Studio, Story Studio, and Cosmic Studio',
+    ],
+    detailUrl: '/showcase/independent-projects',
   },
 ]

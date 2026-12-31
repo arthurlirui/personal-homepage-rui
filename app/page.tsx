@@ -6,7 +6,6 @@ import DemoMatrix from '@/components/home/DemoMatrix'
 import PaperHighlights from '@/components/home/PaperHighlights'
 import StudentSection from '@/components/home/StudentSection'
 import LatestNews from '@/components/home/LatestNews'
-import StartupHighlight from '@/components/home/StartupHighlight'
 import GithubContributions from '@/components/home/GithubContributions'
 
 export default function HomePage() {
@@ -24,7 +23,6 @@ export default function HomePage() {
       {/* 指导博士生：学生卡片 + 第一作者中稿论文 */}
       <StudentSection />
       <LatestNews />
-      <StartupHighlight />
       <GithubContributions />
     </>
   )
