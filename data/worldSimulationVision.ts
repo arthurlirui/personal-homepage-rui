@@ -155,13 +155,16 @@ export const worldSimulationVision: WorldSimulationVision = {
         },
       ],
       media: {
-        type: 'image',
-        src: '/demos/urban/dubai-city/cover.png',
-        alt: 'Interactive 3D Dubai city simulation',
-        altZh: '可交互的三维迪拜城市模拟',
+        type: 'video',
+        src: '/uploads/showcase/interactive-3d-city-sandbox/interactive-3d-city-sandbox.mp4',
+        poster: '/uploads/showcase/interactive-3d-city-sandbox/interactive-3d-city-sandbox-poster.jpg',
+        alt: 'Shenzhen Nanshan skyline and bay in the Interactive 3D City Sandbox',
+        altZh: '交互式三维城市沙盘中的深圳南山天际线与湾区',
         ratio: 'wide',
-        caption: '3D Building & City Simulation',
-        captionZh: '三维建筑与城市模拟',
+        caption:
+          'Interactive 3D City Sandbox (Kyrie AI Lab) · Geodata © OpenStreetMap contributors · Modified Copernicus Sentinel data 2025-2026',
+        captionZh:
+          'Interactive 3D City Sandbox（Kyrie AI Lab）· 地理数据 © OpenStreetMap contributors · 地表影像含修改后的 Copernicus Sentinel 2025-2026 数据',
       },
       links: [
         {
@@ -174,6 +177,11 @@ export const worldSimulationVision: WorldSimulationVision = {
           label: 'Real-Time Dynamic 3D Reconstruction',
           labelZh: '实时动态三维重建',
           href: '/showcase/dynamic-gs',
+        },
+        {
+          label: 'City Sandbox Engineering Notes',
+          labelZh: '城市沙盘工程手记',
+          href: '/blog?series=city-sandbox-engineering',
         },
       ],
     },

@@ -9,6 +9,7 @@ import UrbanBuildingDemoMatrix, {
   ResidentialCommunityDemoMatrix,
 } from '@/components/research/UrbanBuildingDemoMatrix'
 import HumanModelMatrix from '@/components/research/HumanModelMatrix'
+import { ShowcaseVideo } from '@/components/showcase/ShowcaseMedia'
 import type { WorldSimulationVision, VisionIconKey } from '@/data/worldSimulationVision'
 import {
   ArrowRight,
@@ -179,6 +180,11 @@ export default function WorldSimulationVisionContent({
 
             </div>
             {sd.id === 'residential-community' && <ResidentialCommunityDemoMatrix />}
+            {sd.id === 'urban-buildings' && sd.media?.type === 'video' && (
+              <div className="mt-8 max-w-5xl">
+                <ShowcaseVideo media={sd.media} />
+              </div>
+            )}
             {sd.id === 'urban-buildings' && <UrbanBuildingDemoMatrix />}
             {sd.id === 'plants-animals' && <PlantModelMatrix />}
             {sd.id === 'human-body' && <HumanModelMatrix />}

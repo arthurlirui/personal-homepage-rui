@@ -287,9 +287,12 @@ export const researchTopics: ResearchTopic[] = [
     demos: [
       {
         type: 'video',
-        src: '/uploads/showcase/research-tiles/tile-3d-building.mp4',
-        caption: '3D Building',
-        captionZh: '三维建筑',
+        src: '/uploads/showcase/research-tiles/tile-nanshan-city-sandbox.mp4',
+        poster: '/uploads/showcase/research-tiles/tile-nanshan-city-sandbox-poster.jpg',
+        alt: 'Shenzhen Nanshan skyline and bay in the Interactive 3D City Sandbox',
+        altZh: '交互式三维城市沙盘中的深圳南山天际线与湾区',
+        caption: 'Shenzhen Nanshan · Interactive 3D City Sandbox',
+        captionZh: '深圳南山 · 交互式三维城市沙盘',
       },
       {
         type: 'video',

@@ -9,6 +9,7 @@ import type { ShowcaseSection } from './showcase'
 import { quantTradingPosts } from './blogQuantTrading'
 import { jepaPosts } from './blogJepa'
 import { aiForEducationPosts } from './blogAiForEducation'
+import { citySandboxPosts } from './blogCitySandbox'
 
 export interface BlogLink {
   href: string
@@ -126,6 +127,26 @@ export const blogCategories: BlogCategory[] = [
 
 // 专题系列 — 把多篇博文串成长期连载的主线，列表页以大卡片栏目呈现。
 export const blogSeries: BlogSeries[] = [
+  {
+    id: 'city-sandbox-engineering',
+    title: 'City Sandbox Engineering Notes',
+    titleZh: '城市沙盘工程手记',
+    tagline:
+      'Geography, procedural districts, detailed landmarks, water, light and a repeatable capture pipeline: six source-grounded walks through Interactive 3D City Sandbox.',
+    taglineZh:
+      '从地理数据到楼群与地标，从水面、灯光到可复现录制：六篇源码分析，拆解 Interactive 3D City Sandbox 的实现。',
+    cover: '/uploads/blog/city-sandbox/nanshan-night-copper.jpg',
+    icon: 'globe',
+    postIds: [
+      'city-sandbox-browser-architecture',
+      'city-sandbox-geodata-to-geometry',
+      'city-sandbox-buildings-landmarks',
+      'city-sandbox-water-ecology-motion',
+      'city-sandbox-lighting-reflections',
+      'city-sandbox-navigation-performance-capture',
+    ],
+    status: 'active',
+  },
   {
     id: 'art-code-education',
     title: 'Art, Code & Education',
@@ -288,6 +309,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...citySandboxPosts,
   ...aiForEducationPosts,
   ...jepaPosts,
   ...quantTradingPosts,
